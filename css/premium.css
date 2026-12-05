@@ -353,3 +353,36 @@ h3,
 .guide-nav a {
   white-space: nowrap;
 }
+@media (max-width: 760px) {
+  .guide-nav {
+    position: static;
+  }
+  .guide-nav a {
+    background: var(--card);
+    border-color: var(--line);
+  }
+  .hero .wrap {
+    padding-inline: 20px;
+    box-sizing: border-box;
+  }
+}
+.hero {
+  overflow: clip;
+}
+@media (max-width: 760px) {
+  .hero > .top {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero > .top .hero-brand {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 150px;
+    margin: 78px 0 0;
+  }
+}
