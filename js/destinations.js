@@ -1,6 +1,6 @@
 /* קוביות יעדים וסינון */
 /* ---------- destinations ---------- */
-const popularDestinations = new Set(["bkk", "hkt", "kbi", "sam", "pha", "phi", "cmi", "pty"]);
+const popularDestinations = new Set(["bkk", "hkt", "kbi", "sam", "pha", "phi", "cmi", "pty", "lak"]);
 let region = "popular",
   chOnly = false;
 function renderFilters() {
