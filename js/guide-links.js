@@ -3,7 +3,7 @@
   const ids = D.dest.filter((d) => GUIDES[d.id]);
   if (ids.length)
     $("guide-links").innerHTML =
-      `<h3>מדריכי יעד מלאים</h3><div class="guide-link-row">` +
+      `<div class="guide-link-row">` +
       ids
         .map(
           (d) =>
