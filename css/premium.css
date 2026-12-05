@@ -429,3 +429,6 @@ h3,
   flex-wrap: wrap;
   gap: 10px;
 }
+.sh-guide {
+  margin: 4px 0 14px;
+}
