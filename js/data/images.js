@@ -1,0 +1,25 @@
+/* תמונה ראשית לכל יעד (לפי קוד היעד)
+ * קובץ נתונים בלבד — אפשר לערוך בלי לגעת בקוד. */
+const IMG = {
+  bkk: "photos/bkk.jpg",
+  cha: "photos/destination-cha.jpg",
+  cmi: "photos/chiang-mai-chedi.jpg",
+  cri: "photos/cri.jpg",
+  hkt: "photos/hkt.jpg",
+  hua: "photos/destination-hua.jpg",
+  kbi: "photos/destination-kbi.jpg",
+  kol: "photos/destination-kol.jpg",
+  lan: "photos/destination-lan.jpg",
+  pha: "photos/destination-pha.jpg",
+  phi: "photos/phi.jpg",
+  pty: "photos/pty.jpg",
+  sam: "photos/destination-sam.jpg",
+  tao: "photos/tao.jpg",
+  kan: "photos/destination-kan.jpg",
+  pai: "photos/destination-pai.jpg",
+  sok: "photos/destination-sok.jpg",
+  ayu: "photos/destination-ayu.jpg",
+  lak: "photos/destination-lak.jpg",
+  ubo: "photos/destination-ubo.jpg",
+  udo: "photos/destination-udo.jpg",
+};
