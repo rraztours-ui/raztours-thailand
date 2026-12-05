@@ -68,6 +68,7 @@
         `<ul class="g-bullets">${g.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`,
       ],
     ];
+    sections.find(([sid]) => sid === "tips")[2] += warning;
     $("g-toc").innerHTML = sections
       .filter(([, , b]) => b)
       .map(([sid, t]) => `<a href="#${sid}">${esc(t)}</a>`)
