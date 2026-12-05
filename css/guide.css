@@ -163,7 +163,7 @@ input:focus-visible {
   border: 1.5px solid rgba(255, 255, 255, 0.6);
 }
 .btn.wa {
-  background: #1fae5b;
+  background: #0e7a40;
   color: #fff;
   width: 100%;
   font-size: 18px;
@@ -1466,4 +1466,22 @@ body {
   font-size: 13px;
   opacity: 0.75;
   line-height: 1.6;
+}
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: #03252a;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 12px;
+}
+:focus-visible {
+  outline: 3px solid #f3b33d;
+  outline-offset: 2px;
 }
