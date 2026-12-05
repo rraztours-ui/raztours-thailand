@@ -17,7 +17,7 @@ function renderQ() {
   }
   if (step === 0) {
     const group = travelers ?? { adults: "", children: "0", ages: [] };
-    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
+    body += `<div class="trip-fields"><label>מבוגרים <small>(כולל ילדים מעל גיל 12)</small> <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
   }
   if (step === 1)
     body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
@@ -76,7 +76,7 @@ $("qbox").addEventListener("click", (e) => {
         quizError("בחרו מי נוסע.");
         return;
       }
-      if ((A[0] === 1 || A[0] === 2) && !($("children").valueAsNumber >= 1)) {
+      if (A[0] === 1 && !($("children").valueAsNumber >= 1)) {
         quizError("כתבו כמה ילדים נוסעים.");
         return;
       }
