@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>תאילנד בקצב שלכם</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Secular+One&family=Heebo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="css/guide.css" />
+    <link rel="stylesheet" href="css/premium.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+  /></head>
+  <body>
+    <header class="hero">
+      <svg class="hero-logo-filter" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="hero-logo-ink" color-interpolation-filters="sRGB">
+            <feColorMatrix
+              in="SourceGraphic"
+              result="mask"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.65 -1.3 -1.05 0 2.93"
+            />
+            <feComposite in="SourceGraphic" in2="mask" operator="in" />
+          </filter>
+        </defs>
+      </svg>
+      <div class="top">
+        <div class="hero-brand" role="img" aria-label="RAZ TOURS — The Perfect Vacation"
+          ><img class="logo" src="photos/logo.jpg" alt="" /><strong>RAZ-TOURS</strong
+          ><span>THE PERFECT VACATION</span></div
+        >
+        <a class="phone" href="https://wa.me/972505192599">050-519-2599</a>
+      </div>
+      <div class="wrap" style="width: 100%">
+        <span class="brand-line">RAZ TOURS · מומחים לתאילנד</span><h1>תאילנד בקצב שלכם</h1>
+        <p>ענו על 7 שאלות קצרות וקבלו מסלול מותאם: איזה איים, כמה לילות בכל מקום ואיך עוברים ביניהם.</p>
+        <div class="cta-row">
+          <a class="btn hot" href="#quiz">בואו נבנה מסלול</a>
+          <a class="btn ghost" href="#dest" id="show-all-destinations">לכל היעדים</a>
+        </div>
+        <div class="stars"><b>★★★★★</b> 5 כוכבים בגוגל</div
+        ><a class="home-link" href="https://www.raztours.co.il/">לאתר הבית של RAZ TOURS</a>
+        <div class="credit" style="margin-top: 14px"
+          >מאיה ביי, קו פי פי · צילום: Diego Delso ·
+          <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></div
+        >
+      </div>
+    </header>
+    <section class="trust" aria-label="למה RAZ TOURS">
+      <div
+        ><i>★</i><p><b>5 כוכבים בגוגל</b><span>לקוחות ממליצים</span></p></div
+      >
+      <div
+        ><i>✈</i><p><b>מומחים לתאילנד</b><span>מסלול שנבנה בשבילכם</span></p></div
+      >
+      <div
+        ><i>✡</i><p><b>כשר ובתי חב״ד</b><span>לפי יעד, עם סטטוס ברור</span></p></div
+      >
+      <div
+        ><i>✆</i><p><b>ליווי אישי בוואטסאפ</b><span>מהתכנון ועד החזרה</span></p></div
+      >
+    </section>
+    <nav class="guide-nav" aria-label="תפריט מדריך תאילנד">
+      <a href="#quiz">תכנון מסלול</a><a href="#dest">יעדים ומפה</a><a href="#transfers">מעברים</a
+      ><a href="#info">מידע וטיפים</a><a href="#activities">אטרקציות</a><a href="#stays">בתי מלון</a
+      ><a href="#kosher">כשר בתאילנד</a>
+    </nav>
+
+    <section class="band sea" id="quiz">
+      <div class="wrap">
+        <div class="sec-head"
+          ><div><h2>איך תרצו לתכנן את המסלול?</h2></div></div
+        >
+        <div class="route-choices">
+          <button
+            type="button"
+            class="route-choice"
+            id="start-quiz"
+            aria-controls="qbox"
+            aria-expanded="false"
+            ><strong>קבלו מסלול מומלץ</strong
+            ><span>ענו על שאלון קצר וקבלו הצעה לפי חודש הנסיעה, ההעדפות והתקציב.</span></button
+          >
+          <a class="route-choice" href="#dest"
+            ><strong>הרכיבו מסלול בהתאמה אישית</strong
+            ><span>בחרו יעדים, סדרו את הלילות והוסיפו מלונות למסלול שלכם.</span></a
+          >
+        </div>
+        <div class="quiz" id="qbox" hidden></div>
+        <div class="plan" id="plan"></div>
+      </div>
+    </section>
+
+    <section class="band" id="dest">
+      <div class="wrap">
+        <div class="sec-head"
+          ><div
+            ><h2>יעדים בתאילנד</h2
+            ><p>לחצו על יעד כדי לראות מתי כדאי, איך מגיעים ומה עושים, או הוסיפו אותו ישירות למסלול.</p></div
+          ></div
+        >
+        <details class="trip-map"
+          ><summary>המפה האינטראקטיבית של תאילנד</summary
+          ><p
+            ><a
+              href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=13.2%2C101&amp;zoom=6&amp;basemap=satellite"
+              target="_blank"
+              rel="noopener"
+              >פתיחת מפת תאילנד בלוויין ב־Google Maps</a
+            ></p
+          ><iframe
+            id="thailand-map-frame"
+            src="thailand-map.html"
+            title="מפת תאילנד ויעדים"
+            loading="lazy"
+            style="display: block; width: 100%; height: 820px; border: 0; border-radius: 18px"
+          ></iframe
+          ><small
+            >נתוני גבולות · <a href="https://www.naturalearthdata.com/">Natural Earth</a></small
+          ></details
+        >
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="band" id="transfers"
+      ><div class="wrap guide-library">
+        <h2>מעברים בין יעדים</h2>
+        <p>בחרו מעבר לפי המסלול בפועל. זמני הנסיעה להלן הם אומדני תכנון, לפני עצירות ועומסי תנועה.</p
+        ><div id="transfer-filter"></div><div id="transfer-destinations"></div
+        ><div class="transfer-links">
+          <a href="#transfers-land">רכבות ונסיעות</a><a href="#transfers-sea">מעבורות ואיים</a
+          ><a href="#transfers-air">טיסות וקונקשנים</a><a href="#transfers-borders">מעבר בין מדינות</a>
+        </div>
+        <div class="transfer-group" id="transfers-land">
+          <h3>רכבות ונסיעות בתוך תאילנד</h3>
+          <details open
+            ><summary>מבנגקוק לאיותאיה, לקנצ׳נבורי ולהואה הין</summary
+            ><p
+              ><b>איותאיה:</b> רכבת מבנגקוק לתחנת Ayutthaya, בדרך כלל כשעה עד שעתיים לפי סוג השירות, או הסעה
+              ישירה מהמלון. מתחנת הרכבת ממשיכים לאזור המקדשים, ואפשר לתאם טוק־טוק בין האתרים.
+              <b>קנצ׳נבורי:</b> בדקו רכבת מתחנת תונבורי או הסעה מהמלון. ליום במפלי אראוואן מתכננים נסיעה נוספת
+              מהעיר. <b>הואה הין:</b> השוו רכבת והמשך מהתחנה עם הסעה עד המלון.</p
+            ><p
+              ><a href="https://tourismproduct.tourismthailand.org/ebooks/rail-rover-thai?lang=th"
+                >מסלולי הרכבת של רשות התיירות</a
+              >
+              · <a href="https://www.dticket.railway.co.th/">לוחות זמנים וכרטיסים ב־SRT</a></p
+            ></details
+          >
+          <details
+            ><summary>מבנגקוק לצפון ולאיסן</summary
+            ><p
+              ><b>צ׳יאנג מאי:</b> בדקו טיסת פנים מול רכבת יום או לילה מבנגקוק. <b>צ׳יאנג ראי ופאי:</b> מצ׳יאנג
+              מאי ממשיכים בכביש, וכל אחת נמצאת בכיוון אחר. הדרך לפאי מפותלת. <b>איסן:</b> בחרו אם היעד הוא
+              אודון תאני או אובון רצ׳תאני לפני הזמנת הכרטיס. מהתחנה או משדה התעופה ממשיכים בכביש לאתרים מחוץ
+              לעיר. <a href="https://www.dticket.railway.co.th/">בדיקת רכבות לפי תחנה</a></p
+            ></details
+          >
+          <details
+            ><summary>פוקט, קאו לאק, קאו סוק וקראבי</summary
+            ><p
+              >אפשר לחבר את ארבעת היעדים בכביש. מפוקט לקאו לאק מקצים לרוב כשעה וחצי עד שלוש שעות, מקאו לאק
+              לכפר קאו סוק כשעה עד שעתיים, ומקאו סוק לקראבי כשעתיים וחצי עד ארבע שעות. נקודת היציאה בפוקט
+              וההגעה למזח או לכפר בקאו סוק משפיעות על הזמן. מסלול לדוגמה: נחיתה בפוקט, הסעה לקאו לאק, המשך
+              לקאו סוק ונסיעה לקראבי. בקאו סוק מסרו לנהג אם אתם נוסעים לכפר או למזח צ׳או לאן. ללינה צפה מתאמים
+              עם מקום הלינה את נקודת האיסוף ואת השיט.</p
+            ></details
+          >
+        </div>
+        <div class="transfer-group" id="transfers-sea">
+          <h3>מעבורות ואיים</h3>
+          <details
+            ><summary>פוקט וקראבי לקו פי פי ולקו לנטה</summary
+            ><p
+              >לקו פי פי מגיעים בשיט ממזח Rassada בפוקט או ממזחים באזור קראבי, לפי המפעיל. ממזח Rassada
+              ל־Tonsai מקצים בדרך כלל כשעה עד שעתיים לפי סוג הסירה. אם המלון בחוף אחר בקו פי פי, תכננו גם שיט
+              מקומי מהמזח. בדקו את מזח היציאה ואת מזח ההגעה מול המלון. לקו לנטה אפשר לשקול גם הסעה מקראבי עם
+              חציית המעבורת לרכב. שירותי שיט ישירים תלויים בעונה ובמפעיל [לבדיקה].</p
+            ></details
+          >
+          <details
+            ><summary>קוסמוי, קופנגן וקו טאו</summary
+            ><p
+              >לקוסמוי ולקופנגן חפשו כרטיס משולב מסוראט תאני דרך המזח המתאים. לקו טאו בדקו גם יציאה מצ׳ומפון
+              או הפלגת המשך מאחד האיים. בחיבור מאנדמן למפרץ, למשל מקרבי לקוסמוי, נוסעים דרך אזור סוראט תאני
+              למזח, לעיתים דרך דונסאק, וממשיכים במעבורת. הקצו כחצי יום עד יום למעבר, כולל איסוף, צ׳ק־אין והסעה
+              מהנמל. אשרו מהיכן האיסוף, לאיזה מזח מגיעים והאם יש הסעה למלון. קוסמוי–קופנגן לרוב מעבר קצר,
+              כ־30–60 דקות על המים. לקו טאו מקצים לרוב כשעה עד שעתיים וחצי על המים לפי נמל היציאה והשירות.
+              <a href="https://lomprayah.com/">בדיקת הפלגות אצל Lomprayah</a></p
+            ></details
+          >
+          <details
+            ><summary>קו צ׳אנג וקו לאן</summary
+            ><p
+              ><b>קו צ׳אנג:</b> נוסעים לכיוון טראט, חוצים במעבורת וממשיכים מהצד השני למלון.
+              <b>קו לאן:</b> יוצאים מפטאיה בשיט. לטיול יום בדקו באיזה מזח יורדים ומתי יוצאת הסירה האחרונה
+              בחזרה. לוחות זמנים [לבדיקה].</p
+            ></details
+          >
+        </div>
+        <div class="transfer-group" id="transfers-air">
+          <h3>טיסות וקונקשנים</h3>
+          <p
+            >בבנגקוק בדקו אם הטיסה נוחתת ב־<bdi>BKK</bdi> או ב־<bdi>DMK</bdi>. אם הטיסה הבאה יוצאת משדה אחר,
+            תכננו זמן לנסיעה ביניהם. בכרטיסים נפרדים בדקו אם צריך לאסוף מזוודות ולבצע צ׳ק־אין מחדש. לפני חיבור
+            למעבורת בדקו מתי ההפלגה האחרונה ומה החלופה אם הטיסה מתעכבת.</p
+          >
+        </div>
+        <div class="transfer-group" id="transfers-borders">
+          <h3>מעבר מתאילנד למדינות אחרות</h3>
+          <p class="transfer-alert"
+            >בדקו לפני רכישת כרטיס אם המעבר פתוח לתיירים בתאריך ובכיוון שלכם. אשרו דרישות כניסה לפי הדרכון,
+            כולל בכניסה חוזרת לתאילנד.
+            <a href="https://www.gov.il/he/Departments/dynamiccollectors/travel-warnings">אזהרות מסע</a> ·
+            <a href="https://tdac.immigration.go.th/manual/en/faq.html">טופס כניסה לתאילנד (TDAC)</a></p
+          >
+          <details open
+            ><summary>לאוס – מנונג קאי לוויינטיאן</summary
+            ><p
+              ><b>בכביש:</b> מנונג קאי דרך גשר הידידות הראשון וממשיכים לוויינטיאן. <b>ברכבת:</b> בדקו חיבור
+              לתחנת <bdi>Khamsavath</bdi> מבנגקוק או מנונג קאי. אם ממשיכים ברכבת ללואנג פרבאנג, בדקו את תחנת
+              ההמשך בוויינטיאן והשאירו זמן למעבר בין התחנות.
+              <a href="https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/300751"
+                >תוואי הרכבת</a
+              >
+              · <a href="https://laoevisa.gov.la/faq">אשרה ונקודות כניסה בלאוס</a></p
+            ></details
+          >
+          <details
+            ><summary>מלזיה – דרך פדאנג בסאר, בכפוף לאישור כניסה</summary
+            ><p
+              >חיבור הרכבת בין האט יאי למלזיה עובר בפדאנג בסאר. מחזיקים בדרכון ישראלי צריכים לברר מראש מול
+              רשות ההגירה של מלזיה אילו אישורים נדרשים והאם הם תקפים לכניסה יבשתית. זמינות רכבת ואישור כניסה
+              [לבדיקה].
+              <a href="https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
+                >רשות ההגירה של מלזיה</a
+              >
+              · <a href="https://www.ktmb.com.my/">רכבות מלזיה</a></p
+            ></details
+          >
+          <details
+            ><summary>קמבודיה – בדקו חלופה בטיסה</summary
+            ><p
+              >משרד החוץ הישראלי ממליץ להימנע מאזור הגבול היבשתי. לתכנון מסלול בדקו טיסות מבנגקוק לסיאם ריפ או
+              לפנום פן, בכפוף לזמינות ולאזהרות המסע.
+              <a href="https://www.gov.il/he/pages/thailand-010218"
+                >המלצת משרד החוץ על גבול תאילנד–קמבודיה</a
+              ></p
+            ></details
+          >
+          <details
+            ><summary>מיאנמר – אזהרת מסע</summary
+            ><p
+              >שגרירות ישראל ממליצה להימנע מנסיעה לכל חלקי מיאנמר. מומלץ לבדוק את העדכון הרשמי לפני תכנון
+              מסלול באזור.
+              <a
+                href="https://embassies.gov.il/myanmar/he/announcements/bqbwt-hydrdrwt-nwspt-sl-hmzb-hpnymy-whbthwny-bmynmr-msrd-hhwz-mmlyz-lzrlym"
+                >עדכון שגרירות ישראל</a
+              ></p
+            ></details
+          >
+          <details
+            ><summary>וייטנאם וסינגפור – חיבור אזורי בטיסה</summary
+            ><p
+              >אין גבול יבשתי ישיר עם תאילנד. למסלול קצר בדקו טיסה ליעד הבא, ובכרטיסים נפרדים השאירו זמן
+              לאיסוף כבודה ולצ׳ק־אין. אשרו את תנאי הכניסה מול רשות ההגירה של היעד לפני ההזמנה.</p
+            ></details
+          >
+        </div>
+      </div></section
+    >
+
+    <section class="band" id="info"
+      ><div class="wrap guide-library">
+        <h2>מידע וטיפים לתכנון תאילנד</h2>
+        <div class="expert-tips">
+          <article
+            ><h3>איפה כדאי לישון?</h3
+            ><p
+              ><b>בנגקוק:</b> סיאם לקניות ותחבורה עילית, הנהר לקצב רגוע. <b>פוקט:</b> פאטונג למי שרוצה לצאת
+              ברגל בערב, קאטה לחופשת חוף. <b>קוסמוי:</b> צ׳אוונג למרכז העניינים, בופוט לערבים ליד כפר
+              הדייגים.</p
+            ></article
+          >
+          <article
+            ><h3>לילה ראשון ולילה אחרון</h3
+            ><p
+              >אם נוחתים מאוחר וממשיכים לאי שדורש מעבורת, שווה לתכנן לינה ליד נקודת היציאה. לפני טיסה
+              בינלאומית, לילה בעיר שממנה ממריאים נותן מרווח במקרה של שינוי בשיט או בטיסת פנים.</p
+            ></article
+          >
+          <article
+            ><h3>איך מחלקים את התקציב?</h3
+            ><p
+              >פתחו ארבע שורות נפרדות: טיסות, לינה, מעברים ואטרקציות. במלון השוו עלות לכל החדרים יחד, כולל
+              מסים, ארוחת בוקר ותנאי ביטול. בהעברה בין איים כללו הסעה אל המזח וממנו.</p
+            ></article
+          >
+          <article
+            ><h3>תאילנד עם ילדים</h3
+            ><p
+              >בדקו מראש אם חדר משפחתי באמת מכיל את כל ההרכב, או אם נדרשים שני חדרים. ביום שיט בררו על משך
+              ההפלגה, צל בסירה ואפודי הצלה במידות ילדים.</p
+            ></article
+          >
+          <article
+            ><h3>מה להזמין קודם?</h3
+            ><p
+              >מסדרים קודם את הטיסות והחיבורים בין האזורים. אחריהם סוגרים חדרים שמוגבלים בהרכב או במיקום. ביום
+              שיט בקשו לדעת מה כלול בכרטיס ומה נגבה בנפרד, כולל דמי כניסה לפארק.</p
+            ></article
+          >
+          <article
+            ><h3>לקראת הכניסה לתאילנד</h3
+            ><p
+              >כדאי לרכז את כתובת המלון הראשון, מסמכי הטיסה והדרכון במקום זמין. את הוראות הכניסה, מועדי מילוי
+              הטופס והחרגות מאמתים מול רשות ההגירה.
+              <a href="https://tdac.immigration.go.th/manual/en/faq.html">הנחיות TDAC הרשמיות</a></p
+            ></article
+          >
+        </div>
+        <details open
+          ><summary>עונות ובחירת איים</summary
+          ><p
+            >בדקו את העונה בכל יעד בנפרד. פוקט וקראבי נמצאות בצד אנדמן, וקוסמוי וקופנגן במפרץ תאילנד. בכרטיסי
+            היעדים תמצאו מידע לפי אזור.</p
+          ></details
+        >
+        <details
+          ><summary>מעברים בין יעדים</summary
+          ><p
+            >בדקו אם המעבר דורש טיסה פנימית, נסיעה או מעבורת. כשמשלבים כמה אמצעי תחבורה באותו יום, השאירו
+            מרווח בין ההזמנות.</p
+          ></details
+        >
+        <details
+          ><summary>בחירת מלון ותקציב</summary
+          ><p
+            >בדקו את אזור המלון, הרכב החדרים ומה כלול במחיר. כדי לקבל הצעת מחיר, הכינו תאריכים מדויקים, מספר
+            נוסעים וגילי הילדים.</p
+          ></details
+        >
+        <details
+          ><summary>שבת וכשרות</summary
+          ><p
+            >בדקו שעות ופעילות ישירות מול בית חב״ד ביעד. אם מרחק הליכה חשוב לכם, בדקו את הדרך מהמלון לפני
+            ההזמנה. <a href="https://chabadthailand.co.il/houses/">רשימת בתי חב״ד בתאילנד</a></p
+          ></details
+        >
+      </div></section
+    >
+    <section class="band" id="activities"
+      ><div class="wrap guide-library">
+        <h2>אטרקציות לפי יעד</h2
+        ><p>כרטיסי כניסה, סיורים ושיט לפי אזור. תנאים, מחירים וזמינות מופיעים אצל המפעילים.</p>
+        <div id="activity-filter"></div>
+        <div id="activity-list"></div> </div
+    ></section>
+    <section class="band" id="stays"
+      ><div class="wrap guide-library">
+        <h2>בתי מלון לפי יעד</h2
+        ><p
+          >דירוג מאומת מופיע לצד המלון ומקושר למקור. בשאלון המסלול תוכלו לקבל הצעות לינה לפי מסגרת התקציב, או
+          לבחור מלון אחר בכל תחנה.</p
+        ><div id="stay-filter"></div><div id="stay-list"></div> </div
+    ></section>
+
+    <section class="band" id="kosher"
+      ><div class="wrap guide-library"
+        ><h2>כשר בתאילנד</h2
+        ><p
+          >54 מסעדות, בתי קפה, מאפיות ודוכנים לפי יעד. סוג הכשרות מבוסס על המקור המצורף. לפני ההגעה כדאי לאשר
+          מול המקום שתעודת הכשרות בתוקף.</p
+        ><details open
+          ><summary>בנגקוק · 4 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה הבשרית של חב״ד בעיר העתיקה</h4><p>בשרי</p
+              ><a href="https://chabadthailand.co.il/restaurants/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%94%D7%9E%D7%A1%D7%A2%D7%93%D7%94%20%D7%94%D7%91%D7%A9%D7%A8%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%97%D7%91%D7%B4%D7%93%20%D7%91%D7%A2%D7%99%D7%A8%20%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%94%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">J Deli בסוקומוויט</h4><p>בשרי</p
+              ><a href="https://chabadthailand.co.il/restaurants/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=J%20Deli%20Sukhumvit%2020%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">החלבית של חב״ד בעיר העתיקה</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%94%D7%97%D7%9C%D7%91%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%97%D7%91%D7%B4%D7%93%20%D7%91%D7%A2%D7%99%D7%A8%20%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%94%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">J Café בסוקומוויט</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=J%20Cafe%20Sukhumvit%2020%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>פוקט · 9 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה הבשרית של חב״ד</h4><p>בשרי</p
+              ><a href="https://chabadthailand.co.il/restaurants/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Kosher%20Place%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">J Café של חב״ד</h4><p>חלבי</p
+              ><a href="https://www.jewishthailand.com/templates/articlecco_cdo/aid/913648/jewish/Phuket.htm"
+                >מקור</a
+              >
+              ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=J%20Cafe%20Chabad%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">שיפודי באבי</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Babi%E2%80%99s%20Grill%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">הבית של פיסטוק</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Pistachio%20House%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Setai</h4><p>בשרי · תעודה עדכנית [לבדיקה]</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Setai%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">פיצה שמש</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Pizza%20Shemesh%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">זעתר</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Za%E2%80%99atar%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Japaniko</h4><p>פרווה</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Japaniko%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Crispy Phuket</h4><p>סוג כשרות [לבדיקה]</p
+              ><a href="https://www.mundokosher.app/en/kashrut/certifiers/kosher-thailand">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Crispy%20Phuket%20Patong%20Phuket"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>קוסמוי · 30 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">Citra של חב״ד</h4><p>בשרי</p
+              ><a href="https://www.chabadkohsamui.com/en/menu">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Citra%20Chabad%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">מאמא מזל</h4><p>בשרי</p><a href="https://mamamazal.org/en/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Mama%20Mazal%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">שיפודי באבי</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Babi%E2%80%99s%20Grill%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">4 Spices</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=4%20Spices%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">אבא שמעון</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Abba%20Shimon%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Baraca</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Baraca%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Halati</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Halati%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Kaponka</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Kaponka%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">מחנה יהודה צ׳אוונג</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Machane%20Yehuda%20155%20Chaweng%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">מחנה יהודה ליד Ark Bar</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Machane%20Yehuda%20159%20Ark%20Bar%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Mexicano</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Mexicano%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">שיפודי מרקש</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Shipudei%20Marrakesh%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Tom Yam</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Tom%20Yam%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Zohara</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Zohara%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Chipsmoy</h4><p>בשרי</p><a href="https://thekosheratlas.com/ko-samui">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Chipsmoy%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Oria Falafel</h4><p>בשרי</p
+              ><a href="https://thekosheratlas.com/ko-samui">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Oria%20Falafel%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">The Hot Point</h4><p>בשרי · פעילות [לבדיקה]</p
+              ><a href="https://thekosheratlas.com/ko-samui">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Hot%20Point%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Kosher Deli Food</h4><p>בשרי · פרטי פעילות [לבדיקה]</p
+              ><a href="https://kosher-kosher.com/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Kosher%20Deli%20Food%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">הפיצרייה של חב״ד</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Chabad%20House%20Koh%20Samui%20Pizzeria%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Arancini</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Arancini%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Bakery26</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Bakery26%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">בורקס רמלה</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Burekas%20Ramla%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Genesis</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Genesis%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Oria’s Sweets</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Oria%E2%80%99s%20Sweets%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Pomodoro</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Pomodoro%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Roza Bar</h4><p>חלבי · תעודה עדכנית [לבדיקה]</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Roza%20Bar%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">חומוס שושנה</h4><p>פרווה</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Hummus%20Shoshana%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Japaniko</h4><p>פרווה</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Japaniko%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">On the River Fish</h4><p>פרווה</p
+              ><a href="https://thekosheratlas.com/ko-samui">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=On%20the%20River%20Fish%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">המאפייה של חב״ד</h4><p>פרווה</p
+              ><a href="https://thekosheratlas.com/ko-samui">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Bakery%20Chabad%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>קופנגן · 6 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה הבשרית של חב״ד</h4><p>בשרי</p
+              ><a href="https://chabadthailand.co.il/restaurants/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Kosher%20Place%20Chabad%20Srithanu%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">שיפודי באבי קופנגן</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Babi%E2%80%99s%20Grill%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">הבית הישראלי בהאד רין</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Israeli%20House%20Haad%20Rin%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">באבא בורקס</h4><p>חלבי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Baba%20Bakery%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה החלבית של חב״ד</h4><p>חלבי · פעילות [לבדיקה]</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Chabad%20Dairy%20Restaurant%20Srithanu%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">הסניף החלבי של הבית הישראלי</h4><p>חלבי · פעילות [לבדיקה]</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Israeli%20House%20Dairy%20Haad%20Rin%20Koh%20Phangan"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>צ׳יאנג מאי · 1 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה הבשרית של חב״ד</h4><p>בשרי</p
+              ><a href="https://chabadthailand.co.il/restaurants/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Kosher%20Place%20Chabad%20Chiang%20Mai"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>פאי · 1 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">המסעדה הבשרית של חב״ד</h4><p>בשרי</p
+              ><a href="https://koshertraveling.co/en/thailand/restaurant">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Chabad%20Pai%20Meat%20Restaurant%20Pai%20Mae%20Hong%20Son"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>פטאיה · 2 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">ברכת אליהו</h4><p>בשרי</p
+              ><a href="https://shilatavenuepattaya.com/birkat-eliyahu-restaurant/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Birkat%20Eliyahu%20Shilat%20Avenue%20Pattaya"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">Shilat Coffee Place</h4><p>חלבי</p
+              ><a href="https://koshermap.app/he/thailand/pattaya/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Shilat%20Coffee%20Place%20Pattaya"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details open
+          ><summary>קראבי · 1 מקומות</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">MediJungle</h4><p>חלבי לאוכלי חלב נוכרי · איגוד הרבנים</p
+              ><a href="https://medijungle.com/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=MediJungle%20Ao%20Nang%20Krabi"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ><details
+          ><summary>אוכל ישראלי · כשרות לא אומתה או הוסרה</summary
+          ><div class="activity-grid"
+            ><article class="activity-card"
+              ><h4 dir="auto">Shoshana</h4><p>כשרות לא אומתה [לבדיקה]</p
+              ><a href="https://shoshanarestaurant.com/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Shoshana%20Restaurant%2086%20Chakrabongse%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">ZeZe</h4><p>כשרות לא אומתה [לבדיקה]</p
+              ><a href="https://www.wongnai.com/delivery/businesses/380473Kf/order">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=ZeZe%20Mediterranean%20Restaurant%20Bangkok"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ><article class="activity-card"
+              ><h4 dir="auto">גחלים</h4><p>הוסרה הכשרות לפי הודעת הפיקוח. מצב נוכחי [לבדיקה]</p
+              ><a href="https://kosher-kosher.com/">מקור</a> ·
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Gechalim%20Chaweng%20Koh%20Samui"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              ></article
+            ></div
+          ></details
+        ></div
+      ></section
+    ><footer class="band">
+      <div class="wrap foot">
+        <div>
+          <h2>רוצים הצעה מדויקת?</h2>
+          <p>שלחו לנו את המסלול בוואטסאפ ונחזור אליכם עם טיסות, מלונות ומחיר.</p>
+          <a class="btn wa" href="https://wa.me/972505192599">דברו איתנו בוואטסאפ</a>
+        </div>
+        <div>
+          <p
+            ><b style="color: #fff">RAZ TOURS · סוכנות נסיעות</b><br />טלפון: 050-519-2599<br /><a
+              href="https://www.raztours.co.il"
+              >www.raztours.co.il</a
+            ></p
+          >
+          <p style="font-size: 14px"
+            >המידע על עונות, מעברים ובתי חב״ד הוא כללי. לפני הזמנה נבדוק איתכם תאריכים, זמינות ולוחות
+            זמנים.</p
+          >
+          <p style="font-size: 14px"
+            >חלק ממיקומי הלינה מבוססים על נתוני
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p
+          >
+        </div>
+        <details><summary>קרדיט לתמונות</summary><div id="credits"></div></details>
+      </div>
+    </footer>
+
+    <dialog id="sheet"></dialog>
+    <div class="toast" id="toast"></div>
+
+    <script src="js/data/destinations.js"></script>
+    <script src="js/data/images.js"></script>
+    <script src="js/data/activities.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/plan.js"></script>
+    <script src="js/destinations.js"></script>
+    <script src="js/guides.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/hero-logo.js"></script>
+    <script src="js/effects.js"></script
+  ></body>
+</html>

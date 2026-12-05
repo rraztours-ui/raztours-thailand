@@ -1,0 +1,345 @@
+/* ==========================================================================
+   שכבת עיצוב פרימיום — נטענת אחרי guide.css ודורסת אותו.
+   כיוון: מגזין נסיעות יוקרתי. כותרות סריף עבריות, זהב עדין, זכוכית, תנועה רכה.
+   ========================================================================== */
+
+:root {
+  --gold: #d9b26f;
+  --gold-2: #f3d9a4;
+  --ink-deep: #021c20;
+  --radius-lg: 28px;
+  --radius: 20px;
+  --shadow-1: 0 1px 2px rgb(3 37 42 / 6%), 0 8px 24px -12px rgb(3 37 42 / 22%);
+  --shadow-2: 0 2px 4px rgb(3 37 42 / 6%), 0 24px 48px -20px rgb(3 37 42 / 38%);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --display: "Frank Ruhl Libre", "Secular One", serif;
+}
+
+body {
+  font-family: "Heebo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.sec-head h2,
+.guide-library h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: min(100svh, 900px);
+  isolation: isolate;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(2 28 32 / 0%) 35%, rgb(2 28 32 / 55%) 72%, rgb(2 28 32 / 92%) 100%),
+    radial-gradient(120% 70% at 85% 60%, rgb(2 28 32 / 45%), transparent 60%);
+}
+.hero h1 {
+  font-size: clamp(3rem, 8.5vw, 7.2rem);
+  font-weight: 900;
+  text-shadow: 0 4px 40px rgb(0 0 0 / 35%);
+}
+.hero p {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  max-width: 36ch;
+  opacity: 0.94;
+}
+.brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 1em;
+  border: 1px solid rgb(243 217 164 / 45%);
+  border-radius: 999px;
+  background: rgb(2 28 32 / 35%);
+  backdrop-filter: blur(10px);
+  color: var(--gold-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.brand-line::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+.hero .stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 6px;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  backdrop-filter: blur(12px);
+}
+.hero .stars b {
+  color: var(--gold-2);
+  letter-spacing: 0.08em;
+}
+.phone {
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 22%);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 700;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn.hot {
+  background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, #c4914a);
+  color: var(--ink-deep);
+  box-shadow:
+    0 10px 30px -10px rgb(217 178 111 / 70%),
+    inset 0 1px 0 rgb(255 255 255 / 50%);
+}
+.btn.ghost {
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 40%);
+  backdrop-filter: blur(10px);
+}
+.btn.wa {
+  box-shadow: 0 12px 30px -12px rgb(37 211 102 / 60%);
+}
+
+/* ---------- Trust strip ---------- */
+.trust {
+  position: relative;
+  z-index: 2;
+  margin: -46px auto 0;
+  width: min(1120px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--line);
+  box-shadow: var(--shadow-2);
+}
+.trust div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.trust i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sea), var(--deep));
+  color: var(--gold-2);
+  font-style: normal;
+  font-size: 1.1rem;
+}
+.trust b {
+  display: block;
+  font-weight: 800;
+}
+.trust span {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+@media (max-width: 760px) {
+  .trust {
+    grid-template-columns: 1fr 1fr;
+    margin-top: -30px;
+  }
+  .trust div {
+    padding: 14px;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+  .trust i {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- Topic navigation ---------- */
+.guide-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-top: 22px;
+  background: color-mix(in srgb, var(--sand) 78%, transparent);
+  backdrop-filter: saturate(1.4) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.guide-nav a {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.guide-nav a:hover,
+.guide-nav a:focus-visible {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.guide-nav a[aria-current="location"] {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* ---------- Section heads ---------- */
+.sec-head h2,
+.guide-library > h2 {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+}
+.sec-head h2::before,
+.guide-library > h2::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-bottom: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
+
+/* ---------- Cards ---------- */
+.card,
+.activity-card,
+.route-choice {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.card:hover,
+.activity-card:hover,
+.route-choice:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+.card img,
+.activity-card img {
+  transition: transform 0.8s var(--ease);
+}
+.card:hover img,
+.activity-card:hover img {
+  transform: scale(1.05);
+}
+.card,
+.activity-card {
+  overflow: hidden;
+}
+.card h3 {
+  font-size: 1.7rem;
+}
+.activity-card h4 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+.chip {
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.chip[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* ---------- Accordions ---------- */
+.guide-library details {
+  border-radius: var(--radius);
+  transition:
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s;
+}
+.guide-library details:hover {
+  box-shadow: var(--shadow-1);
+}
+.guide-library details[open] {
+  box-shadow: var(--shadow-2);
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+.guide-library details > summary {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.foot h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+}
+
+/* ---------- Reveal on scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  .hero .wrap > * {
+    animation: rise 0.9s var(--ease) both;
+  }
+  .hero .wrap > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero .wrap > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero .wrap > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero .wrap > :nth-child(n + 5) {
+    animation-delay: 0.32s;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.trust p {
+  margin: 0;
+}
