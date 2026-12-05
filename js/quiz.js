@@ -11,13 +11,13 @@ function renderQ() {
     a = A[step];
   let body;
   if (q.budget) {
-    body = `<div class="budget"><input id="bud" type="number" min="1" max="100000000" step=".01" required inputmode="decimal" placeholder="לדוגמה 25000" value="${esc(a || "")}" aria-label="תקציב בש״ח לכל הנוסעים"></div>`;
+    body = `<div class="budget"><input id="bud" type="number" min="1" max="100000000" step=".01" required inputmode="decimal" placeholder="לדוגמה 25000" value="${esc(a || "")}" aria-label="תקציב בש״ח לכל הנוסעים"></div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div>`;
   } else {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
     const group = travelers ?? { adults: "", children: "0", ages: [] };
-    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><div id="child-ages" class="trip-fields"></div></div>`;
+    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
   }
   if (step === 1)
     body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
@@ -31,16 +31,8 @@ function renderQ() {
     <p class="q-error" id="quiz-error" role="alert" hidden></p>`;
   if (step === 0) renderChildAges(travelers?.ages ?? []);
 }
-function renderChildAges(ages) {
-  const count = $("children").valueAsNumber;
-  $("child-ages").innerHTML =
-    Number.isInteger(count) && $("children").validity.valid
-      ? Array.from(
-          { length: count },
-          (_, i) =>
-            `<label>גיל ילד ${i + 1} <input type="number" class="child-age" min="0" max="17" required value="${ages[i] ?? ""}"></label>`,
-        ).join("")
-      : "";
+function renderChildAges() {
+  /* גילאי ילדים לא נדרשים: מספיק מספר הילדים עד גיל 12 */
 }
 const ageFields = () => [...document.querySelectorAll("#child-ages input")];
 $("qbox").addEventListener("input", (e) => {
@@ -84,6 +76,10 @@ $("qbox").addEventListener("click", (e) => {
         quizError("בחרו מי נוסע.");
         return;
       }
+      if ((A[0] === 1 || A[0] === 2) && !($("children").valueAsNumber >= 1)) {
+        quizError("כתבו כמה ילדים נוסעים.");
+        return;
+      }
       const ages = ageFields();
       if (![$("adults"), $("children"), ...ages].every((field) => field.reportValidity())) return;
       travelers = {
@@ -116,6 +112,10 @@ $("qbox").addEventListener("click", (e) => {
     }
     if (q.budget) {
       if (!$("bud").reportValidity()) return;
+      if (tripScope === null) {
+        quizError("בחרו אם להכין חבילה מלאה עם טיסות או רק בתי מלון.");
+        return;
+      }
       A[step] = $("bud").valueAsNumber;
       if (e.target.id === "own-plan") {
         location.hash = "dest";
@@ -222,6 +222,16 @@ $("qbox").addEventListener("click", (e) => {
     A.fill(null);
     travelers = null;
     tripDates = null;
+    tripScope = null;
     renderQ();
   }
+});
+
+$("qbox").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-scope]");
+  if (!b) return;
+  tripScope = +b.dataset.scope;
+  b.parentElement
+    .querySelectorAll("[data-scope]")
+    .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
 });
