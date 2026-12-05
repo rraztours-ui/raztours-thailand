@@ -16,8 +16,8 @@ function renderQ() {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
-    const group = travelers ?? { adults: "", children: "0", ages: [] };
-    body += `<div class="trip-fields"><label>מבוגרים <small>(כולל ילדים מעל גיל 12)</small> <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
+    const group = travelers ?? { adults: "", children: "0", teens: 0, ages: [] };
+    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><label>ילדים מעל גיל 12 <input type="number" id="teens" min="0" max="30" value="${group.teens ?? 0}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
   }
   if (step === 1)
     body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
@@ -80,11 +80,16 @@ $("qbox").addEventListener("click", (e) => {
         quizError("כתבו כמה ילדים נוסעים.");
         return;
       }
+      if (A[0] === 2 && !($("teens").valueAsNumber >= 1)) {
+        quizError("כתבו כמה ילדים מעל גיל 12 נוסעים.");
+        return;
+      }
       const ages = ageFields();
       if (![$("adults"), $("children"), ...ages].every((field) => field.reportValidity())) return;
       travelers = {
         adults: $("adults").valueAsNumber,
         children: $("children").valueAsNumber,
+        teens: $("teens").valueAsNumber || 0,
         ages: ages.map((field) => field.valueAsNumber),
       };
     }
