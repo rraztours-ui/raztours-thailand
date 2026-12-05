@@ -1462,3 +1462,8 @@ body {
     sans-serif;
   letter-spacing: 0.045em;
 }
+.legal {
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.6;
+}
