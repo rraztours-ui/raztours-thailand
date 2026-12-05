@@ -192,8 +192,9 @@ h3,
   position: sticky;
   top: 0;
   z-index: 20;
-  margin-top: 22px;
-  background: color-mix(in srgb, var(--sand) 78%, transparent);
+  margin-top: 0;
+  padding-top: 22px;
+  background: rgb(237 246 245 / 82%);
   backdrop-filter: saturate(1.4) blur(16px);
   border-bottom: 1px solid var(--line);
 }
@@ -342,4 +343,13 @@ h3,
 }
 .trust p {
   margin: 0;
+}
+
+.hero .home-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 14px;
+}
+.guide-nav a {
+  white-space: nowrap;
 }
