@@ -11,9 +11,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Secular+One&family=Heebo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet" />
-    <link rel="stylesheet" href="css/guide.css"
+    <link rel="stylesheet" href="css/guide.css" />
+    <link rel="stylesheet" href="css/premium.css" />
+    <link rel="stylesheet" href="css/route-card.css"
   /></head>
   <body>
     <a class="skip-link" href="#main">דלגו לתוכן</a>
@@ -36,7 +38,7 @@
           ><img class="logo" src="photos/logo.jpg" alt="" /><strong>RAZ-TOURS</strong
           ><span>THE PERFECT VACATION</span></div
         >
-        <a class="phone" href="https://wa.me/972505192599">050-519-2599</a>
+        <a class="phone" href="tel:+972505192599">050-519-2599</a>
       </div>
       <div class="wrap" style="width: 100%">
         <span class="brand-line">RAZ TOURS · מומחים לתאילנד</span><h1>תאילנד בקצב שלכם</h1>
@@ -53,10 +55,24 @@
         >
       </div>
     </header>
+    <section class="trust" aria-label="למה RAZ TOURS">
+      <div
+        ><i>★</i><p><b>5 כוכבים בגוגל</b><span>לקוחות ממליצים</span></p></div
+      >
+      <div
+        ><i>✈</i><p><b>מומחים לתאילנד</b><span>מסלול שנבנה בשבילכם</span></p></div
+      >
+      <div
+        ><i>✡</i><p><b>כשר ובתי חב״ד</b><span>לפי יעד, עם סטטוס ברור</span></p></div
+      >
+      <div
+        ><i>☏</i><p><b>מענה אנושי</b><span>צוות אמיתי, בטלפון ובוואטסאפ</span></p></div
+      >
+    </section>
     <nav class="guide-nav" id="main" aria-label="תפריט מדריך תאילנד">
-      <a href="#quiz">תכנון מסלול</a><a href="#dest">יעדים ומפה</a><a href="#transfers">מעברים</a
-      ><a href="#info">מידע וטיפים</a><a href="#activities">אטרקציות</a><a href="#stays">בתי מלון</a
-      ><a href="#kosher">כשר בתאילנד</a>
+      <a href="#quiz">תכנון מסלול</a><a href="#guides">מדריכי יעדים</a><a href="#dest">יעדים ומפה</a
+      ><a href="#areas">איפה לישון</a><a href="#transfers">מעברים</a><a href="#info">מידע וטיפים</a
+      ><a href="#activities">אטרקציות</a><a href="#stays">בתי מלון</a><a href="#kosher">כשר בתאילנד</a>
     </nav>
 
     <section class="band sea" id="quiz">
@@ -83,6 +99,13 @@
         <div class="plan" id="plan"></div>
       </div>
     </section>
+
+    <section class="band" id="guides"
+      ><div class="wrap guide-library">
+        <h2>מדריכי יעדים</h2
+        ><p>מדריך מלא לכל יעד: מתי לנסוע, איך מגיעים, איפה לישון, מה לעשות, אוכל וכשר, ומסלול מומלץ.</p
+        ><div id="guide-links" class="guide-links"></div> </div
+    ></section>
 
     <section class="band" id="dest">
       <div class="wrap">
@@ -357,6 +380,13 @@
         <div id="activity-filter"></div>
         <div id="activity-list"></div> </div
     ></section>
+    <section class="band" id="areas"
+      ><div class="wrap guide-library">
+        <h2>איפה לישון בכל יעד</h2
+        ><p>מדריך אזורים: מה יש בכל אזור, למי הוא מתאים ומה כדאי לדעת לפני שבוחרים מלון.</p
+        ><div id="area-filter"></div><div id="area-list"></div> </div
+    ></section>
+
     <section class="band" id="stays"
       ><div class="wrap guide-library">
         <h2>בתי מלון לפי יעד</h2
@@ -937,8 +967,13 @@
       <div class="wrap foot">
         <div>
           <h2>רוצים הצעה מדויקת?</h2>
-          <p>שלחו לנו את המסלול בוואטסאפ ונחזור אליכם עם טיסות, מלונות ומחיר.</p>
-          <a class="btn wa" href="https://wa.me/972505192599">דברו איתנו בוואטסאפ</a>
+          <p
+            >הצוות של RAZ TOURS יבנה איתכם את הטיול: טיסות, מלונות ומחיר. התקשרו או כתבו לנו, איך שנוח לכם.</p
+          >
+          <div class="contact-row"
+            ><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a
+            ><a class="btn wa" href="https://wa.me/972505192599">כתבו לנו בוואטסאפ</a></div
+          >
         </div>
         <div>
           <p
@@ -971,13 +1006,20 @@
     <script src="js/data/destinations.js"></script>
     <script src="js/data/images.js"></script>
     <script src="js/data/activities.js"></script>
+    <script src="js/data/areas.js"></script>
+    <script src="js/data/guides.js"></script>
+    <script src="js/data/route-map.js"></script>
     <script src="js/core.js"></script>
     <script src="js/quiz.js"></script>
     <script src="js/plan.js"></script>
     <script src="js/destinations.js"></script>
     <script src="js/guides.js"></script>
+    <script src="js/route-card.js"></script>
+    <script src="js/areas.js"></script>
+    <script src="js/guide-links.js"></script>
     <script src="js/main.js"></script>
     <script src="js/navigation.js"></script>
-    <script src="js/hero-logo.js"></script
+    <script src="js/hero-logo.js"></script>
+    <script src="js/effects.js"></script
   ></body>
 </html>
