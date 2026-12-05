@@ -61,7 +61,7 @@ function message(total) {
   if (A[0] != null) L.push(`מי נוסע: ${Q[0].o[A[0]]}`);
   if (travelers)
     L.push(
-      `הרכב: ${travelers.adults} מבוגרים, ${travelers.children} ילדים${travelers.ages.length ? " · גילאים: " + travelers.ages.join(", ") : ""}`,
+      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? `, ${travelers.children} ילדים עד גיל 12` : ""}`,
     );
   if (tripDates)
     L.push(
@@ -71,6 +71,7 @@ function message(total) {
   if (A[3]?.length) L.push(`חשוב לנו: ${A[3].map((i) => Q[3].o[i]).join(", ")}`);
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
   if (A[6]) L.push(`תקציב בש״ח לכל הנוסעים: ${A[6].toLocaleString("he-IL")}`);
+  if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
   L.push("", "אשמח להצעת מחיר.");
   return L.join("\n");
 }
