@@ -33,7 +33,7 @@ function renderPlan() {
       ? `<div class="alt">${options.map((o, i) => `<button class="chip" data-alt="${i}" aria-pressed="${i === pick}">${o.ids.map((id) => byId[id].name).join(" ← ")}</button>`).join("")}</div>`
       : "";
   el.innerHTML = `<h3>${plan.map((x) => byId[x.id].name).join(" · ")}</h3>
-    <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note"><strong>יעד תכנון ללינה: כ־${target.toLocaleString("he-IL")} ₪ ללילה לכל הנוסעים.</strong> החישוב מקצה 35% מתקציב הטיול ללינה. בחירות המלון הן דוגמאות לפי דרגת אירוח; מחיר, כמות חדרים וזמינות דורשים הצעה לתאריכים שלכם.</p>`}${alts}
+    <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note">המלונות במסלול נבחרו לפי התקציב שלכם. נשלח לכם הצעה מדויקת לתאריכים.</p>`}${alts}
     <ol class="stops">${plan
       .map((x, i) => {
         const d = byId[x.id];
