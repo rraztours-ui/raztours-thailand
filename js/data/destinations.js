@@ -1172,7 +1172,58 @@ const D = {
       aud: "משפחות, זוגות וחובבי טבע ותרבות",
       tags: ["טבע", "חופים", "שקט"],
       chabad: null,
-      hotels: [],
+      hotels: [
+        {
+          n: "JW Marriott Khao Lak Resort & Spa",
+          t: "קוק קאק · ריזורט גדול על החוף, מתאים למשפחות",
+          u: "https://www.google.com/maps/search/?api=1&query=JW%20Marriott%20Khao%20Lak%20Resort%20%26%20Spa%20Khao%20Lak",
+        },
+        {
+          n: "Pullman Khao Lak Resort",
+          t: "פקרנג · ריזורט על החוף, שקט",
+          u: "https://www.google.com/maps/search/?api=1&query=Pullman%20Khao%20Lak%20Resort%20Khao%20Lak",
+        },
+        {
+          n: "The Sarojin",
+          t: "פקרנג · בוטיק יוקרה למבוגרים בלבד [לבדיקה]",
+          u: "https://www.google.com/maps/search/?api=1&query=The%20Sarojin%20Khao%20Lak",
+        },
+        {
+          n: "Le Méridien Khao Lak Resort & Spa",
+          t: "באנג סאק · ריזורט גדול על החוף",
+          u: "https://www.google.com/maps/search/?api=1&query=Le%20M%C3%A9ridien%20Khao%20Lak%20Resort%20%26%20Spa%20Khao%20Lak",
+        },
+        {
+          n: "La Vela Khao Lak",
+          t: "קוק קאק · עיצוב מודרני על החוף [לבדיקה]",
+          u: "https://www.google.com/maps/search/?api=1&query=La%20Vela%20Khao%20Lak%20Khao%20Lak",
+        },
+        {
+          n: "Ramada Resort by Wyndham Khao Lak",
+          t: "באנג ניאנג · על החוף, קרוב לשוק",
+          u: "https://www.google.com/maps/search/?api=1&query=Ramada%20Resort%20by%20Wyndham%20Khao%20Lak%20Khao%20Lak",
+        },
+        {
+          n: "Moracea by Khao Lak Resort",
+          t: "באנג ניאנג · צעדים מהחוף",
+          u: "https://www.google.com/maps/search/?api=1&query=Moracea%20by%20Khao%20Lak%20Resort%20Khao%20Lak",
+        },
+        {
+          n: "The Waters Khao Lak by Katathani",
+          t: "נאנג טונג · קרוב למסעדות ולחוף",
+          u: "https://www.google.com/maps/search/?api=1&query=The%20Waters%20Khao%20Lak%20by%20Katathani%20Khao%20Lak",
+        },
+        {
+          n: "The Little Shore Khao Lak by Katathani",
+          t: "נאנג טונג · צעדים מהחוף",
+          u: "https://www.google.com/maps/search/?api=1&query=The%20Little%20Shore%20Khao%20Lak%20by%20Katathani%20Khao%20Lak",
+        },
+        {
+          n: "Nang Thong Bay Resort",
+          t: "נאנג טונג · על החוף, במרכז",
+          u: "https://www.google.com/maps/search/?api=1&query=Nang%20Thong%20Bay%20Resort%20Khao%20Lak",
+        },
+      ],
     },
   ],
   routes: [
