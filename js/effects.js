@@ -20,3 +20,23 @@
     });
   }
 }
+/* פרלקסה עדינה בתמונת הפתיחה */
+{
+  const hero = document.querySelector(".hero");
+  if (hero && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    let ticking = false;
+    addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = scrollY;
+          if (y < hero.offsetHeight) hero.style.setProperty("--py", `${Math.round(y * 0.3)}px`);
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+  }
+}
