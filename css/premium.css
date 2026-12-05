@@ -432,3 +432,49 @@ h3,
 .sh-guide {
   margin: 4px 0 14px;
 }
+.guide-links h3 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+.guide-link-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+.guide-link {
+  position: relative;
+  flex: none;
+  width: 180px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  color: #fff;
+  text-decoration: none;
+}
+.guide-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.guide-link:hover img {
+  transform: scale(1.06);
+}
+.guide-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgb(2 28 32 / 85%));
+}
+.guide-link span {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 14px;
+  bottom: 12px;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
