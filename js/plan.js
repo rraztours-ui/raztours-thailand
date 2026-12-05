@@ -13,7 +13,10 @@ const hotelRating = (h) => (h.stars ? `${h.stars} כוכבים` : "דירוג [�
 const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
 function suggestHotel(destination, target) {
   const tier = target < 300 ? 3 : target < 650 ? 4 : 5;
-  return destination.hotels.filter((h) => h.stars && h.stars <= tier).sort((a, b) => b.stars - a.stars)[0];
+  const level = (h) => h.stars || h.tier;
+  return destination.hotels
+    .filter((h) => level(h) && level(h) <= tier)
+    .sort((a, b) => level(b) - level(a))[0];
 }
 function ratingBadge(h) {
   return h.ratingSource
