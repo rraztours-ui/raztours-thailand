@@ -1485,3 +1485,10 @@ body {
   outline: 3px solid #f3b33d;
   outline-offset: 2px;
 }
+.travel-warning {
+  padding: 12px 16px;
+  border-inline-start: 4px solid #e0a43a;
+  border-radius: 10px;
+  background: #fff6e6;
+  color: #3d2c0b;
+}

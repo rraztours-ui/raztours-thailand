@@ -20,6 +20,7 @@
     $("g-credit").innerHTML = c ? `${esc(c.caption)} · ${esc(c.artist)} · ${esc(c.license)}` : "";
     const areas = AREAS[id];
     const paid = paidActivities[id] || [];
+    const warning = `<p class="travel-warning">לפני הנסיעה בדקו את <a href="https://www.gov.il/he/pages/thailand1" target="_blank" rel="noopener noreferrer">אזהרת המסע העדכנית לתאילנד באתר המטה לביטחון לאומי</a>.</p>`;
     const sections = [
       [
         "overview",
