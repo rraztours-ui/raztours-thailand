@@ -199,7 +199,7 @@ function finish() {
   options = feasible
     .map(([ids, txt]) => ({ ids, txt, s: score(ids) }))
     .sort((a, b) => b.s - a.s)
-    .slice(0, 3);
+    .slice(0, 2);
   chosenHotels.clear();
   pick = 0;
   usePick(total);
@@ -211,14 +211,9 @@ function finish() {
 }
 function usePick(total) {
   const o = options[pick];
-  plan = allocate(o.ids, total ?? tripNights());
+  if (total !== undefined) options.forEach(option => { option.recommendedNights = total; });
+  plan = o.draft?.map(stop => ({...stop})) ?? allocate(o.ids, o.recommendedNights ?? tripNights());
   why = o.txt;
-  const target = lodgingTarget(plan.reduce((sum, stop) => sum + stop.n, 0));
-  if (target !== null)
-    for (const stop of plan) {
-      const hotel = suggestHotel(byId[stop.id], target);
-      if (hotel && !chosenHotels.has(stop.id)) chosenHotels.set(stop.id, hotel.n);
-    }
   renderPlan();
 }
 $("qbox").addEventListener("click", (e) => {
