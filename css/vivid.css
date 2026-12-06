@@ -1,0 +1,116 @@
+/* כיוון "ים טרופי": רקע לבן ותכלת, טורקיז, כתום שקיעה לכפתורים ותמונת פתיחה לכל נושא. נטען אחרי premium.css. */
+:root {
+  --sand: light-dark(#f2fafb, #0c2427);
+  --card: light-dark(#ffffff, #123236);
+  --line: light-dark(#d8ecef, #24474b);
+  --soft: light-dark(#4d6467, #a9c3c0);
+  --sunset: linear-gradient(135deg, #ff8a5c, #ff5a6e);
+  --sea-grad: linear-gradient(135deg, #0aa5a8, #05343a);
+}
+body {
+  background: var(--sand);
+}
+.guide-library {
+  background: transparent;
+}
+
+/* כפתור ראשי בצבעי שקיעה, הזהב נשאר לפרטים קטנים */
+.btn.hot {
+  background: var(--sunset);
+  color: #fff;
+  box-shadow:
+    0 12px 30px -12px rgb(255 90 110 / 65%),
+    inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+.btn.hot:hover {
+  box-shadow: 0 16px 34px -12px rgb(255 90 110 / 75%);
+}
+
+/* פס האמון: אייקונים בטורקיז */
+.trust i {
+  background: var(--sea-grad);
+  color: #fff;
+}
+
+/* תפריט הנושאים */
+.guide-nav {
+  background: rgb(242 250 251 / 85%);
+}
+.guide-nav a[aria-current="location"] {
+  background: var(--sea-grad);
+  border-color: transparent;
+  box-shadow: 0 8px 20px -10px rgb(10 165 168 / 70%);
+}
+
+/* תמונת פתיחה לכל נושא */
+.band[id]:not(#quiz) {
+  position: relative;
+}
+.band[id]:not(#quiz)::before {
+  content: "";
+  display: block;
+  height: clamp(150px, 22vw, 260px);
+  margin: calc(-1 * clamp(40px, 6vw, 88px)) calc(-1 * max(5vw, 16px)) clamp(24px, 3vw, 40px);
+  background: var(--cover) center / cover no-repeat;
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+#guides {
+  --cover: url("../photos/destination-sam.jpg");
+}
+#dest {
+  --cover: url("../photos/hkt.jpg");
+}
+#transfers {
+  --cover: url("../photos/destination-kbi.jpg");
+}
+#info {
+  --cover: url("../photos/cmi.jpg");
+}
+#activities {
+  --cover: url("../photos/palace.jpg");
+}
+#areas {
+  --cover: url("../photos/bkk.jpg");
+}
+#stays {
+  --cover: url("../photos/destination-lak.jpg");
+}
+#kosher {
+  --cover: url("../photos/destination-pha.jpg");
+}
+
+/* כרטיסים לבנים עם מסגרת תכלת עדינה */
+.card,
+.activity-card,
+.area-card,
+.guide-library details {
+  background: #fff;
+  border-color: var(--line);
+}
+.guide-library details[open] {
+  border-color: #8fd8d6;
+}
+.chip[aria-pressed="true"] {
+  background: var(--sea-grad);
+  color: #fff;
+  border-color: transparent;
+}
+.sec-head h2::before,
+.guide-library > h2::before,
+.g-sec h2::before {
+  background: linear-gradient(90deg, #0aa5a8, #43d3c6);
+}
+
+/* עמודי מדריך */
+.g-toc {
+  background: rgb(242 250 251 / 90%);
+}
+.g-sec:nth-of-type(even) {
+  background: linear-gradient(180deg, #fff, #f2fbfb);
+}
+.g-facts div {
+  background: #eaf8f7;
+}
+.g-cta {
+  background: var(--sea-grad);
+}
