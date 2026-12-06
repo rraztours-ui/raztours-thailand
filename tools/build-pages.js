@@ -82,7 +82,8 @@ ${head
 </html>
 `;
   fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, slug, "index.html"), html);
+  const a11y = (h) => h.replace(/(<a\b[^>]*target="_blank"[^>]*>)([\s\S]*?)<\/a>/g, (m, o, t) => t.includes("sr-only") ? m : `${o}${t}<span class="sr-only"> (נפתח בחלון חדש)</span></a>`);
+  fs.writeFileSync(path.join(ROOT, slug, "index.html"), a11y(html));
   console.log("built", `/${slug}/`);
 }
 urls.push(require("./build-info")(ROOT, SITE, head, attr));

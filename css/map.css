@@ -148,3 +148,8 @@ nav button[aria-pressed="true"] {
   font-size: clamp(11px, 2.6vw, 14px);
   font-weight: 700;
 }
+
+.skip-link{position:absolute;inset-inline-start:8px;top:-60px;background:#03252a;color:#fff;padding:10px 14px;border-radius:8px;z-index:99}
+.skip-link:focus{top:8px}
+:focus-visible{outline:3px solid #e8743b;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
