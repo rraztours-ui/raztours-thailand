@@ -85,6 +85,7 @@ ${head
   fs.writeFileSync(path.join(ROOT, slug, "index.html"), html);
   console.log("built", `/${slug}/`);
 }
+urls.push(require("./build-info")(ROOT, SITE, head, attr));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
