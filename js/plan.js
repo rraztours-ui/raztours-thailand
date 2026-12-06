@@ -183,7 +183,7 @@ function tripDetailLines() {
   if (A[0] != null) L.push(`מי נוסע: ${Q[0].o[A[0]]}`);
   if (travelers)
     L.push(
-      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? `, ${travelers.children} ילדים עד גיל 12` : ""}${travelers.teens ? `, ${travelers.teens} ילדים מעל גיל 12` : ""}`,
+      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? `, ${travelers.children} ילדים` : ""}`,
     );
   if (tripDates)
     L.push(

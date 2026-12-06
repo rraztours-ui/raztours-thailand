@@ -16,8 +16,8 @@ function renderQ() {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
-    const group = travelers ?? { adults: "", children: "0", teens: 0, ages: [] };
-    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים עד גיל 12 <small>(בתאריך הטיול)</small> <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><label>ילדים מעל גיל 12 <input type="number" id="teens" min="0" max="30" value="${group.teens ?? 0}"></label><div id="child-ages" class="trip-fields" hidden></div></div>`;
+    const group = travelers ?? { adults: "", children: "0" };
+    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים <input type="number" id="children" min="0" max="30" required value="${group.children}"></label></div>`;
   }
   if (step === 1)
     body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
@@ -29,15 +29,7 @@ function renderQ() {
     ${q.multi || q.budget || step <= 1 ? `<button class="btn hot" id="next">${last ? "הציגו לי מסלול" : "המשך"}</button>` : ""}
     ${q.budget ? `<button class="btn ghost" id="own-plan">רוצים מסלול משלכם?</button>` : ""}</div>
     <p class="q-error" id="quiz-error" role="alert" hidden></p>`;
-  if (step === 0) renderChildAges(travelers?.ages ?? []);
 }
-function renderChildAges() {
-  /* גילאי ילדים לא נדרשים: מספיק מספר הילדים עד גיל 12 */
-}
-const ageFields = () => [...document.querySelectorAll("#child-ages input")];
-$("qbox").addEventListener("input", (e) => {
-  if (e.target.id === "children") renderChildAges(ageFields().map((field) => field.value));
-});
 function quizError(message) {
   $("quiz-error").textContent = message;
   $("quiz-error").hidden = false;
@@ -80,17 +72,10 @@ $("qbox").addEventListener("click", (e) => {
         quizError("כתבו כמה ילדים נוסעים.");
         return;
       }
-      if (A[0] === 2 && !($("teens").valueAsNumber >= 1)) {
-        quizError("כתבו כמה ילדים מעל גיל 12 נוסעים.");
-        return;
-      }
-      const ages = ageFields();
-      if (![$("adults"), $("children"), ...ages].every((field) => field.reportValidity())) return;
+      if (![$("adults"), $("children")].every((field) => field.reportValidity())) return;
       travelers = {
         adults: $("adults").valueAsNumber,
         children: $("children").valueAsNumber,
-        teens: $("teens").valueAsNumber || 0,
-        ages: ages.map((field) => field.valueAsNumber),
       };
     }
     if (step === 1) {
@@ -163,8 +148,8 @@ function score(ids) {
       s += d.tags.filter((t) => want.includes(t)).length * 3 + season(d, m) * 2;
     }
     if (party === 1 && ["phi", "tao", "pha"].includes(d.id)) s -= 4;
-    if ((party === 0 || party === 3 || party === 4) && ["phi", "pha", "tao"].includes(d.id)) s += 1;
-    if ([1, 2].includes(party) && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
+    if ((party === 0 || party === 2 || party === 3) && ["phi", "pha", "tao"].includes(d.id)) s += 1;
+    if (party === 1 && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
   }
   if (ch === 0 && stops.some((d) => !d.chabad)) s -= 100;
   const minN = stops.reduce((t, d) => t + d.lo, 0);
