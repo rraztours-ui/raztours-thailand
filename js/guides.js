@@ -81,7 +81,7 @@ function openSheet(id) {
   $("sheet").innerHTML =
     `<div class="sh-img">${img(id) ? `<img src="${img(id)}" alt="${esc(c?.caption || d.name)}">` : ""}<button class="close" id="cls" aria-label="סגירה">✕</button>
     ${c ? `<span class="credit">${esc(c.caption)} · ${esc(c.artist)} · ${esc(c.license)}</span>` : ""}</div>
-    <div class="sh"><h3>${d.name}</h3><p>${esc(d.sum)}</p>${typeof GUIDES !== "undefined" && GUIDES[id] ? `<a class="btn hot sh-guide" href="destination.html?d=${id}">למדריך המלא על ${esc(d.name)} ←</a>` : ""}
+    <div class="sh"><h3>${d.name}</h3><p>${esc(d.sum)}</p>${typeof GUIDES !== "undefined" && GUIDES[id] ? `<a class="btn hot sh-guide" href="${guideUrl(id)}">למדריך המלא על ${esc(d.name)} ←</a>` : ""}
     <dl class="facts">
       <div><dt>למי מתאים</dt><dd>${esc(d.aud)}</dd></div>
       <div><dt>כמה לילות</dt><dd>${d.hi ? `${d.lo}–${d.hi} לילות` : "מתאים כטיול יום מפטאיה"}</dd></div>

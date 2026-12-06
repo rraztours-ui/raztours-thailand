@@ -1,0 +1,93 @@
+/* מייצר עמוד HTML קבוע לכל מדריך יעד (למשל /phuket/index.html), וגם sitemap.xml.
+ * מריצים אחרי כל שינוי בקבצי הנתונים:  node tools/build-pages.js
+ * לא צריך התקנות. */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.join(__dirname, "..");
+const SITE = "https://thailand.raztours.co.il";
+const ctx = vm.createContext({ console, encodeURIComponent, URL });
+for (const f of [
+  "data/destinations.js",
+  "data/images.js",
+  "data/activities.js",
+  "data/areas.js",
+  "data/guides.js",
+  "core.js",
+  "guide-render.js",
+]) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f), "utf8"), ctx, { filename: f });
+}
+const { guideContent, GUIDE_SLUGS, GUIDES } = vm.runInContext("({ guideContent, GUIDE_SLUGS, GUIDES })", ctx);
+const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const head = fs.readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8");
+
+const urls = [`${SITE}/`];
+for (const id of Object.keys(GUIDES)) {
+  const slug = GUIDE_SLUGS[id];
+  const g = guideContent(id);
+  if (!slug || !g) continue;
+  const url = `${SITE}/${slug}/`;
+  urls.push(url);
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.description,
+    image: `${SITE}/${g.image}`,
+    inLanguage: "he",
+    mainEntityOfPage: url,
+    about: {
+      "@type": "TouristDestination",
+      name: g.name,
+      containedInPlace: { "@type": "Country", name: "Thailand" },
+    },
+    publisher: {
+      "@type": "TravelAgency",
+      name: "RAZ TOURS",
+      url: "https://www.raztours.co.il/",
+      telephone: "+972505192599",
+    },
+  };
+  const html = `<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+${head
+  .replace("{{TITLE}}", attr(g.title))
+  .replaceAll("{{DESCRIPTION}}", attr(g.description))
+  .replaceAll("{{URL}}", url)
+  .replace("{{IMAGE}}", `${SITE}/${g.image}`)
+  .replace("{{OGTITLE}}", attr(`מדריך ${g.name} | RAZ TOURS`))}
+    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#guide">דלגו לתוכן</a>
+    <header class="g-hero" style="background-image: url('/${g.image}')">
+      <div class="g-top">
+        <a class="g-back" href="/#guides">→ כל המדריכים</a>
+        <a class="phone" href="tel:+972505192599">050-519-2599</a>
+      </div>
+      <div class="g-hero-text">
+        <span class="brand-line">RAZ TOURS · מדריך יעד</span>
+        <h1>${attr(g.name)}</h1>
+        <p>${attr(g.tagline)}</p>
+        <span class="credit">${attr(g.credit)}</span>
+      </div>
+    </header>
+    <nav class="g-toc" aria-label="תוכן המדריך">${g.toc}</nav>
+    <main class="g-main" id="guide" tabindex="-1">${g.body}</main>
+    <footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a><br />© ${new Date().getFullYear()} RAZ TOURS. כל הזכויות שמורות. התמונות שייכות לבעליהן ומשמשות לפי הרישיון המצוין בכל תמונה. תמונות המלונות באדיבות המלונות, דרך מערכת SKY 360. <a href="/accessibility.html">הצהרת נגישות</a></footer>
+  </body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, slug, "index.html"), html);
+  console.log("built", `/${slug}/`);
+}
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(
+  path.join(ROOT, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`,
+);
+console.log("sitemap:", urls.length, "urls");
