@@ -1,0 +1,101 @@
+/* בניית תוכן מדריך יעד כמחרוזת HTML. משמש גם את הדפדפן וגם את tools/build-pages.js שמייצר עמודים קבועים לגוגל. */
+const GUIDE_SLUGS = {
+  bkk: "bangkok",
+  hkt: "phuket",
+  sam: "koh-samui",
+  kbi: "krabi",
+  pha: "koh-phangan",
+  phi: "koh-phi-phi",
+  cmi: "chiang-mai",
+  pty: "pattaya",
+  lak: "khao-lak",
+  lan: "koh-lanta",
+  tao: "koh-tao",
+  cha: "koh-chang",
+  cri: "chiang-rai",
+  hua: "hua-hin",
+  kol: "koh-larn",
+  kan: "kanchanaburi",
+  pai: "pai",
+  ayu: "ayutthaya",
+  sok: "khao-sok",
+  udo: "udon-thani",
+  ubo: "ubon-ratchathani",
+};
+const guideUrl = (id) => `/${GUIDE_SLUGS[id]}/`;
+
+function guideContent(id) {
+  const d = byId[id];
+  const g = GUIDES[id];
+  if (!d || !g) return null;
+  const list = (rows) =>
+    `<div class="g-list">${rows.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>`;
+  const bullets = (rows) => `<ul class="g-bullets">${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const areas = AREAS[id];
+  const paid = paidActivities[id] || [];
+  const warning = `<p class="travel-warning">לפני הנסיעה בדקו את <a href="https://www.gov.il/he/pages/thailand1" target="_blank" rel="noopener noreferrer">אזהרת המסע העדכנית לתאילנד באתר המטה לביטחון לאומי</a>.</p>`;
+  const sections = [
+    [
+      "overview",
+      "סקירה",
+      g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
+        `<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`,
+    ],
+    ["when", `מתי לטוס ל${d.name}`, bullets(g.when)],
+    ["getting", "איך מגיעים ואיך מתניידים", list(g.getting)],
+    [
+      "areas",
+      `איפה לישון ב${d.name}`,
+      areas
+        ? `<p class="g-lead">${esc(areas.intro)}</p><div class="area-grid">${areas.areas.map((a) => `<article class="area-card"><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`).join("")}</div>`
+        : "",
+    ],
+    ["see", "מה חובה לראות", list(g.mustSee)],
+    ["families", "למשפחות עם ילדים", list(g.families)],
+    ["couples", "לזוגות", list(g.couples)],
+    ["trips", "טיולי יום", list(g.dayTrips)],
+    [
+      "tickets",
+      "אטרקציות בתשלום",
+      paid.length
+        ? `<div class="g-list">${paid.map(([n, x, u]) => `<div><h3>${esc(n)}</h3><p>${esc(x)}</p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">לאתר הרשמי</a>` : ""}</div>`).join("")}</div>`
+        : "",
+    ],
+    ["food", "אוכל", bullets(g.food)],
+    [
+      "kosher",
+      "כשר וחב״ד",
+      `<p class="g-lead">${esc(g.kosher)}</p><a class="btn ghost-dark" href="/#kosher">לרשימת הכשר המלאה</a>`,
+    ],
+    [
+      "hotels",
+      `מלונות מומלצים ב${d.name}`,
+      d.hotels.length
+        ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(d.name)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}</article>`).join("")}</div>`
+        : "",
+    ],
+    ["plan", "מסלול מומלץ", list(g.itinerary)],
+    ["tips", "טיפים חשובים", bullets(g.tips) + warning],
+  ].filter(([, , b]) => b);
+  const c = D.credits[id];
+  return {
+    title: `מדריך ${d.name} לישראלים: איפה לישון, מה לעשות ומתי לטוס | RAZ TOURS`,
+    description:
+      `${g.tagline}. מדריך מלא ל${d.name}: אזורים ומלונות, אטרקציות, כשר, מסלול מומלץ וטיפים מ־RAZ TOURS.`.slice(
+        0,
+        160,
+      ),
+    name: d.name,
+    tagline: g.tagline,
+    image: img(id),
+    credit: c ? `${c.caption} · ${c.artist} · ${c.license}` : "",
+    toc: sections.map(([sid, t]) => `<a href="#${sid}">${esc(t)}</a>`).join(""),
+    body:
+      sections
+        .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(t)}</h2>${b}</section>`)
+        .join("") +
+      `<section class="g-sec g-cta"><h2>רוצים את ${esc(d.name)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
+      <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
+  };
+}
+if (typeof module !== "undefined") module.exports = { guideContent, GUIDE_SLUGS };

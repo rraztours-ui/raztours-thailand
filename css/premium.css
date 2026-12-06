@@ -406,6 +406,7 @@ h3,
   background: var(--card);
   box-shadow: var(--shadow-1);
 }
+.area-card h3,
 .area-card h4 {
   margin: 0 0 6px;
   font-family: var(--display);

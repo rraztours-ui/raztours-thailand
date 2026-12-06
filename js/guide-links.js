@@ -7,7 +7,7 @@
       ids
         .map(
           (d) =>
-            `<a class="guide-link" href="destination.html?d=${d.id}"><img src="${img(d.id)}" alt="" loading="lazy"><span>${esc(d.name)}</span></a>`,
+            `<a class="guide-link" href="${guideUrl(d.id)}"><img src="${img(d.id)}" alt="" loading="lazy"><span>${esc(d.name)}</span></a>`,
         )
         .join("") +
       `</div>`;
