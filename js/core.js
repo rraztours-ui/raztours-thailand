@@ -56,3 +56,21 @@ let step = 0,
   options = [],
   pick = 0,
   why = "";
+
+/* נגישות: הודעה לקורא מסך על קישורים שנפתחים בחלון חדש */
+{
+  const mark = (root) =>
+    root.querySelectorAll?.('a[target="_blank"]:not([data-nt])').forEach((a) => {
+      a.dataset.nt = "1";
+      const s = document.createElement("span");
+      s.className = "sr-only";
+      s.textContent = " (נפתח בחלון חדש)";
+      a.append(s);
+    });
+  const run = () => {
+    mark(document);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(mark))).observe(document.body, { childList: true, subtree: true });
+  };
+  if (typeof document !== "undefined")
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
+}
