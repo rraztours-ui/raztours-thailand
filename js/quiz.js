@@ -28,13 +28,19 @@ function renderQ() {
     <div class="qnav"><button class="link" id="back" ${step ? "" : "hidden"}>→ חזרה</button>
     ${q.multi || q.budget || step <= 1 ? `<button class="btn hot" id="next">${last ? "הציגו לי מסלול" : "המשך"}</button>` : ""}
     ${q.budget ? `<button class="btn ghost" id="own-plan">רוצים מסלול משלכם?</button>` : ""}</div>
-    <p class="q-error" id="quiz-error" role="alert" hidden></p>`;
+    <p class="q-error" id="quiz-error" role="alert" hidden></p>
+    <a class="q-wa" target="_blank" rel="noopener" href="${quizWaHref()}">מעדיפים שנבנה לכם? שלחו לצוות שלנו את הפרטים בוואטסאפ</a>`;
+}
+function quizWaHref() {
+  const L = ["שלום RAZ TOURS! אשמח שתבנו לי מסלול לתאילנד 🇹🇭", "", ...tripDetailLines()];
+  return `https://wa.me/972505192599?text=${encodeURIComponent(L.join("\n"))}`;
 }
 function quizError(message) {
   $("quiz-error").textContent = message;
   $("quiz-error").hidden = false;
 }
 $("qbox").addEventListener("click", (e) => {
+  if (e.target.classList?.contains("q-wa")) e.target.href = quizWaHref();
   const o = e.target.closest(".opt"),
     q = Q[step];
   if (o) {
@@ -192,7 +198,7 @@ function finish() {
   $("qbox").innerHTML = `<div class="prog">${Q.map(() => `<i class="on"></i>`).join("")}</div>
     <h3 class="q" style="margin:0">הנה המסלול שהכי מתאים לכם${m ? ` ל${m}` : ""}</h3>
     <div class="qnav"><button class="link" id="again">↺ לענות שוב</button></div>`;
-  $("plan").scrollIntoView({ behavior: "smooth", block: "start" });
+  requestAnimationFrame(() => ($("rc-send") || $("plan")).scrollIntoView({ behavior: "smooth", block: "center" }));
 }
 function usePick(total) {
   const o = options[pick];
