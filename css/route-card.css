@@ -142,3 +142,35 @@
     opacity: 1;
   }
 }
+.rc-send {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 16px 20px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 14px 34px -12px rgb(14 122 64 / 75%);
+}
+.rc-send-note {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+.rc-link {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: #f3d9a4;
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media print {
+  .rc-send,
+  .rc-send-note {
+    display: none !important;
+  }
+}

@@ -37,8 +37,14 @@
           })
           .join("");
       })()}</ol>
-      <div class="rc-actions"><button type="button" class="btn ghost-dark" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="btn ghost-dark" id="rc-share">שתפו</button></div></div>`;
+      <a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
+    const send = $("rc-send");
+    const syncSend = () =>
+      (send.href =
+        $("plan-wa")?.href || `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`);
+    syncSend();
+    send.addEventListener("click", syncSend);
     $("rc-pdf").onclick = () => print();
     $("rc-share").onclick = async () => {
       const text = message(total);
