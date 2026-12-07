@@ -1037,6 +1037,7 @@ const D = {
         },
         {
           n: "Page 10 Hotel",
+          stars: 4,
           t: "מלון · מלון במרכז פטאיה",
           u: "https://www.page10hotel.com/",
           tier: 3,
@@ -1049,6 +1050,7 @@ const D = {
         },
         {
           n: "Sunbeam Hotel Pattaya",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/312051431",
           tier: 3,
@@ -1062,6 +1064,7 @@ const D = {
         },
         {
           n: "Basaya Beach Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/259502643",
           tier: 4,
