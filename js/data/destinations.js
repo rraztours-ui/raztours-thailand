@@ -708,6 +708,7 @@ const D = {
       hotels: [
         {
           n: "Koh Tao Cabana",
+          stars: 4,
           t: "חוף סאירי · בסיס לחופשת חוף",
           u: "https://kohtaocabana.com/",
           tier: 4,
@@ -721,6 +722,7 @@ const D = {
         },
         {
           n: "Ananda Villa",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/2419524753",
           tier: 3,
