@@ -199,3 +199,4 @@ body {
 .g-more>summary::after{content:"▾"}
 .g-more[open]>summary::after{content:"▴"}
 .g-more>.g-list{margin-top:14px}
+.g-more{font-size:inherit;color:inherit}
