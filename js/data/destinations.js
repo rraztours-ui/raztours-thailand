@@ -525,6 +525,7 @@ const D = {
         },
         {
           n: "Banana Fan Sea Resort",
+          stars: 4,
           t: "צ׳אוונג",
           u: "https://chabadthailand.co.il/hotels/",
           tier: 4,
@@ -555,6 +556,7 @@ const D = {
         },
         {
           n: "Nora Buri Resort & Spa",
+          stars: 5,
           t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי",
           u: "https://www.noraburiresort.com/chaweng/contact-hotel.html",
           tier: 5,
@@ -567,6 +569,7 @@ const D = {
         },
         {
           n: "Chaweng Garden Beach Resort",
+          stars: 3,
           t: "מלון · ריזורט חוף בצ׳אוונג",
           u: "https://www.chawenggarden.com/",
           tier: 3,
