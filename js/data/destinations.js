@@ -1064,18 +1064,21 @@ const D = {
       hotels: [
         {
           n: "OZO North Pattaya",
+          stars: 4,
           t: "צפון פטאיה · בסיס עירוני סמוך לאזור החוף",
           u: "https://www.ozohotels.com/hotels-resorts",
           tier: 4,
         },
         {
           n: "Dusit Thani Pattaya",
+          stars: 5,
           t: "צפון פטאיה · ריזורט ליד החוף",
           u: "https://www.dusit.com/dusitthani-pattaya/",
           tier: 5,
         },
         {
           n: "Sandy Spring Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/301331693",
           tier: 3,
@@ -1089,6 +1092,7 @@ const D = {
         },
         {
           n: "Flipper House",
+          stars: 3,
           t: "מלון · מלון בפטאיה, ליד אזור החוף",
           u: "https://www.flipperhotels.com/flipper_house/",
           tier: 3,
@@ -1116,12 +1120,14 @@ const D = {
         },
         {
           n: "LK The Empress",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/201248564",
           tier: 4,
         },
         {
           n: "Sunshine Hotel and Residences",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/153538003",
           tier: 3,
