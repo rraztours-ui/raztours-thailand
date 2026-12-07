@@ -28,8 +28,15 @@ function guideContent(id) {
   const d = byId[id];
   const g = GUIDES[id];
   if (!d || !g) return null;
-  const list = (rows) =>
-    `<div class="g-list">${rows.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>`;
+  const list = (rows, photos = {}) =>
+    `<div class="g-list">${rows.map(([title, description]) => {
+      const photo = photos[title];
+      const figure = photo
+        ? `<figure class="g-attraction-photo"><img src="/${esc(photo.path)}" width="1000" height="${photo.height}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${photo.licenseUrl ? `<a href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>` : esc(photo.license)} · הותאם לגודל התצוגה</figcaption></figure>`
+        : "";
+      return `<div>${figure}<h3>${esc(title)}</h3><p>${esc(description)}</p></div>`;
+    }).join("")}</div>`;
+  const photos = GUIDE_PHOTOS[id] || {};
   const bullets = (rows) => `<ul class="g-bullets">${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const areas = AREAS[id];
   const paid = paidActivities[id] || [];
@@ -50,10 +57,10 @@ function guideContent(id) {
         ? `<p class="g-lead">${esc(areas.intro)}</p><div class="area-grid">${areas.areas.map((a) => `<article class="area-card"><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`).join("")}</div>`
         : "",
     ],
-    ["see", "מה חובה לראות", list(g.mustSee)],
+    ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee)],
     ["families", "למשפחות עם ילדים", list(g.families)],
     ["couples", "לזוגות", list(g.couples)],
-    ["trips", "טיולי יום", list(g.dayTrips)],
+    ["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips)],
     [
       "tickets",
       "אטרקציות בתשלום",
