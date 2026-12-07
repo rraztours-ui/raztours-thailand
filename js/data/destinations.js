@@ -997,6 +997,7 @@ const D = {
         },
         {
           n: "Diamond Park Inn Chiang Rai Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/541553869",
           tier: 4,
