@@ -356,12 +356,14 @@ const D = {
       hotels: [
         {
           n: "SAii Phi Phi Island Village",
+          stars: 5,
           t: "מפרץ לו בה קאו בפי פי דון",
           u: "https://www.saiihotels.com/phiphiisland-village/",
           tier: 4,
         },
         {
           n: "Phi Phi Holiday Resort",
+          stars: 4,
           t: "חוף לאם טונג בצפון פי פי דון",
           u: "https://www.phiphiholidayresort.com/",
           tier: 4,
