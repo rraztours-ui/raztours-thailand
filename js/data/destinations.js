@@ -753,24 +753,28 @@ const D = {
         },
         {
           n: "Thalassa Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/5082985617",
           tier: 3,
         },
         {
           n: "Lotus Resort",
+          stars: 3,
           t: "מלון · Lotus Paradise Resort באזור סאירי בקו טאו",
           u: "https://lotusresortkohtao.com/accomodations",
           tier: 3,
         },
         {
           n: "Cape Shark Pool Villas",
+          stars: 4,
           t: "מלון · וילות עם בריכות פרטיות בקו טאו",
           u: "https://www.capesharkvillas.com/",
           tier: 4,
         },
         {
           n: "Haadtien Resort",
+          stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/1617098913",
           tier: 4,
