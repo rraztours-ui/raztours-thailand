@@ -653,6 +653,7 @@ const D = {
         },
         {
           n: "Sense Asia Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481146207",
           tier: 3,
@@ -666,6 +667,7 @@ const D = {
         },
         {
           n: "Cyana Beach Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481469587",
           tier: 3,
