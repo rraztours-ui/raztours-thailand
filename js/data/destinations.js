@@ -443,6 +443,7 @@ const D = {
         },
         {
           n: "Lanta Sand Resort & Spa",
+          stars: 4,
           t: "לונג ביץ׳ (פרא אה) · לינה על החוף במערב האי",
           u: "https://www.lantasand.com/",
           tier: 4,
