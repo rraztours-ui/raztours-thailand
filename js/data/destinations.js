@@ -454,12 +454,14 @@ const D = {
         },
         {
           n: "The Lazy Lodge",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/13245546912",
           tier: 2,
         },
         {
           n: "Tropicana Lanta Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/1232892166",
           tier: 3,
@@ -484,6 +486,7 @@ const D = {
         },
         {
           n: "Alanta Villa",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/1232892168",
           tier: 3,
