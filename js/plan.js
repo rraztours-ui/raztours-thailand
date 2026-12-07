@@ -9,7 +9,7 @@ function connLabel(a, b) {
   );
 }
 const chosenHotels = new Map();
-const hotelRating = (h) => (h.stars ? `${h.stars} כוכבים` : "דירוג יאושר בהצעה");
+const hotelRating = (h) => `${h.stars} כוכבים`;
 const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
 function suggestHotel(destination, target) {
   const tier = target < 300 ? 3 : target < 650 ? 4 : 5;
@@ -19,6 +19,7 @@ function suggestHotel(destination, target) {
     .sort((a, b) => level(b) - level(a))[0];
 }
 function ratingBadge(h) {
+  if (!h.stars) return "";
   return h.ratingSource
     ? `<a class="hotel-rating" href="${esc(h.ratingSource)}" aria-label="מקור לדירוג ${esc(h.n)}">${hotelRating(h)}</a>`
     : `<span class="hotel-rating pending">${hotelRating(h)}</span>`;
