@@ -215,13 +215,13 @@ const D = {
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4678986913",
           tier: 3,
-        },
+         stars: 4 },
         {
           n: "DoubleTree by Hilton Phuket Banthai Resort",
           t: "מלון",
           u: "https://www.openstreetmap.org/way/215781334",
           tier: 4,
-        },
+         stars: 4 },
         {
           n: "Andaman Embrace Resort & Spa Patong Phuket",
           t: "פאטונג · ריזורט עם בריכות חיצוניות בקרבת החוף · 2 Hadpatong Road",
@@ -234,7 +234,7 @@ const D = {
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4685673929",
           tier: 3,
-        },
+         stars: 4 },
         {
           n: "Paksaa Boutique Hotel",
           t: "מלון",
