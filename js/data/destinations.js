@@ -1098,6 +1098,7 @@ const D = {
       hotels: [
         {
           n: "Hua Hin Marriott Resort & Spa",
+          stars: 5,
           t: "על החוף, באזור מרכזי · דוגמה לריזורט למשפחות",
           u: "https://www.marriott.com/en-us/hotels/hhqmr-hua-hin-marriott-resort-and-spa/overview/",
           tier: 5,
