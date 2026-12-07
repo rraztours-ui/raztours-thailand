@@ -862,6 +862,7 @@ const D = {
         },
         {
           n: "Dusit Princess Chiang Mai",
+          stars: 4,
           t: "אזור שוק הלילה · גישה נוחה לשיטוט בעיר",
           u: "https://www.dusit.com/dusitprincess-chiangmai/",
           tier: 4,
@@ -880,6 +881,7 @@ const D = {
         },
         {
           n: "dusitD2 Chiang Mai Hotel",
+          stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/99685197",
           tier: 4,
@@ -892,6 +894,7 @@ const D = {
         },
         {
           n: "Away Chiang Mai Thapae Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/12642191034",
           tier: 4,
