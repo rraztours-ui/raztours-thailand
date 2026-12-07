@@ -330,6 +330,7 @@ const D = {
         },
         {
           n: "Wake Up Aonang",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/13678010949",
           tier: 3,
