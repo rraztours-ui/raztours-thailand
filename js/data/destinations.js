@@ -904,12 +904,14 @@ const D = {
         },
         {
           n: "At Chiang Mai Hotel",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/324215297",
           tier: 3,
         },
         {
           n: "U Chiang Mai",
+          stars: 4,
           t: "מלון · מלון בוטיק בצ׳יאנג מאי",
           u: "https://www.uhotelsresorts.com/uchiangmai/",
           tier: 4,
@@ -923,6 +925,7 @@ const D = {
         },
         {
           n: "Suriwongse Hotel Chiang Mai",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/99685196",
           tier: 4,
@@ -943,6 +946,7 @@ const D = {
         },
         {
           n: "Tamarind Village",
+          stars: 4,
           t: "מלון · מלון בוטיק בעיר העתיקה של צ׳יאנג מאי",
           u: "https://tamarindvillage.com/en/index.php",
           tier: 4,
