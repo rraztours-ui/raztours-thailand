@@ -690,6 +690,7 @@ const D = {
         },
         {
           n: "Sairee Hut Resort",
+          stars: 3,
           t: "חוף סאירי · בסיס לטיול באזור החוף",
           u: "https://www.kohtaosaireehutresort.com/",
           tier: 3,
