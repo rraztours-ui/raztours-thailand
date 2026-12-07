@@ -216,12 +216,6 @@ const D = {
           tier: 3,
         },
         {
-          n: "Red Planet Patong",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/252281925",
-          tier: 3,
-        },
-        {
           n: "DoubleTree by Hilton Phuket Banthai Resort",
           t: "מלון · זמינות ופעילות [לבדיקה]",
           u: "https://www.openstreetmap.org/way/215781334",
@@ -229,8 +223,8 @@ const D = {
         },
         {
           n: "Andaman Embrace Resort & Spa Patong Phuket",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/4685673928",
+          t: "פאטונג · ריזורט עם בריכות חיצוניות בקרבת החוף · 2 Hadpatong Road",
+          u: "https://www.andamanembrace.com/hotel-information/",
           tier: 4,
         },
         {
@@ -247,8 +241,8 @@ const D = {
         },
         {
           n: "P.S Hotel & Restaurant",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/317139089",
+          t: "פאטונג · מלון מרכזי למי שרוצה לצאת ברגל למסעדות ולקניות · 157 Ratuthid Road",
+          u: "https://www.pshotel.com/",
           tier: 3,
         },
         {
@@ -305,9 +299,11 @@ const D = {
         },
         {
           n: "Anyavee Ban AoNang Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/4601049190",
+          t: "או נאנג · בריכה חיצונית וקרבה לחוף · 211 Moo 2, Ao Nang Beach",
+          u: "https://www.google.co.th/travel/hotels/entity/ChkI1ZaTr9uaouZJGg0vZy8xMWNsXzRkYjdjEAE",
           tier: 4,
+          stars: 3,
+          ratingSource: "https://www.google.co.th/travel/hotels/entity/ChkI1ZaTr9uaouZJGg0vZy8xMWNsXzRkYjdjEAE",
         },
         {
           n: "Krabi Tipa Resort",
@@ -386,15 +382,19 @@ const D = {
         },
         {
           n: "Phi Phi Island Cabana",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/321459076",
+          t: "מפרץ טונסאי · מלון על קו המים עם בריכה ובריכת ילדים · 58 Moo 7, Ko Phi Phi Don",
+          u: "https://www.phiphiislandcabana.com/",
           tier: 4,
+          stars: 3,
+          ratingSource: "https://www.phiphiislandcabana.com/",
         },
         {
           n: "Phi phi hotel",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/4550703795",
+          t: "טונסאי · במרחק הליכה קצר מהמזח ומהחנויות · 129 Moo 7, Ko Phi Phi Don",
+          u: "https://www.booking.com/threestars/district/th/phi-phi-don/tonsaibay.html",
           tier: 3,
+          stars: 3,
+          ratingSource: "https://www.booking.com/threestars/district/th/phi-phi-don/tonsaibay.html",
         },
         {
           n: "PP Mountain Beach Resort",
@@ -404,14 +404,14 @@ const D = {
         },
         {
           n: "Phi Phi Harbor View",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/13666135561",
+          t: "בין טונסאי ללוה דאלום · בריכה חיצונית לצד הים · 58/1 Moo 7, Ko Phi Phi Don",
+          u: "https://www.phiphi-harbourview.com/reservation.php",
           tier: 3,
         },
         {
           n: "Phi Phi Nice Beach Resort",
-          t: "בית הארחה · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/3678511062",
+          t: "קו פי פי דון · אפשרות לינה בקרבת החוף · 17/1 Moo 7, Ko Phi Phi Don",
+          u: "https://www.google.com/travel/hotels/entity/CiMI-PGJiZ-Wqo4VEMqWlZ-4x_yEMhoNL2cvMTF6NHNsYzB4axAC",
           tier: 3,
         },
       ],
