@@ -67,7 +67,6 @@ const D = {
           searchUrl:
             "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoicml2YV9zdXJ5YV9iYW5na29rX2hvdGVsIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
           stars: 4,
-          ratingSource: "https://www.booking.com/hotel/th/riva-surya-bangkok.html",
         },
         {
           n: "ibis Bangkok Siam",
@@ -87,7 +86,6 @@ const D = {
           searchUrl:
             "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaG9saWRheV9pbm5fZXhwcmVzc19iYW5na29rX3NpYW0iLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
           stars: 4,
-          ratingSource: "https://www.booking.com/hotel/th/holiday-inn-express-bangkok-siam.html",
         },
         {
           n: "Happy3 Residence",
@@ -397,10 +395,8 @@ const D = {
         {
           n: "Phi phi hotel",
           t: "טונסאי · במרחק הליכה קצר מהמזח ומהחנויות · 129 Moo 7, Ko Phi Phi Don",
-          u: "https://www.booking.com/threestars/district/th/phi-phi-don/tonsaibay.html",
           tier: 3,
           stars: 3,
-          ratingSource: "https://www.booking.com/threestars/district/th/phi-phi-don/tonsaibay.html",
         },
         {
           n: "PP Mountain Beach Resort",
