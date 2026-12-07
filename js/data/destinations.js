@@ -981,18 +981,21 @@ const D = {
       hotels: [
         {
           n: "Le Méridien Chiang Rai Resort",
+          stars: 5,
           t: "על נהר קוק · לינה בסגנון ריזורט",
           u: "https://www.marriott.com/en-us/hotels/ceimd-le-meridien-chiang-rai-resort-thailand/overview/",
           tier: 5,
         },
         {
           n: "The Riverie by Katathani",
+          stars: 5,
           t: "ליד נהר קוק · ריזורט בתוך אזור העיר",
           u: "https://www.theriverie.com/",
           tier: 5,
         },
         {
           n: "Wiang Inn Hotel",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/623835953",
           tier: 4,
@@ -1006,6 +1009,7 @@ const D = {
         },
         {
           n: "Hop Inn Clock Tower",
+          stars: 2,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/959733182",
           tier: 2,
@@ -1018,6 +1022,7 @@ const D = {
         },
         {
           n: "Chedi Chiangrai Boutique Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/384839057",
           tier: 3,
@@ -1030,6 +1035,7 @@ const D = {
         },
         {
           n: "B2 Night Bazaar Chiang Rai",
+          stars: 2,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/256549538",
           tier: 2,
