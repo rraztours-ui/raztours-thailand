@@ -192,12 +192,14 @@ const D = {
       hotels: [
         {
           n: "Phuket Graceland Resort & Spa",
+          stars: 5,
           t: "פאטונג · בצד הצפוני של רצועת החוף",
           u: "https://www.phuketgraceland.com/",
           tier: 4,
         },
         {
           n: "Novotel Phuket Resort",
+          stars: 4,
           t: "אזור קלים בקצה הצפוני של פאטונג · על גבעה מעל החוף",
           u: "https://all.accor.com/hotel/1965/index.en.shtml",
           tier: 4,
@@ -242,6 +244,7 @@ const D = {
         },
         {
           n: "P.S Hotel & Restaurant",
+          stars: 3,
           t: "פאטונג · מלון מרכזי למי שרוצה לצאת ברגל למסעדות ולקניות · 157 Ratuthid Road",
           u: "https://www.pshotel.com/",
           tier: 3,
