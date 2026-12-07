@@ -9,7 +9,7 @@ function connLabel(a, b) {
   );
 }
 const chosenHotels = new Map();
-const hotelRating = (h) => (h.stars ? `${h.stars} כוכבים` : "דירוג [לבדיקה]");
+const hotelRating = (h) => (h.stars ? `${h.stars} כוכבים` : "דירוג יאושר בהצעה");
 const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
 function suggestHotel(destination, target) {
   const tier = target < 300 ? 3 : target < 650 ? 4 : 5;

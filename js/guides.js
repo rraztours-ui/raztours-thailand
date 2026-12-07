@@ -88,7 +88,7 @@ function openSheet(id) {
       <div><dt>איך מגיעים</dt><dd>${esc(d.acc)}</dd></div>
       <div><dt>מתי כדאי</dt><dd>${esc(s[0])}</dd></div>
       <div><dt>עונת הגשמים</dt><dd>${esc(s[1])}</dd></div>
-      <div><dt>בית חב״ד</dt><dd>${d.chabad ? `יש · ${esc(d.chabad)}` : "לא מופיע ברשימה הרשמית [לבדיקה]"} · <a href="https://chabadthailand.co.il/houses/">חב״ד תאילנד</a></dd></div>
+      <div><dt>בית חב״ד</dt><dd>${d.chabad ? `יש · ${esc(d.chabad)}` : "לא מופיע ברשימה הרשמית"} · <a href="https://chabadthailand.co.il/houses/">חב״ד תאילנד</a></dd></div>
     </dl>
     <h4>מה עושים ביעד</h4><ul class="hl">${d.hl.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
     ${d.source ? `<p><a href="${esc(d.source)}">מידע מרשות התיירות של תאילנד</a></p>` : ""}
