@@ -206,6 +206,7 @@ const D = {
         },
         {
           n: "Sun Hill Hotel",
+          stars: 3,
           t: "מלון · מלון באזור דרך נאנאי בפאטונג",
           u: "https://sunhill-phuket.com/",
           tier: 3,
