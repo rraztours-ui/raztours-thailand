@@ -1361,6 +1361,7 @@ const D = {
         },
         {
           n: "Moracea by Khao Lak Resort",
+          stars: 5,
           t: "באנג ניאנג · צעדים מהחוף",
           u: "https://www.google.com/maps/search/?api=1&query=Moracea%20by%20Khao%20Lak%20Resort%20Khao%20Lak",
           tier: 4,
