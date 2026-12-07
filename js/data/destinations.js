@@ -280,24 +280,28 @@ const D = {
         },
         {
           n: "Holiday Inn Resort Krabi Ao Nang Beach",
+          stars: 4,
           t: "או נאנג · בריכה ואפשרויות לינה למשפחות",
           u: "https://www.ihg.com/holidayinnresorts/hotels/us/en/krabi/kbvab/hoteldetail",
           tier: 4,
         },
         {
           n: "Centara Anda Dhevi Resort & Spa",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4036386496",
           tier: 4,
         },
         {
           n: "Aonang Fiore Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/13551127901",
           tier: 3,
         },
         {
           n: "Aonang Goodwill Hotel",
+          stars: 2,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/5097461323",
           tier: 3,
@@ -312,6 +316,7 @@ const D = {
         },
         {
           n: "Krabi Tipa Resort",
+          stars: 4,
           t: "מלון · ריזורט באזור או נאנג",
           u: "https://www.krabi-tiparesort.com/",
           tier: 3,
