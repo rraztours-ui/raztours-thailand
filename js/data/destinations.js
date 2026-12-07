@@ -1084,6 +1084,7 @@ const D = {
         },
         {
           n: "Hilton Hua Hin Resort & Spa",
+          stars: 5,
           t: "על החוף במרכז הואה הין · קרוב למסעדות העיר",
           u: "https://www.hilton.com/en/hotels/hhqhihi-hilton-hua-hin-resort-and-spa/",
           tier: 5,
