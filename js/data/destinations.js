@@ -143,6 +143,7 @@ const D = {
         },
         {
           n: "LiT BANGKOK Residence",
+          stars: 4,
           t: "דירות אירוח בסיאם, מסוויטות סטודיו ועד דופלקסים",
           u: "https://www.litbangkok.com/residence/",
           photo: "photos/bkk-hotel-lit-bangkok.jpg",
