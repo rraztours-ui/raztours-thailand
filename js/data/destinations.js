@@ -944,6 +944,7 @@ const D = {
         },
         {
           n: "Mora Boutique Hotel",
+          stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/960019823",
           tier: 3,
