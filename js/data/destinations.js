@@ -885,6 +885,7 @@ const D = {
         },
         {
           n: "Wealth Boutique Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/11809149230",
           tier: 3,
@@ -897,6 +898,7 @@ const D = {
         },
         {
           n: "Viang Thapae Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/334312969",
           tier: 3,
