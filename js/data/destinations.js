@@ -762,12 +762,14 @@ const D = {
       hotels: [
         {
           n: "KC Grande Resort Koh Chang",
+          stars: 5,
           t: "ווייט סנד ביץ׳",
           u: "https://www.kckohchang.com/accommodations",
           tier: 4,
         },
         {
           n: "Centara Koh Chang Tropicana Resort",
+          stars: 4,
           t: "קלונג פראו · חלופה לרצועת ווייט סנד",
           u: "https://www.centarahotelsresorts.com/",
           tier: 4,
@@ -786,24 +788,28 @@ const D = {
         },
         {
           n: "Siam Bay Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/1562326579",
           tier: 3,
         },
         {
           n: "Annika Koh Chang",
+          stars: 3,
           t: "מלון · ריזורט באזור קלונג פראו בקו צ׳אנג",
           u: "https://www.annikakohchang.com/",
           tier: 4,
         },
         {
           n: "Barali Beach Resort & Spa",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4755620833",
           tier: 4,
         },
         {
           n: "The Splash",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/1562326550",
           tier: 3,
