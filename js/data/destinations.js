@@ -272,6 +272,7 @@ const D = {
       hotels: [
         {
           n: "Centara Ao Nang Beach Resort & Spa Krabi",
+          stars: 4,
           t: "על חוף או נאנג",
           u: "https://www.centarahotelsresorts.com/",
           tier: 4,
@@ -316,6 +317,7 @@ const D = {
         },
         {
           n: "Anana Ecological Resort Krabi",
+          stars: 5,
           t: "מלון · ריזורט באזור או נאנג",
           u: "https://www.ananakrabi.com/",
           tier: 4,
@@ -328,6 +330,7 @@ const D = {
         },
         {
           n: "Panan Krabi Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/363443764",
           tier: 4,
