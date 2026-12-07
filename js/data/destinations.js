@@ -449,6 +449,7 @@ const D = {
       hotels: [
         {
           n: "Pimalai Resort & Spa",
+          stars: 5,
           t: "מפרץ קנטיאנג בדרום האי · דוגמה ללינה באזור שקט",
           u: "https://www.pimalai.com/",
           tier: 5,
@@ -462,6 +463,7 @@ const D = {
         },
         {
           n: "Keeree Lay Lanta Resort",
+          stars: 2,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4362562301",
           tier: 3,
@@ -482,18 +484,21 @@ const D = {
         },
         {
           n: "Arthaya Villas",
+          stars: 3,
           t: "מלון · מתחם וילות בקו לנטה",
           u: "https://www.arthayavillas.com/price/",
           tier: 4,
         },
         {
           n: "Lanta Riviera Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/2624932362",
           tier: 3,
         },
         {
           n: "Lanta Emerald Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/2624932361",
           tier: 4,
@@ -507,6 +512,7 @@ const D = {
         },
         {
           n: "Banana Beach Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4520399490",
           tier: 3,
