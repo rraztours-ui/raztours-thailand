@@ -142,9 +142,9 @@ const D = {
             "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoic2lhbXNpYW1fZGVzaWduX2hvdGVsX19zcGEiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
         },
         {
-          n: "Hotel Lit Bangkok",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/234173248",
+          n: "LiT BANGKOK Residence",
+          t: "דירות אירוח בסיאם, מסוויטות סטודיו ועד דופלקסים · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.litbangkok.com/residence/",
           photo: "photos/bkk-hotel-lit-bangkok.jpg",
           searchUrl:
             "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGl0X2Jhbmdrb2tfaG90ZWxfcmVzaWRlbmNlXzIiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
@@ -205,8 +205,8 @@ const D = {
         },
         {
           n: "Sun Hill Hotel",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/4685618105",
+          t: "מלון · מלון באזור דרך נאנאי בפאטונג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://sunhill-phuket.com/",
           tier: 3,
         },
         {
@@ -225,7 +225,8 @@ const D = {
           n: "Andaman Embrace Resort & Spa Patong Phuket",
           t: "פאטונג · ריזורט עם בריכות חיצוניות בקרבת החוף · 2 Hadpatong Road",
           u: "https://www.andamanembrace.com/hotel-information/",
-          tier: 4,
+          stars: 5,
+          ratingSource: "https://www.google.com/travel/hotels/entity/ChkIlPiEu5Put6qnARoML2cvMWhjM2pwNXo5EAE",
         },
         {
           n: "Holiday Inn Express Phuket Patong Beach Central",
@@ -307,14 +308,14 @@ const D = {
         },
         {
           n: "Krabi Tipa Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/13678010948",
+          t: "מלון · ריזורט באזור או נאנג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.krabi-tiparesort.com/",
           tier: 3,
         },
         {
           n: "Anana Ecological Resort Krabi",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/1219327916",
+          t: "מלון · ריזורט באזור או נאנג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.ananakrabi.com/",
           tier: 4,
         },
         {
@@ -376,8 +377,8 @@ const D = {
         },
         {
           n: "OUTRIGGER Phi Phi Island Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/632193068",
+          t: "מלון · ריזורט בחוף לאם טונג, לשעבר Zeavola Resort · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.outrigger.com/thailand/outrigger-phi-phi-island-resort",
           tier: 4,
         },
         {
@@ -461,8 +462,8 @@ const D = {
         },
         {
           n: "Arthaya Villas",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/1232892167",
+          t: "מלון · מתחם וילות בקו לנטה · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.arthayavillas.com/price/",
           tier: 4,
         },
         {
@@ -506,7 +507,7 @@ const D = {
         "כפר הדייגים בבופוט",
         "שיט לפארק הימי אנג תונג",
         "זמן חוף בצ׳אוונג או לאמאי",
-        "טיול יום לפארק הימי אנג תונג [לבדיקה]",
+        "טיול יום בסירה לפארק הימי אנג תונג",
       ],
       tags: ["חופים", "חיי לילה", "טבע", "שקט"],
       hotels: [
@@ -530,8 +531,8 @@ const D = {
         },
         {
           n: "The Briza Beach Resort, Samui",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/13741861501",
+          t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.thebriza.com/",
           tier: 5,
         },
         {
@@ -548,8 +549,8 @@ const D = {
         },
         {
           n: "Nora Buri Resort & Spa",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/8079986246",
+          t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.noraburiresort.com/chaweng/contact-hotel.html",
           tier: 5,
         },
         {
@@ -560,14 +561,14 @@ const D = {
         },
         {
           n: "Chaweng Garden Beach Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/1015250486",
+          t: "מלון · ריזורט חוף בצ׳אוונג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.chawenggarden.com/",
           tier: 3,
         },
         {
           n: "Kings Garden Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/9333327184",
+          t: "מלון · ריזורט בוטיק בחוף צ׳אוונג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.kings-garden-resort.com/",
           tier: 3,
         },
         {
@@ -710,14 +711,14 @@ const D = {
         },
         {
           n: "Lotus Resort",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/3574576795",
+          t: "מלון · Lotus Paradise Resort באזור סאירי בקו טאו · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://lotusresortkohtao.com/accomodations",
           tier: 3,
         },
         {
           n: "Cape Shark Pool Villas",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/2556667883",
+          t: "מלון · וילות עם בריכות פרטיות בקו טאו · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.capesharkvillas.com/",
           tier: 4,
         },
         {
@@ -779,8 +780,8 @@ const D = {
         },
         {
           n: "Annika Koh Chang",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/13789370401",
+          t: "מלון · ריזורט באזור קלונג פראו בקו צ׳אנג · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.annikakohchang.com/",
           tier: 4,
         },
         {
@@ -850,8 +851,8 @@ const D = {
         },
         {
           n: "U Chiang Mai",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/256829410",
+          t: "מלון · מלון בוטיק בצ׳יאנג מאי · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.uhotelsresorts.com/uchiangmai/",
           tier: 4,
         },
         {
@@ -880,8 +881,8 @@ const D = {
         },
         {
           n: "Tamarind Village",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/3410834689",
+          t: "מלון · מלון בוטיק בעיר העתיקה של צ׳יאנג מאי · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://tamarindvillage.com/en/index.php",
           tier: 4,
         },
         {
@@ -1006,14 +1007,14 @@ const D = {
         },
         {
           n: "Page 10 Hotel",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/316011333",
+          t: "מלון · מלון במרכז פטאיה · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.page10hotel.com/",
           tier: 3,
         },
         {
           n: "Flipper House",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/312083832",
+          t: "מלון · מלון בפטאיה, ליד אזור החוף · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.flipperhotels.com/flipper_house/",
           tier: 3,
         },
         {
@@ -1024,8 +1025,8 @@ const D = {
         },
         {
           n: "Baron Beach Hotel",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/way/284821857",
+          t: "מלון · מלון באזור סוי 9 בפטאיה · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://baronbeach.com/",
           tier: 3,
         },
         {
@@ -1081,8 +1082,8 @@ const D = {
         },
         {
           n: "The Standard",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/9123593043",
+          t: "מלון · ריזורט על החוף בהואה הין · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.hyatt.com/the-standard/en-US/huash-the-standard-hua-hin",
           tier: 5,
         },
         {
@@ -1105,20 +1106,20 @@ const D = {
         },
         {
           n: "Hua Hin Grand Hotel & Plaza",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/2413925194",
+          t: "מלון · מלון בהואה הין · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.huahingrand.co.th/",
           tier: 3,
         },
         {
           n: "Capenidhra Hotel",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/2413903389",
+          t: "מלון · מלון חוף בהואה הין · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.capenidhra.com/",
           tier: 4,
         },
         {
           n: "Hua Hin Loft",
-          t: "מלון · זמינות ופעילות [לבדיקה]",
-          u: "https://www.openstreetmap.org/node/2413866101",
+          t: "מלון · מלון בהואה הין · זמינות לתאריכים שלכם [לבדיקה]",
+          u: "https://www.huahinloft.com/en/",
           tier: 3,
         },
       ],
@@ -1236,7 +1237,7 @@ const D = {
       hi: 4,
       sum: "בסיס בדרום־מזרח איסן להיכרות עם נהר המקונג, מקדשים ונופי סלע. את האתרים שמחוץ לעיר נוח לשלב ביום עם נהג.",
       acc: "מבנגקוק אפשר לבדוק רכבת או טיסה פנימית; לאתרים על המקונג ממשיכים בכביש.",
-      hl: ["פארק פה טאם וציורי הסלע", "ואט פה תאט נונג בואה", "סם פאן בוק בעונת מים נמוכים [לבדיקה]"],
+      hl: ["פארק פה טאם וציורי הסלע", "ואט פה תאט נונג בואה", "סם פאן בוק בעונה היבשה, כשהסלעים נחשפים מעל פני המקונג"],
       source: "https://www.tourismthailand.org/Destinations/Provinces/ubon-ratchathani/587",
       aud: "משפחות, זוגות וחובבי טבע ותרבות",
       tags: ["טבע", "תרבות", "שקט"],
@@ -1252,7 +1253,7 @@ const D = {
       sum: "בסיס בצפון איסן. מתאים למי שרוצה לשלב את אגם הלוטוסים, מורשת מקומית וביקור בנונג קאי על המקונג.",
       acc: "מבנגקוק אפשר לבדוק רכבת או טיסה פנימית. לאגם הלוטוסים ולנונג קאי ממשיכים בכביש.",
       hl: [
-        "שיט באגם הלוטוסים האדומים בעונת הפריחה [לבדיקה]",
+        "שיט באגם הלוטוסים האדומים בעונת הפריחה. בדקו זמינות סירות לתאריך שלכם [לבדיקה]",
         "אתר המורשת באן צ׳יאנג",
         "יום בנונג קאי על המקונג",
       ],
@@ -1301,7 +1302,7 @@ const D = {
       hi: 5,
       sum: "רצועת חוף שקטה מצפון לפוקט. מתאימה למשפחות ולזוגות שמעדיפים בסיס רגוע וטיולי יום.",
       acc: "משדה התעופה בפוקט או מפוקט עצמה ממשיכים בנסיעה. לשיט לסימילאן בודקים יציאה ממזח תאפ לאמו.",
-      hl: ["חוף נאנג תונג", "שוק באנג ניאנג", "שיט לסימילאן בעונת הפתיחה [לבדיקה]"],
+      hl: ["חוף נאנג תונג", "שוק באנג ניאנג", "שיט לסימילאן בעונת הפתיחה של הפארק"],
       source: "https://www.tourismthailand.org/Destinations",
       aud: "משפחות, זוגות וחובבי טבע ותרבות",
       tags: ["טבע", "חופים", "שקט"],
@@ -1321,7 +1322,7 @@ const D = {
         },
         {
           n: "The Sarojin",
-          t: "פקרנג · בוטיק יוקרה למבוגרים בלבד [לבדיקה]",
+          t: "פקרנג · ריזורט בוטיק על החוף שמקבל אורחים מגיל 10",
           u: "https://www.google.com/maps/search/?api=1&query=The%20Sarojin%20Khao%20Lak",
           tier: 5,
         },
@@ -1333,7 +1334,7 @@ const D = {
         },
         {
           n: "La Vela Khao Lak",
-          t: "קוק קאק · עיצוב מודרני על החוף [לבדיקה]",
+          t: "קאו לאק · ריזורט מודרני על החוף עם חדרי משפחה",
           u: "https://www.google.com/maps/search/?api=1&query=La%20Vela%20Khao%20Lak%20Khao%20Lak",
           tier: 5,
         },
