@@ -237,12 +237,6 @@ const D = {
           tier: 3,
          stars: 4 },
         {
-          n: "Paksaa Boutique Hotel",
-          t: "מלון",
-          u: "https://www.openstreetmap.org/node/3707008815",
-          tier: 3,
-        },
-        {
           n: "P.S Hotel & Restaurant",
           stars: 3,
           t: "פאטונג · מלון מרכזי למי שרוצה לצאת ברגל למסעדות ולקניות · 157 Ratuthid Road",
@@ -428,6 +422,7 @@ const D = {
         },
         {
           n: "Phi Phi Nice Beach Resort",
+          stars: 3,
           t: "קו פי פי דון · אפשרות לינה בקרבת החוף · 17/1 Moo 7, Ko Phi Phi Don",
           u: "https://www.google.com/travel/hotels/entity/CiMI-PGJiZ-Wqo4VEMqWlZ-4x_yEMhoNL2cvMTF6NHNsYzB4axAC",
           tier: 3,
@@ -693,14 +688,9 @@ const D = {
         },
         {
           n: "Doubleduke Bungalow",
+          stars: 3,
           t: "בית הארחה",
           u: "https://www.openstreetmap.org/way/255275273",
-          tier: 2,
-        },
-        {
-          n: "Downtown Phangan",
-          t: "בית הארחה",
-          u: "https://www.openstreetmap.org/way/1255894087",
           tier: 2,
         },
       ],
@@ -741,12 +731,14 @@ const D = {
         },
         {
           n: "Assava Dive Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/7213665727",
           tier: 3,
         },
         {
           n: "Sairee View Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/9567536017",
           tier: 3,
@@ -781,6 +773,7 @@ const D = {
         },
         {
           n: "Baan Leelawadee Resort & View Point Restaurant",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/3898402505",
           tier: 3,
@@ -816,14 +809,9 @@ const D = {
         },
         {
           n: "White Sand Beach Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/1910446546",
-          tier: 3,
-        },
-        {
-          n: "Sol Beach Resort",
-          t: "מלון",
-          u: "https://www.openstreetmap.org/node/12531861328",
           tier: 3,
         },
         {
@@ -856,12 +844,14 @@ const D = {
         },
         {
           n: "Baan Ton Rak Boutique Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/3881517550",
           tier: 3,
         },
         {
           n: "Leelawadee Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/6316673049",
           tier: 3,
@@ -1016,6 +1006,7 @@ const D = {
         },
         {
           n: "Hi Chiangrai Hotel",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4544528292",
           tier: 3,
@@ -1026,12 +1017,6 @@ const D = {
           t: "מלון",
           u: "https://www.openstreetmap.org/way/384839057",
           tier: 3,
-        },
-        {
-          n: "Chiang Rai Hotel",
-          t: "מלון",
-          u: "https://www.openstreetmap.org/way/330740050",
-          tier: 2,
         },
         {
           n: "B2 Night Bazaar Chiang Rai",
@@ -1177,6 +1162,7 @@ const D = {
         },
         {
           n: "Laksasubha Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/681328664",
           tier: 4,
@@ -1233,44 +1219,23 @@ const D = {
       hotels: [
         {
           n: "Tawaen beach resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/5406589821",
           tier: 3,
         },
         {
           n: "Koh Larn Riviera",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/14191842302",
           tier: 3,
         },
         {
-          n: "Downtown Kohlarn Resort",
-          t: "בית הארחה",
-          u: "https://www.openstreetmap.org/node/13307755221",
-          tier: 3,
-        },
-        {
-          n: "White & Hazel",
-          t: "בית הארחה",
-          u: "https://www.openstreetmap.org/node/13310767412",
-          tier: 3,
-        },
-        {
           n: "Tasana Koh Larn Resort",
+          stars: 3,
           t: "אתר המלון · קו לאן",
           u: "https://www.tasanaresort.com/",
-          tier: 3,
-        },
-        {
-          n: "Tiennara Resort Koh Larn",
-          t: "אתר המלון · קו לאן",
-          u: "https://www.tiennara.com/",
-          tier: 3,
-        },
-        {
-          n: "Rimtalay Beach Resort",
-          t: "אתר המלון · קו לאן",
-          u: "https://www.rimtalay-resort.com/stay?lang=en",
           tier: 3,
         },
         {
@@ -1282,6 +1247,7 @@ const D = {
         },
         {
           n: "Ennkai Beachfront Resort",
+          stars: 3,
           t: "אתר המלון · קו לאן",
           u: "https://www.ennkaikohlarn.com/en",
           tier: 3,
