@@ -71,7 +71,7 @@ function guideContent(id) {
       "hotels",
       `מלונות מומלצים ב${d.name}`,
       d.hotels.length
-        ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(d.name)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}</article>`).join("")}</div>`
+        ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(d.name)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}<a href="https://www.raztours.co.il/hotels">לחיפוש ולהזמנה ב־RAZ TOURS</a></article>`).join("")}</div>`
         : "",
     ],
     ["plan", "מסלול מומלץ", list(g.itinerary)],
