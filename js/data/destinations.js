@@ -379,18 +379,21 @@ const D = {
         },
         {
           n: "Phi Phi Natural Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/632193061",
           tier: 3,
         },
         {
           n: "P.P. Erawan Palms Dive Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/632193063",
           tier: 4,
         },
         {
           n: "OUTRIGGER Phi Phi Island Resort",
+          stars: 5,
           t: "מלון · ריזורט בחוף לאם טונג, לשעבר Zeavola Resort",
           u: "https://www.outrigger.com/thailand/outrigger-phi-phi-island-resort",
           tier: 4,
@@ -411,12 +414,14 @@ const D = {
         },
         {
           n: "PP Mountain Beach Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/7765348504",
           tier: 3,
         },
         {
           n: "Phi Phi Harbor View",
+          stars: 4,
           t: "בין טונסאי ללוה דאלום · בריכה חיצונית לצד הים · 58/1 Moo 7, Ko Phi Phi Don",
           u: "https://www.phiphi-harbourview.com/reservation.php",
           tier: 3,
