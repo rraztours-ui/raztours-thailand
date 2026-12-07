@@ -605,24 +605,28 @@ const D = {
       hotels: [
         {
           n: "Santhiya Koh Phangan Resort & Spa",
+          stars: 5,
           t: "אזור תונג נאי פאן בצפון־מזרח האי",
           u: "https://www.thailandtourismdirectory.go.th/en/accommodations/89156",
           tier: 5,
         },
         {
           n: "Phangan Akuna",
+          stars: 3,
           t: "מופיע ברשימת המלונות של חב״ד קופנגן",
           u: "https://chabadthailand.co.il/houses/koh-phangan/",
           tier: 3,
         },
         {
           n: "Panviman Resort Koh Phangan",
+          stars: 5,
           t: "תונג נאי פאן נוי · לינה באזור המפרץ בצפון־מזרח האי",
           u: "https://www.tourismthailand.org/accommodation/panviman-resort-koh-phangan",
           tier: 4,
         },
         {
           n: "Malibu Beach Bungalows",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481251716",
           tier: 3,
@@ -635,6 +639,7 @@ const D = {
         },
         {
           n: "Cookies Salad Resort",
+          stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481146862",
           tier: 3,
@@ -647,6 +652,7 @@ const D = {
         },
         {
           n: "SaladHut Ko Pha-ngan",
+          stars: 4,
           t: "ריזורט או יחידות אירוח",
           u: "https://www.openstreetmap.org/way/255275284",
           tier: 3,
