@@ -1204,6 +1204,7 @@ const D = {
         },
         {
           n: "Lareena Resort by the Sea",
+          stars: 3,
           t: "אתר המלון · קו לאן",
           u: "https://www.lareenaresort.com/",
           tier: 3,
@@ -1216,6 +1217,7 @@ const D = {
         },
         {
           n: "Suntosa Resort",
+          stars: 3,
           t: "אתר המלון · קו לאן",
           u: "https://www.suntosaresort.com/",
           tier: 3,
