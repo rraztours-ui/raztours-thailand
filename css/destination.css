@@ -129,6 +129,22 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.g-attraction-photo {
+  margin: 0 0 12px;
+}
+.g-attraction-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.g-attraction-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
 .g-list h3,
 .g-list h4 {
   margin: 0 0 6px;
