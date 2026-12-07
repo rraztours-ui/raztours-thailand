@@ -528,6 +528,7 @@ const D = {
       hotels: [
         {
           n: "OZO Chaweng Samui",
+          stars: 4,
           t: "חוף צ׳אוונג · קרוב בהליכה למרכז האזור לפי המלון",
           u: "https://www.ozohotels.com/chaweng-samui",
           tier: 4,
@@ -541,24 +542,28 @@ const D = {
         },
         {
           n: "Anantara Bophut Koh Samui Resort",
+          stars: 5,
           t: "בופוט · חלופה לצ׳אוונג באזור כפר הדייגים",
           u: "https://www.anantara.com/en/bophut-koh-samui",
           tier: 5,
         },
         {
           n: "The Briza Beach Resort, Samui",
+          stars: 4,
           t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי",
           u: "https://www.thebriza.com/",
           tier: 5,
         },
         {
           n: "Baan Samui Resort",
+          stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/2325353180",
           tier: 4,
         },
         {
           n: "The Library koh Samui resort",
+          stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/11800131369",
           tier: 5,
@@ -572,6 +577,7 @@ const D = {
         },
         {
           n: "Chaweng Regent",
+          stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/1015251813",
           tier: 4,
@@ -585,6 +591,7 @@ const D = {
         },
         {
           n: "Kings Garden Resort",
+          stars: 3,
           t: "מלון · ריזורט בוטיק בחוף צ׳אוונג",
           u: "https://www.kings-garden-resort.com/",
           tier: 3,
