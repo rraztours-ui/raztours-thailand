@@ -74,3 +74,10 @@ let step = 0,
   if (typeof document !== "undefined")
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
 }
+
+function hotelBookingUrl(hotel) {
+  const link = hotel.searchUrl;
+  return link && /^https:\/\/www\.raztours\.co\.il\/hotel\/[a-z0-9_+=\/-]+$/i.test(link)
+    ? link
+    : "https://www.raztours.co.il/hotels";
+}
