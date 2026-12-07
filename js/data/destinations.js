@@ -1038,6 +1038,7 @@ const D = {
         },
         {
           n: "Baron Beach Hotel",
+          stars: 4,
           t: "מלון · מלון באזור סוי 9 בפטאיה",
           u: "https://baronbeach.com/",
           tier: 3,
