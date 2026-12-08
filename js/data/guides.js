@@ -1061,641 +1061,904 @@ const GUIDES = {
 
 /* תמונות האטרקציות לפי יעד, סעיף ושם הכרטיס. */
 const GUIDE_PHOTOS = {
-  bkk: {
-    mustSee: {
+  "bkk": {
+    "mustSee": {
       "הארמון המלכותי ומקדש הבודהה מאמרלד": {
-        path: "images/guides/bangkok/grand-palace.jpg",
-        height: 725,
-        artist: "Basile Morin",
-        license: "CC BY-SA 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/bangkok/grand-palace.jpg",
+        "height": 725,
+        "artist": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "ואט פו": {
-        path: "images/guides/bangkok/wat-pho.jpg",
-        height: 1513,
-        artist: "Diego Delso",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_07.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/bangkok/wat-pho.jpg",
+        "height": 1513,
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_07.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "ואט ארון": {
-        path: "images/guides/bangkok/wat-arun.jpg",
-        height: 750,
-        artist: "Clay Gilliland",
-        license: "CC BY-SA 2.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Bangkok_along_the_Chao_Phraya_and_Wat_Arun_(15065231531).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "images/guides/bangkok/wat-arun.jpg",
+        "height": 750,
+        "artist": "Clay Gilliland",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bangkok_along_the_Chao_Phraya_and_Wat_Arun_(15065231531).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "שוק צ׳טוצ׳ק": {
-        path: "images/guides/bangkok/chatuchak.jpg",
-        height: 750,
-        artist: "Jarcje at English Wikipedia",
-        license: "CC BY 2.5",
-        source: "https://commons.wikimedia.org/wiki/File:Chatuchak_weekend_market_roofs.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.5",
+        "path": "images/guides/bangkok/chatuchak.jpg",
+        "height": 750,
+        "artist": "Jarcje at English Wikipedia",
+        "license": "CC BY 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Chatuchak_weekend_market_roofs.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
-    },
-    dayTrips: {
-      איותאיה: {
-        path: "images/guides/bangkok/ayutthaya.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+      "קאו סאן רואד": {
+        "path": "images/guides/bangkok/khao-san-road.jpg",
+        "height": 666,
+        "artist": "Photo: Marcin Konsek / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
+      "צ׳יינה טאון (יאוורט)": {
+        "path": "images/guides/bangkok/yaowarat.jpg",
+        "height": 558,
+        "artist": "Photo: Marcin Konsek / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Samphanthawong,_Ulica_Yaowarat_(05).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
+    "dayTrips": {
+      "איותאיה": {
+        "path": "images/guides/bangkok/ayutthaya.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "קנצ׳נבורי": {
+        "path": "images/guides/kanchanaburi/river-kwai-bridge.jpg",
+        "height": 679,
+        "artist": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "השוק הצף דאמנון סדואק ושוק הרכבת מאקלונג": {
+        "path": "images/guides/bangkok/floating-market.jpg",
+        "height": 666,
+        "artist": "No(0)GoodNamesLeft",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:(02g)_Damnoen_Saduak_Floating_Market_(NgnL)-07580.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "families": {
+      "פארק לומפיני": {
+        "path": "images/guides/bangkok/lumpini.jpg",
+        "height": 552,
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Lumphini,_Bangkok,_Tailandia,_2013-08-22,_DD_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "SEA LIFE Bangkok": {
+        "path": "images/guides/bangkok/sea-life.jpg",
+        "height": 751,
+        "artist": "กสิณธร ราชโอรส",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:SEA_LIFE_Bangkok_Ocean_World_in_2018_(18).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "דרים וורלד": {
+        "path": "images/guides/bangkok/dream-world.jpg",
+        "height": 750,
+        "artist": "Thaweesak Churasri",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%94%E0%B8%A3%E0%B8%B5%E0%B8%A1%E0%B9%80%E0%B8%A7%E0%B8%B4%E0%B8%A5%E0%B8%94%E0%B9%8C_Bangkok_Dream_World_-_panoramio_(4).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    }
   },
-  hkt: {
-    mustSee: {
+  "hkt": {
+    "mustSee": {
       "מפרץ פאנג נגה": {
-        path: "images/guides/phuket/phang-nga.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/phuket/phang-nga.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "הבודהה הגדול": {
-        path: "images/guides/phuket/big-buddha.jpg",
-        height: 665,
-        artist: "Subhrajyoti07",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/phuket/big-buddha.jpg",
+        "height": 665,
+        "artist": "Subhrajyoti07",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "העיר העתיקה של פוקט": {
-        path: "images/guides/phuket/old-town.jpg",
-        height: 750,
-        artist: "Ryomaandres",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Phuket_Old_Town_1.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/phuket/old-town.jpg",
+        "height": 750,
+        "artist": "Ryomaandres",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phuket_Old_Town_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "ואט צ׳אלונג": {
-        path: "images/guides/phuket/wat-chalong.jpg",
-        height: 1606,
-        artist: "Edwin Lee derivative work: MrPanyGoff",
-        license: "CC BY 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Grand_Pagoda_-_Wat_Chalong.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+        "path": "images/guides/phuket/wat-chalong.jpg",
+        "height": 1606,
+        "artist": "Edwin Lee derivative work: MrPanyGoff",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Pagoda_-_Wat_Chalong.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
+      "איי פי פי": {
+        "path": "images/guides/koh-phi-phi/viewpoint.jpg",
+        "height": 750,
+        "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "פטונג ובנגלה רואד": {
+        "path": "images/guides/phuket/patong.jpg",
+        "height": 750,
+        "artist": "Arnaud-Victor Monteux",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Patong_Beach_Phuket_November_2012.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "קייפ פרומתפ": {
+        "path": "images/guides/phuket/promthep.jpg",
+        "height": 666,
+        "artist": "Phuket@photographer.net",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Sunset_on_Promthep_Cape,_Phuket_island,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
     },
-    dayTrips: {
+    "dayTrips": {
       "איי פי פי ומפרץ מאיה": {
-        path: "images/guides/phuket/maya-bay.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Maya_Bay,_Koh_Phi_Phi,_Krabi,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/phuket/maya-bay.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Maya_Bay,_Koh_Phi_Phi,_Krabi,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-    },
+      "מפרץ פאנג נגה": {
+        "path": "images/guides/phuket/phang-nga.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "איי סימילן": {
+        "path": "images/guides/khao-lak/similan.jpg",
+        "height": 750,
+        "artist": "by Electrostatico",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Similan_Islands_Beach.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    }
   },
-  sam: {
-    mustSee: {
+  "sam": {
+    "mustSee": {
       "הבודהה הגדול ומקדש פלאי לאם": {
-        path: "images/guides/koh-samui/big-buddha.jpg",
-        height: 666,
-        artist: "Golfer70",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Big_Buddha_01.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-samui/big-buddha.jpg",
+        "height": 666,
+        "artist": "Golfer70",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Big_Buddha_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "כפר הדייגים בבופוט": {
-        path: "images/guides/koh-samui/bophut.jpg",
-        height: 666,
-        artist: "Ruta Badina",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Pier_in_Bophut_village_in_Ko_Samui.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-samui/bophut.jpg",
+        "height": 666,
+        "artist": "Ruta Badina",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pier_in_Bophut_village_in_Ko_Samui.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "סלעי הין טה והין יאי": {
-        path: "images/guides/koh-samui/hin-ta-hin-yai.jpg",
-        height: 662,
-        artist: "Balou46",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:TH-ko-samui-hin-ta-hin-yai-03.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-samui/hin-ta-hin-yai.jpg",
+        "height": 662,
+        "artist": "Balou46",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TH-ko-samui-hin-ta-hin-yai-03.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "מפלי נא מואנג": {
-        path: "images/guides/koh-samui/na-muang.jpg",
-        height: 1500,
-        artist: "yeowatzup",
-        license: "CC BY 2.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Nam_Tok_Na_Muang,_Ko_Samui,_Thailand_(4570914278).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+        "path": "images/guides/koh-samui/na-muang.jpg",
+        "height": 1500,
+        "artist": "yeowatzup",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nam_Tok_Na_Muang,_Ko_Samui,_Thailand_(4570914278).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
+      "חוף צ׳אוונג": {
+        "path": "images/guides/koh-samui/chaweng.jpg",
+        "height": 750,
+        "artist": "User: (WT-shared) Wipkinger at wts wikivoyage",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach_on_Ko_Samui.JPG",
+        "licenseUrl": ""
+      }
     },
-    dayTrips: {
+    "dayTrips": {
       "שמורת אנג טונג": {
-        path: "images/guides/koh-samui/ang-thong.jpg",
-        height: 267,
-        artist: "Vincent",
-        license: "Public domain",
-        source: "https://commons.wikimedia.org/wiki/File:Ang_Thong_from_View_Point.jpg",
-        licenseUrl: "",
-      },
+        "path": "images/guides/koh-samui/ang-thong.jpg",
+        "height": 267,
+        "artist": "Vincent",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Ang_Thong_from_View_Point.jpg",
+        "licenseUrl": ""
+      }
     },
+    "families": {
+      "שמורת אנג טונג": {
+        "path": "images/guides/koh-samui/ang-thong.jpg",
+        "height": 267,
+        "artist": "Vincent",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Ang_Thong_from_View_Point.jpg",
+        "licenseUrl": ""
+      }
+    }
   },
-  kbi: {
-    mustSee: {
+  "kbi": {
+    "mustSee": {
       "ריילי וחוף פרה נאנג": {
-        path: "images/guides/krabi/phra-nang.jpg",
-        height: 238,
-        artist: "kallerna",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Phra_Nang_beach_26.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/krabi/phra-nang.jpg",
+        "height": 238,
+        "artist": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phra_Nang_beach_26.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "שייט ארבעת האיים": {
-        path: "images/guides/krabi/poda.jpg",
-        height: 429,
-        artist: "kallerna",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Koh_Poda_14.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/krabi/poda.jpg",
+        "height": 429,
+        "artist": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Poda_14.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "מקדש מערת הנמר": {
-        path: "images/guides/krabi/tiger-cave.jpg",
-        height: 1519,
-        artist: "Stefan Fussan",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Krabi_-_Wat_Tham_Suea_-_0100.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/krabi/tiger-cave.jpg",
+        "height": 1519,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Krabi_-_Wat_Tham_Suea_-_0100.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "הבריכה הירוקה והמעיינות החמים": {
-        path: "images/guides/krabi/emerald-pool.jpg",
-        height: 509,
-        artist: "Maksym Kozlenko",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Emerald_Pool_(Sa_Morakot).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/krabi/emerald-pool.jpg",
+        "height": 509,
+        "artist": "Maksym Kozlenko",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Emerald_Pool_(Sa_Morakot).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
+      "אאו נאנג": {
+        "path": "images/guides/krabi/ao-nang.jpg",
+        "height": 662,
+        "artist": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_5.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
-    dayTrips: {
+    "dayTrips": {
       "איי הונג": {
-        path: "images/guides/krabi/hong-island.jpg",
-        height: 728,
-        artist: "Wolfgang Holzem",
-        license: "CC BY-SA 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:1.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/krabi/hong-island.jpg",
+        "height": 728,
+        "artist": "Wolfgang Holzem",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
+      "איי פי פי": {
+        "path": "images/guides/koh-phi-phi/viewpoint.jpg",
+        "height": 750,
+        "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "קו לנטה": {
+        "path": "images/guides/koh-lanta/old-town.jpg",
+        "height": 1525,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_0052.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
+    "families": {
+      "שייט ארבעת האיים": {
+        "path": "images/guides/krabi/poda.jpg",
+        "height": 429,
+        "artist": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Poda_14.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "couples": {
+      "איי הונג": {
+        "path": "images/guides/krabi/hong-island.jpg",
+        "height": 728,
+        "artist": "Wolfgang Holzem",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
-  pha: {
-    mustSee: {
+  "pha": {
+    "mustSee": {
       "חוף בוטל ביץ׳": {
-        path: "images/guides/koh-phangan/bottle-beach.jpg",
-        height: 545,
-        artist: "Fabio Achilli from Milano, Italy",
-        license: "CC BY 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-      },
+        "path": "images/guides/koh-phangan/bottle-beach.jpg",
+        "height": 545,
+        "artist": "Fabio Achilli from Milano, Italy",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
     },
-    dayTrips: {
+    "dayTrips": {
       "שמורת אנג טונג": {
-        path: "images/guides/koh-phangan/ang-thong.jpg",
-        height: 745,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Panoramic_view,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-      },
-    },
+        "path": "images/guides/koh-phangan/ang-thong.jpg",
+        "height": 745,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Panoramic_view,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    }
   },
-  phi: {
-    mustSee: {
+  "phi": {
+    "mustSee": {
       "מפרץ מאיה": {
-        path: "images/guides/koh-phi-phi/maya-bay.jpg",
-        height: 616,
-        artist: "Diego Delso",
-        license: "CC BY-SA 3.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-phi-phi/maya-bay.jpg",
+        "height": 616,
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "תצפית פי פי": {
-        path: "images/guides/koh-phi-phi/viewpoint.jpg",
-        height: 750,
-        artist: "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
-        license: "CC BY-SA 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "images/guides/koh-phi-phi/viewpoint.jpg",
+        "height": 750,
+        "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
-    },
-    dayTrips: {
       "אי במבו": {
-        path: "images/guides/koh-phi-phi/bamboo-island.jpg",
-        height: 750,
-        artist: "Christophe95",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Ko_Mai_Phai_and_Koh_Yung.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/koh-phi-phi/bamboo-island.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Mai_Phai_and_Koh_Yung.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
+      "חוף לו דלום": {
+        "path": "images/guides/koh-phi-phi/loh-dalum.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay,_Ko_Phi_Phi_Don.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
+    "dayTrips": {
+      "אי במבו": {
+        "path": "images/guides/koh-phi-phi/bamboo-island.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Mai_Phai_and_Koh_Yung.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
-  cmi: {
-    mustSee: {
+  "cmi": {
+    "mustSee": {
       "ואט פרה טאט דוי סוטפ": {
-        path: "images/guides/chiang-mai/doi-suthep.jpg",
-        height: 750,
-        artist: "Christophe95",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Chedi_of_Wat_Phra_That_Doi_Suthep_1.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/chiang-mai/doi-suthep.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chedi_of_Wat_Phra_That_Doi_Suthep_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "מקדשי העיר העתיקה": {
-        path: "images/guides/chiang-mai/wat-chedi-luang.jpg",
-        height: 964,
-        artist: "Jakub Hałun",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/chiang-mai/wat-chedi-luang.jpg",
+        "height": 964,
+        "artist": "Jakub Hałun",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "בזאר הלילה": {
-        path: "images/guides/chiang-mai/night-bazaar.jpg",
-        height: 750,
-        artist: "Christophe95",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Bazaar_in_2018.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/chiang-mai/night-bazaar.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Bazaar_in_2018.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-    },
-    dayTrips: {
       "דוי אינתנון": {
-        path: "images/guides/chiang-mai/doi-inthanon.jpg",
-        height: 564,
-        artist: "Fixst01",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Doi_Inthanon_National_Park_in_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/chiang-mai/doi-inthanon.jpg",
+        "height": 564,
+        "artist": "Fixst01",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Doi_Inthanon_National_Park_in_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
+    "dayTrips": {
+      "דוי אינתנון": {
+        "path": "images/guides/chiang-mai/doi-inthanon.jpg",
+        "height": 564,
+        "artist": "Fixst01",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Doi_Inthanon_National_Park_in_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "צ׳יאנג ראי": {
+        "path": "images/guides/chiang-rai/white-temple.jpg",
+        "height": 679,
+        "artist": "JohnoPolo",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_The_White_Temple_at_Chiang_Rai.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "פאי": {
+        "path": "images/guides/pai/pai-canyon.jpg",
+        "height": 562,
+        "artist": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
-  pty: {
-    mustSee: {
+  "pty": {
+    "mustSee": {
       "מקדש האמת": {
-        path: "images/guides/pattaya/sanctuary-of-truth.jpg",
-        height: 666,
-        artist: "Rolf Heinrich, Köln",
-        license: "CC BY 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+        "path": "images/guides/pattaya/sanctuary-of-truth.jpg",
+        "height": 666,
+        "artist": "Rolf Heinrich, Köln",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       },
       "גן נונג נוץ׳": {
-        path: "images/guides/pattaya/nong-nooch.jpg",
-        height: 750,
-        artist: "Brenden Brain",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Nong_Nooch_Tropical_Botanical_Garden.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/pattaya/nong-nooch.jpg",
+        "height": 750,
+        "artist": "Brenden Brain",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nong_Nooch_Tropical_Botanical_Garden.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-    },
-    dayTrips: {
       "קו לאן": {
-        path: "images/guides/pattaya/koh-larn.jpg",
-        height: 700,
-        artist: "Roweromaniak",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Wyspa_Ko_Lan_L1Q-9A.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/koh-larn/tawaen.jpg",
+        "height": 387,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tawaen_Beach,_Ko_Lan_0001.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
+    "dayTrips": {
+      "קו לאן": {
+        "path": "images/guides/pattaya/koh-larn.jpg",
+        "height": 700,
+        "artist": "Roweromaniak",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wyspa_Ko_Lan_L1Q-9A.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
-  lak: {
-    mustSee: {
+  "lak": {
+    "mustSee": {
       "איי סימילן": {
-        path: "images/guides/khao-lak/similan.jpg",
-        height: 750,
-        artist: "by Electrostatico",
-        license: "CC BY-SA 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Similan_Islands_Beach.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "images/guides/khao-lak/similan.jpg",
+        "height": 750,
+        "artist": "by Electrostatico",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Similan_Islands_Beach.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "אנדרטת הצונאמי וסירת המשטרה 813": {
-        path: "images/guides/khao-lak/police-boat.jpg",
-        height: 562,
-        artist: "Sgroey",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Khao_Lak_Police_Boat_813_Monument.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/khao-lak/police-boat.jpg",
+        "height": 562,
+        "artist": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Lak_Police_Boat_813_Monument.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
-    dayTrips: {
+    "dayTrips": {
       "קאו סוק": {
-        path: "images/guides/khao-lak/khao-sok.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Khao_Sok,_Cheow_Lan_Lake,_Surat_Thani,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/khao-lak/khao-sok.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok,_Cheow_Lan_Lake,_Surat_Thani,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-    },
+      "איי סימילן": {
+        "path": "images/guides/khao-lak/similan.jpg",
+        "height": 750,
+        "artist": "by Electrostatico",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Similan_Islands_Beach.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "מפרץ פאנג נגה": {
+        "path": "images/guides/phuket/phang-nga.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    }
   },
-  lan: {
-    mustSee: {
+  "lan": {
+    "mustSee": {
       "לנטה העתיקה": {
-        path: "images/guides/koh-lanta/old-town.jpg",
-        height: 1525,
-        artist: "Stefan Fussan",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_0052.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-lanta/old-town.jpg",
+        "height": 1525,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_0052.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      סלאדן: {
-        path: "images/guides/koh-lanta/saladan.jpg",
-        height: 638,
-        artist: "No machine-readable author provided. Neitram assumed (based on copyright claims).",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Thailand_koh_lanta_ban_saladan.jpg",
-        licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
-      },
+      "סלאדן": {
+        "path": "images/guides/koh-lanta/saladan.jpg",
+        "height": 638,
+        "artist": "No machine-readable author provided. Neitram assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Thailand_koh_lanta_ban_saladan.jpg",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {
+      "קו פי פי": {
+        "path": "images/guides/koh-phi-phi/viewpoint.jpg",
+        "height": 750,
+        "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    }
   },
-  tao: {
-    mustSee: {
+  "tao": {
+    "mustSee": {
       "מפרץ או לוק": {
-        path: "images/guides/koh-tao/ao-leuk.jpg",
-        height: 750,
-        artist: "diego_cue",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Ao_Leuk_beach_in_Ko_Tao_-_Thailand_-_panoramio.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/koh-tao/ao-leuk.jpg",
+        "height": 750,
+        "artist": "diego_cue",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ao_Leuk_beach_in_Ko_Tao_-_Thailand_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      סאירי: {
-        path: "images/guides/koh-tao/sairee.jpg",
-        height: 666,
-        artist: "User: (WT-shared) Whatsinaname at wts wikivoyage",
-        license: "Public domain",
-        source: "https://commons.wikimedia.org/wiki/File:Koh_Tao_Sairee_Beach.jpg",
-        licenseUrl: "",
+      "סאירי": {
+        "path": "images/guides/koh-tao/sairee.jpg",
+        "height": 666,
+        "artist": "User: (WT-shared) Whatsinaname at wts wikivoyage",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Sairee_Beach.jpg",
+        "licenseUrl": ""
       },
       "מאה האד": {
-        path: "images/guides/koh-tao/mae-haad.jpg",
-        height: 562,
-        artist: "Fabio Achilli from Milano, Italy",
-        license: "CC BY 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Mae_Haad_Bay,_Koh_Tao_(48109233033).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+        "path": "images/guides/koh-tao/mae-haad.jpg",
+        "height": 562,
+        "artist": "Fabio Achilli from Milano, Italy",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mae_Haad_Bay,_Koh_Tao_(48109233033).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
+      "קו ננג יואן": {
+        "path": "images/guides/koh-tao/nang-yuan.jpg",
+        "height": 750,
+        "artist": "ferda",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Koh_Nang_Yuan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  cha: {
-    mustSee: {
+  "cha": {
+    "mustSee": {
       "מפל קלונג פלו": {
-        path: "images/guides/koh-chang/khlong-phlu.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Klong_Plu_Waterfall,_Ko_Chang,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/koh-chang/khlong-phlu.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Klong_Plu_Waterfall,_Ko_Chang,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "באנג באו": {
-        path: "images/guides/koh-chang/bang-bao.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Bang_Bao_Pier,_Ko_Chang,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-      },
+        "path": "images/guides/koh-chang/bang-bao.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bang_Bao_Pier,_Ko_Chang,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  cri: {
-    mustSee: {
+  "cri": {
+    "mustSee": {
       "המקדש הלבן": {
-        path: "images/guides/chiang-rai/white-temple.jpg",
-        height: 679,
-        artist: "JohnoPolo",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_The_White_Temple_at_Chiang_Rai.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/chiang-rai/white-temple.jpg",
+        "height": 679,
+        "artist": "JohnoPolo",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_The_White_Temple_at_Chiang_Rai.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "מרכז העיר": {
-        path: "images/guides/chiang-rai/city.jpg",
-        height: 1500,
-        artist: "© CEphoto, Uwe Aranas",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Chiang-Rai_Thailand_Clock-Tower-00.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/chiang-rai/city.jpg",
+        "height": 1500,
+        "artist": "© CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chiang-Rai_Thailand_Clock-Tower-00.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "המקדש הכחול": {
-        path: "images/guides/chiang-rai/blue-temple.jpg",
-        height: 750,
-        artist: "Chainwit.",
-        license: "CC BY-SA 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Wat_Rong_Suea_Ten_(Blue_Temple,_Chiang_Rai)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_(October_2021)_-_img_01.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/chiang-rai/blue-temple.jpg",
+        "height": 750,
+        "artist": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Suea_Ten_(Blue_Temple,_Chiang_Rai)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_(October_2021)_-_img_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  hua: {
-    mustSee: {
+  "hua": {
+    "mustSee": {
       "קאו טאקיאב": {
-        path: "images/guides/hua-hin/khao-takiab.jpg",
-        height: 749,
-        artist: "Athikhun.suw",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Khao_Takiab_2018.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/hua-hin/khao-takiab.jpg",
+        "height": 749,
+        "artist": "Athikhun.suw",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Takiab_2018.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "תחנת הרכבת": {
-        path: "images/guides/hua-hin/railway.jpg",
-        height: 750,
-        artist: "Jr8825",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Hua_Hin_railway_station_2.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-      },
+        "path": "images/guides/hua-hin/railway.jpg",
+        "height": 750,
+        "artist": "Jr8825",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_railway_station_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  kol: {
-    mustSee: {
-      טאוון: {
-        path: "images/guides/koh-larn/tawaen.jpg",
-        height: 387,
-        artist: "Stefan Fussan",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Tawaen_Beach,_Ko_Lan_0001.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  "kol": {
+    "mustSee": {
+      "טאוון": {
+        "path": "images/guides/koh-larn/tawaen.jpg",
+        "height": 387,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tawaen_Beach,_Ko_Lan_0001.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      סאמה: {
-        path: "images/guides/koh-larn/samae.jpg",
-        height: 666,
-        artist: "iMahesh",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Samae_Beach_from_Windmill_view_point.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+      "סאמה": {
+        "path": "images/guides/koh-larn/samae.jpg",
+        "height": 666,
+        "artist": "iMahesh",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Samae_Beach_from_Windmill_view_point.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  kan: {
-    mustSee: {
+  "kan": {
+    "mustSee": {
       "גשר נהר הקוואי": {
-        path: "images/guides/kanchanaburi/river-kwai-bridge.jpg",
-        height: 679,
-        artist: "Krzysztof Golik",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/kanchanaburi/river-kwai-bridge.jpg",
+        "height": 679,
+        "artist": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "נהר הקוואי": {
-        path: "images/guides/kanchanaburi/river-kwai.jpg",
-        height: 562,
-        artist: "David McKelvey from Brisbane, Australia",
-        license: "CC BY 2.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+        "path": "images/guides/kanchanaburi/river-kwai.jpg",
+        "height": 562,
+        "artist": "David McKelvey from Brisbane, Australia",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "מפלי אראוואן": {
-        path: "images/guides/kanchanaburi/erawan.jpg",
-        height: 669,
-        artist: "FearOfMusic",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Erawan_Falls_4.JPG",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-      },
+        "path": "images/guides/kanchanaburi/erawan.jpg",
+        "height": 669,
+        "artist": "FearOfMusic",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Erawan_Falls_4.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  pai: {
-    mustSee: {
+  "pai": {
+    "mustSee": {
       "קניון פאי": {
-        path: "images/guides/pai/pai-canyon.jpg",
-        height: 562,
-        artist: "Sgroey",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/pai/pai-canyon.jpg",
+        "height": 562,
+        "artist": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "וואט פרה טאט מאה ין": {
-        path: "images/guides/pai/mae-yen.jpg",
-        height: 750,
-        artist: "Christophe95",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/pai/mae-yen.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {
+      "מערת לוד": {
+        "path": "images/guides/pai/tham-lod.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tham_Lot_(cave),_Nam_Lod,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    }
   },
-  ayu: {
-    mustSee: {
+  "ayu": {
+    "mustSee": {
       "וואט מהאטאט": {
-        path: "images/guides/ayutthaya/wat-mahathat.jpg",
-        height: 666,
-        artist: "Diego Delso",
-        license: "CC BY-SA 3.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Templo_Mahathat,_Ayutthaya,_Tailandia,_2013-08-23,_DD_06.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/ayutthaya/wat-mahathat.jpg",
+        "height": 666,
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Templo_Mahathat,_Ayutthaya,_Tailandia,_2013-08-23,_DD_06.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "האי ההיסטורי": {
-        path: "images/guides/ayutthaya/historical-park.jpg",
-        height: 666,
-        artist: "Evilarry",
-        license: "Public domain",
-        source: "https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg",
-        licenseUrl: "",
+        "path": "images/guides/ayutthaya/historical-park.jpg",
+        "height": 666,
+        "artist": "Evilarry",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg",
+        "licenseUrl": ""
       },
       "וואט פרה סי סאנפט": {
-        path: "images/guides/ayutthaya/wat-phra-si-sanphet.jpg",
-        height: 666,
-        artist: "Supanut Arunoprayote",
-        license: "CC BY 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Three_Chedi(s)_of_Wat_Phra_Si_Sanphet.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/ayutthaya/wat-phra-si-sanphet.jpg",
+        "height": 666,
+        "artist": "Supanut Arunoprayote",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Three_Chedi(s)_of_Wat_Phra_Si_Sanphet.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
+      "וואט לוקאיסוטה": {
+        "path": "images/guides/ayutthaya/wat-lokaya-sutha.jpg",
+        "height": 566,
+        "artist": "No(0)GoodNamesLeft",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:02f-Wat_Lokaya_Sutha_(NgnL)-08740.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "ארמון באנג פה אין": {
+        "path": "images/guides/ayutthaya/bang-pa-in.jpg",
+        "height": 252,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_summer_palace,_Ayutthaya_province,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  sok: {
-    mustSee: {
+  "sok": {
+    "mustSee": {
       "אגם צ׳או לאן": {
-        path: "images/guides/khao-sok/cheow-lan.jpg",
-        height: 695,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Trees_rising_out_of_Cheow_Lan_Lake,_blue_sky,_eternal_summer_in_Surat_Thani_edited.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        "path": "images/guides/khao-sok/cheow-lan.jpg",
+        "height": 695,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Trees_rising_out_of_Cheow_Lan_Lake,_blue_sky,_eternal_summer_in_Surat_Thani_edited.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "יער קאו סוק": {
-        path: "images/guides/khao-sok/khao-sok-forest.jpg",
-        height: 666,
-        artist: "© Vyacheslav Argenberg",
-        license: "CC BY 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-      },
+        "path": "images/guides/khao-sok/khao-sok-forest.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  udo: {
-    mustSee: {
+  "udo": {
+    "mustSee": {
       "באן צ׳יאנג": {
-        path: "images/guides/udon-thani/ban-chiang.jpg",
-        height: 532,
-        artist: "Steve from Bangkok, Thailand",
-        license: "CC BY-SA 2.0",
-        source: "https://commons.wikimedia.org/wiki/File:Ban_Chiang_excavations.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "images/guides/udon-thani/ban-chiang.jpg",
+        "height": 532,
+        "artist": "Steve from Bangkok, Thailand",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ban_Chiang_excavations.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "נונג פראג׳אק": {
-        path: "images/guides/udon-thani/nong-prajak.jpg",
-        height: 88,
-        artist: "gewien",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Nong_Prajak_Park_Pano_-_panoramio.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/udon-thani/nong-prajak.jpg",
+        "height": 88,
+        "artist": "gewien",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nong_Prajak_Park_Pano_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "אגם הלוטוס האדום": {
-        path: "images/guides/udon-thani/red-lotus-lake.jpg",
-        height: 750,
-        artist: "ToeHA",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Red_Lotus_Lake,_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      },
+        "path": "images/guides/udon-thani/red-lotus-lake.jpg",
+        "height": 750,
+        "artist": "ToeHA",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Red_Lotus_Lake,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
-    dayTrips: {},
+    "dayTrips": {}
   },
-  ubo: {
-    mustSee: {
+  "ubo": {
+    "mustSee": {
       "וואט תונג סי מואנג": {
-        path: "images/guides/ubon-ratchathani/wat-thung-si-mueang.jpg",
-        height: 1400,
-        artist: "Xiengyod~commonswiki",
-        license: "CC BY-SA 4.0",
-        source:
-          "https://commons.wikimedia.org/wiki/File:Wat_Thung_Sri_Mueang,_Ubon_Ratchathani_-_statue_of_Phra_Rajaratanobol_(Phim_Narado).jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "images/guides/ubon-ratchathani/wat-thung-si-mueang.jpg",
+        "height": 1400,
+        "artist": "Xiengyod~commonswiki",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Thung_Sri_Mueang,_Ubon_Ratchathani_-_statue_of_Phra_Rajaratanobol_(Phim_Narado).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "פארק פה טאם": {
-        path: "images/guides/ubon-ratchathani/pha-taem.jpg",
-        height: 647,
-        artist: "Alabama Martin Künzel, Berlin, 2012",
-        license: "CC BY-SA 3.0",
-        source: "https://commons.wikimedia.org/wiki/File:Pha_Taem_National_Park_Thailand.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "images/guides/ubon-ratchathani/pha-taem.jpg",
+        "height": 647,
+        "artist": "Alabama Martin Künzel, Berlin, 2012",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pha_Taem_National_Park_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
+      "סם פאן בוק": {
+        "path": "images/guides/ubon-ratchathani/sam-phan-bok.jpg",
+        "height": 242,
+        "artist": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sam_Phan_Bok_20251226.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
     },
-    dayTrips: {},
-  },
+    "dayTrips": {}
+  }
 };
