@@ -7,3 +7,11 @@
 @media(max-width:640px){.route-option .chip,.route-hotel-picker .chip,.route-review-actions .chip,.plan .ctrl button{min-height:44px}.plan .ctrl button{min-width:44px}.plan .ctrl{flex-wrap:wrap}.route-hotel-choices>summary{display:list-item;padding-block:10px}.route-review-actions .chip{flex:1 1 150px}}
 @media(max-width:640px){.plan .stop:has(.route-hotel-picker)>div,.plan .stop:has(.route-hotel-picker) .ctrl{grid-column:1/-1;min-width:0}.plan .stop:has(.route-hotel-picker) .ctrl{justify-content:flex-start}}
 .route-hotel-picker summary{color:#0d6151!important;font-weight:600;opacity:1}
+
+.route-tours{margin-top:8px}
+.route-tours>summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#8a3a0c;cursor:pointer}
+.route-tours-list{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.route-tour{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid #e8743b;background:#fff;color:#8a3a0c;font:600 14px Heebo,Arial,sans-serif;cursor:pointer}
+.route-tour[aria-pressed="true"]{background:#e8743b;color:#fff}
+.route-tours-more{display:inline-block;margin-top:4px;color:#0d6151;font-weight:700}
+.route-tours{font-size:inherit;color:inherit}

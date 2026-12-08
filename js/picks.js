@@ -63,7 +63,7 @@ function syncPickButtons() {
   document.querySelectorAll("[data-pick]").forEach((b) => {
     const on = picks.has(b.dataset.pick);
     b.setAttribute("aria-pressed", on);
-    b.textContent = on ? "✓ במסלול" : "➕ הוסיפו למסלול";
+    if (!b.classList.contains("route-tour")) b.textContent = on ? "✓ במסלול" : "➕ הוסיפו למסלול";
   });
   renderPicksBar();
 }
@@ -77,3 +77,26 @@ document.addEventListener("click", (e) => {
   syncPickButtons();
 });
 addEventListener("hashchange", () => renderPicksBar());
+
+/* אטרקציות מומלצות בתוך כל יעד במסלול */
+function routeTourPicker(d) {
+  const rows = (typeof TOURS !== "undefined" && TOURS[d.id]) || [];
+  if (!rows.length) return "";
+  const chosen = rows.filter(([t]) => picks.has(`${d.id}|${t}`)).length;
+  return `<details class="route-tours"><summary>🎟️ אטרקציות ב${esc(d.name)}${chosen ? ` · ${chosen} נבחרו` : ""}</summary><div class="route-tours-list">${rows
+    .map(([t, en]) => {
+      const k = `${d.id}|${t}`;
+      const on = picks.has(k);
+      return `<button type="button" class="route-tour" data-pick="${esc(k)}" data-title="${esc(t)}" data-dest="${esc(d.name)}" aria-pressed="${on}">${on ? "✓ " : "+ "}${esc(t)}</button>`;
+    })
+    .join("")}</div><a class="route-tours-more" href="#activities">לכל האטרקציות עם תמונות</a></details>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".route-tour[data-pick]");
+  if (!b) return;
+  b.textContent = (picks.has(b.dataset.pick) ? "✓ " : "+ ") + b.dataset.title;
+  const card = document.querySelector(".rc-picks");
+  const list = [...picks.values()].map((p) => p.t).join(" · ");
+  if (card) card.innerHTML = picks.size ? `<b>אטרקציות שבחרתם:</b> ${esc(list)}` : "";
+  else if (picks.size) document.getElementById("rc-details")?.insertAdjacentHTML("beforebegin", `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${esc(list)}</div>`);
+});
