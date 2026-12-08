@@ -9,7 +9,7 @@ for (const destination of D.dest) {
       .map(([title, en, description, cats, photoPath]) => {
         const photo = photoPath ? { path: photoPath } : shots[title];
         const picture = photo
-          ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit"><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${esc(photo.license)}</small>` : ""}`
+          ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit">צילום: ${esc(photo.artist)} · ${esc(photo.license)}</small>` : ""}`
           : "";
         const key = `${destination.id}|${title}`;
         return `<article class="activity-card tour-card" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;

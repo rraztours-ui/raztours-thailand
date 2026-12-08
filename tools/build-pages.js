@@ -16,6 +16,7 @@ for (const f of [
   "data/guides.js",
   "data/paid.js",
   "data/attractions-en.js",
+  "data/tours.js",
   "core.js",
   "guide-render.js",
 ]) {

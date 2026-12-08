@@ -33,7 +33,7 @@ function guideContent(id) {
     const card = ([title, description]) => {
       const photo = photos[title];
       const figure = photo
-        ? `<figure class="g-attraction-photo"><img src="/${esc(photo.path)}" width="1000" height="${photo.height}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${photo.licenseUrl ? `<a href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>` : esc(photo.license)} · הותאם לגודל התצוגה</figcaption></figure>`
+        ? `<figure class="g-attraction-photo"><img src="/${esc(photo.path)}" width="1000" height="${photo.height}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption>צילום: ${esc(photo.artist)} · ${esc(photo.license)}</figcaption></figure>`
         : "";
       const fee = isPaid(id, title) ? `<span class="paid-tag">בתשלום</span>` : "";
       const en = attrEn(title) ? `<span class="attr-en" lang="en" dir="ltr">${esc(attrEn(title))}</span>` : "";
@@ -70,8 +70,8 @@ function guideContent(id) {
     [
       "tickets",
       "אטרקציות בתשלום",
-      paid.length
-        ? `<div class="g-list">${paid.map(([n, x, u]) => `<div><h3>${esc(n)}</h3><p>${esc(x)}</p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">לאתר הרשמי</a>` : ""}</div>`).join("")}</div>`
+      (typeof TOURS !== "undefined" && TOURS[id]) || paid.length
+        ? `<div class="g-list">${((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div><h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`).join("")}</div><p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
         : "",
     ],
     ["food", "אוכל", bullets(g.food)],
