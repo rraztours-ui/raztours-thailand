@@ -10,7 +10,8 @@ for (const destination of D.dest) {
         const picture = photo
           ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async" width="1000" height="${photo.height}"><small class="photo-credit"><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${esc(photo.license)}</small>`
           : "";
-        return `<article class="activity-card">${picture}<h4>${esc(title)}</h4><p>${esc(description)}</p></article>`;
+        const fee = isPaid(destination.id, title) ? `<span class="paid-tag">בתשלום</span>` : "";
+        return `<article class="activity-card">${picture}<h4>${esc(title)}${fee}</h4><p>${esc(description)}</p></article>`;
       })
       .join("");
     const total = ["mustSee", "families", "couples", "dayTrips"].reduce((n, k) => n + (guide[k] || []).length, 0);

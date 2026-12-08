@@ -1519,3 +1519,4 @@ body {
 .activity-card .photo-credit{display:block;font-size:11px;color:#4d6467;margin:4px 0}
 .activity-card .photo-credit a{color:inherit}
 #activity-list .activity-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.paid-tag{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:#fff1e6;color:#8a3a0c;border:1px solid #f0c4a3;font:700 12px/1.6 Heebo,Arial,sans-serif;vertical-align:middle}

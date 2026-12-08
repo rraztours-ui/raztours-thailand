@@ -14,6 +14,7 @@ for (const f of [
   "data/activities.js",
   "data/areas.js",
   "data/guides.js",
+  "data/paid.js",
   "core.js",
   "guide-render.js",
 ]) {

@@ -35,7 +35,8 @@ function guideContent(id) {
       const figure = photo
         ? `<figure class="g-attraction-photo"><img src="/${esc(photo.path)}" width="1000" height="${photo.height}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${photo.licenseUrl ? `<a href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>` : esc(photo.license)} · הותאם לגודל התצוגה</figcaption></figure>`
         : "";
-      return `<div>${figure}<h3>${esc(title)}</h3><p>${esc(description)}</p></div>`;
+      const fee = isPaid(id, title) ? `<span class="paid-tag">בתשלום</span>` : "";
+      return `<div>${figure}<h3>${esc(title)}${fee}</h3><p>${esc(description)}</p></div>`;
     };
     if (!more || rows.length <= SHOW + 1) return `<div class="g-list">${rows.map(card).join("")}</div>`;
     return `<div class="g-list">${rows.slice(0, SHOW).map(card).join("")}</div><details class="g-more"><summary>${esc(more)} (${rows.length - SHOW} נוספות)</summary><div class="g-list">${rows.slice(SHOW).map(card).join("")}</div></details>`;
