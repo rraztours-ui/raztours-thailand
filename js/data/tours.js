@@ -14,9 +14,9 @@ const TOURS = {
     ["מופע הקברט קליפסו", "Calypso Cabaret", "מופע קברט ותיק ומוכר באסיאטיק.", ["shows"]],
     ["קרב מואי תאי", "Muay Thai Fight Night", "ערב קרבות אגרוף תאילנדי באצטדיון.", ["shows"]],
     ["סיור אוכל בבנגקוק", "Bangkok Food Tour", "סיור טעימות עם מדריך בצ׳יינה טאון או בעיר העתיקה.", ["culture"]],
-    ["השוק הצף ושוק הרכבת", "Damnoen Saduak & Maeklong Railway Market", "טיול יום לשוק הצף ולשוק שהרכבת עוברת בתוכו.", ["culture"]],
-    ["טיול יום לאיותאיה", "Ayutthaya Day Trip", "הבירה העתיקה ומקדשיה, כשעה וחצי מבנגקוק.", ["culture"]],
-    ["טיול יום לקנצ׳נבורי", "Kanchanaburi Day Trip", "גשר הקוואי ומפלי אראוואן.", ["culture"]],
+    ["השוק הצף ושוק הרכבת", "Damnoen Saduak & Maeklong Railway Market", "טיול יום לשוק הצף ולשוק שהרכבת עוברת בתוכו.", ["culture"], {"path":"images/guides/bangkok/floating-market.jpg","artist":"No(0)GoodNamesLeft","source":"https://commons.wikimedia.org/wiki/File:(02g)_Damnoen_Saduak_Floating_Market_(NgnL)-07580.jpg","license":"CC BY-SA 4.0"}],
+    ["טיול יום לאיותאיה", "Ayutthaya Day Trip", "הבירה העתיקה ומקדשיה, כשעה וחצי מבנגקוק.", ["culture"], {"path":"images/guides/bangkok/ayutthaya.jpg","artist":"© Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg","license":"CC BY 4.0"}],
+    ["טיול יום לקנצ׳נבורי", "Kanchanaburi Day Trip", "גשר הקוואי ומפלי אראוואן.", ["culture"], {"path":"images/guides/kanchanaburi/river-kwai-bridge.jpg","artist":"Krzysztof Golik","source":"https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg","license":"CC BY-SA 4.0"}],
   ],
   hkt: [
     ["איי פי פי ומפרץ מאיה", "Phi Phi Islands & Maya Bay", "שייט יום בסירה מהירה, עם שנורקל וחופים.", ["sea"]],
