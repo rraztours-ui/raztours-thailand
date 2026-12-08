@@ -11,11 +11,15 @@ function savePicks() {
 function pickedDestinations() {
   return [...new Set([...picks.keys()].map((k) => k.split("|")[0]))];
 }
+function planSize() {
+  return typeof plan !== "undefined" ? plan.length : 0;
+}
 function continueRoute() {
-  const routeReady = typeof plan !== "undefined" && plan.length && typeof finish === "function" && A.every((a, i) => a != null || Q[i].budget);
   location.hash = "#quiz";
-  if (routeReady) finish();
-  else document.getElementById("start-quiz")?.click();
+  if (planSize()) {
+    if (typeof renderPlan === "function") renderPlan();
+    setTimeout(() => document.getElementById("plan")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  } else document.getElementById("start-quiz")?.click();
 }
 function pickLines() {
   if (!picks.size) return [];
@@ -45,10 +49,14 @@ function renderPicksBar() {
       if (e.target.closest("#picks-route")) continueRoute();
     });
   }
-  bar.hidden = !picks.size;
-  bar.innerHTML = picks.size
-    ? `<span>🎟️ ${picks.size} ${picks.size === 1 ? "אטרקציה" : "אטרקציות"} במסלול</span><button type="button" class="btn hot" id="picks-route">${typeof plan !== "undefined" && plan.length ? "עדכנו את המסלול שלי" : "המשיכו לבנות מסלול"}</button><a class="btn wa ghost-wa" id="picks-send" target="_blank" rel="noopener" href="${waLink(picksMessage())}">שלחו לצוות שלנו</a><button type="button" class="rc-link" id="picks-clear">ניקוי</button>`
-    : "";
+  const n = planSize();
+  const onRoute = location.hash === "#quiz";
+  bar.hidden = (!picks.size && !n) || (onRoute && !picks.size) || (onRoute && n);
+  if (bar.hidden) return void (bar.innerHTML = "");
+  const parts = [n ? `${n} יעדים` : "", picks.size ? `${picks.size} ${picks.size === 1 ? "אטרקציה" : "אטרקציות"}` : ""].filter(Boolean).join(" · ");
+  bar.innerHTML = `<span>🗺️ המסלול שלכם: ${parts}</span><button type="button" class="btn hot" id="picks-route">${n ? "חזרה למסלול שלי" : "המשיכו לבנות מסלול"}</button>${
+    n ? "" : `<a class="btn wa ghost-wa" id="picks-send" target="_blank" rel="noopener" href="${waLink(picksMessage())}">שלחו לצוות שלנו</a>`
+  }${picks.size ? `<button type="button" class="rc-link" id="picks-clear">ניקוי אטרקציות</button>` : ""}`;
 }
 function waLink(text) {
   return `https://wa.me/972505192599?text=${encodeURIComponent(text)}`;
@@ -70,3 +78,4 @@ document.addEventListener("click", (e) => {
   savePicks();
   syncPickButtons();
 });
+addEventListener("hashchange", () => renderPicksBar());
