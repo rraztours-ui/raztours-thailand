@@ -1,20 +1,24 @@
 /* אטרקציות, מלונות לפי יעד, מעברים וחלון פרטי יעד */
 for (const destination of D.dest) {
-  const cards = (paidActivities[destination.id] || [])
-    .map(([name, description, source, photo]) => {
-      const sameSubject = { "שיט למאיה ביי": "phi", "המקדש הלבן": "cri", "שיט שנורקל סביב קו טאו": "tao" };
-      const imageUrl = name === "הארמון הגדול" ? "photos/palace.jpg" : img(sameSubject[name]);
-      const picture =
-        photo && imageUrl
-          ? `<img src="${imageUrl}" alt="${esc(name)}" loading="lazy"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo)}">צילום ורישיון</a>`
+  const guide = GUIDES[destination.id];
+  if (guide) {
+    const shots = (GUIDE_PHOTOS[destination.id] || {}).mustSee || {};
+    const top = guide.mustSee.slice(0, 6);
+    const cards = top
+      .map(([title, description]) => {
+        const photo = shots[title];
+        const picture = photo
+          ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async" width="1000" height="${photo.height}"><small class="photo-credit"><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${esc(photo.license)}</small>`
           : "";
-      return `<article class="activity-card">${picture}<h4>${esc(name)}</h4><p>${esc(description)}</p><a href="${source || "https://www.tourismthailand.org/Search-result/attraction?menu=attraction"}">${source ? "פרטים אצל המפעיל" : "מדריך התיירות של תאילנד"}</a></article>`;
-    })
-    .join("");
-  $("activity-list").insertAdjacentHTML(
-    "beforeend",
-    `<details data-destination="${destination.id}"><summary>${esc(destination.name)}</summary><div class="activity-grid">${cards}</div></details>`,
-  );
+        return `<article class="activity-card">${picture}<h4>${esc(title)}</h4><p>${esc(description)}</p></article>`;
+      })
+      .join("");
+    const total = ["mustSee", "families", "couples", "dayTrips"].reduce((n, k) => n + (guide[k] || []).length, 0);
+    $("activity-list").insertAdjacentHTML(
+      "beforeend",
+      `<details data-destination="${destination.id}"><summary>${esc(destination.name)}</summary><div class="activity-grid">${cards}</div><a class="btn activity-all" href="${guideUrl(destination.id)}#see">לכל ${total} האטרקציות ב${esc(destination.name)}</a></details>`,
+    );
+  }
   $("stay-list").insertAdjacentHTML(
     "beforeend",
     `<details data-destination="${destination.id}"><summary>${esc(destination.name)}</summary><div class="activity-grid">${

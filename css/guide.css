@@ -1514,3 +1514,8 @@ body {
 #faq .faq-item>p{margin:0 0 14px;line-height:1.7}
 .foot-guides a{white-space:nowrap}
 #faq .faq-item{font-size:16px;color:#16323a}
+
+.activity-all{display:inline-flex;margin:14px 0 6px;min-height:44px;align-items:center;padding:10px 18px;border-radius:999px;background:#0d6151;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.activity-card .photo-credit{display:block;font-size:11px;color:#4d6467;margin:4px 0}
+.activity-card .photo-credit a{color:inherit}
+#activity-list .activity-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
