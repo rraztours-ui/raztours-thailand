@@ -192,6 +192,7 @@ const D = {
       hotels: [
         {
           n: "Phuket Graceland Resort & Spa",
+          photo: "photos/hkt-phuket-graceland-resort-and-spa.jpg",
           stars: 5,
           t: "פאטונג · בצד הצפוני של רצועת החוף",
           u: "https://www.phuketgraceland.com/",
@@ -199,6 +200,7 @@ const D = {
         },
         {
           n: "Novotel Phuket Resort",
+          photo: "photos/hkt-novotel-phuket-resort.jpg",
           stars: 4,
           t: "אזור קלים בקצה הצפוני של פאטונג · על גבעה מעל החוף",
           u: "https://all.accor.com/hotel/1965/index.en.shtml",
@@ -206,6 +208,7 @@ const D = {
         },
         {
           n: "Sun Hill Hotel",
+          photo: "photos/hkt-sun-hill-hotel.jpg",
           stars: 3,
           t: "מלון · מלון באזור דרך נאנאי בפאטונג",
           u: "https://sunhill-phuket.com/",
@@ -213,18 +216,22 @@ const D = {
         },
         {
           n: "The Crib Patong",
+          photo: "photos/hkt-the-crib-patong.jpg",
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4678986913",
           tier: 3,
          stars: 4 },
         {
           n: "DoubleTree by Hilton Phuket Banthai Resort",
+          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
+          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
           t: "מלון",
           u: "https://www.openstreetmap.org/way/215781334",
           tier: 4,
          stars: 4 },
         {
           n: "Andaman Embrace Resort & Spa Patong Phuket",
+          photo: "photos/hkt-andaman-embrace-resort-and-spa-patong-phuket.jpg",
           t: "פאטונג · ריזורט עם בריכות חיצוניות בקרבת החוף · 2 Hadpatong Road",
           u: "https://www.andamanembrace.com/hotel-information/",
           stars: 5,
@@ -232,12 +239,14 @@ const D = {
         },
         {
           n: "Holiday Inn Express Phuket Patong Beach Central",
+          photo: "photos/hkt-holiday-inn-express-phuket-patong-beach-central.jpg",
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4685673929",
           tier: 3,
          stars: 4 },
         {
           n: "P.S Hotel & Restaurant",
+          photo: "photos/hkt-p-s-hotel-restaurant.jpg",
           stars: 3,
           t: "פאטונג · מלון מרכזי למי שרוצה לצאת ברגל למסעדות ולקניות · 157 Ratuthid Road",
           u: "https://www.pshotel.com/",
@@ -245,6 +254,8 @@ const D = {
         },
         {
           n: "DoubleTree by Hilton Phuket Banthai Resort",
+          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
+          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
           t: "פאטונג · בסמוך לחוף",
           stars: 4,
           ratingSource:
@@ -267,6 +278,7 @@ const D = {
       hotels: [
         {
           n: "Centara Ao Nang Beach Resort & Spa Krabi",
+          photo: "photos/kbi-centara-ao-nang-beach-resort-and-spa-krabi.jpg",
           stars: 4,
           t: "על חוף או נאנג",
           u: "https://www.centarahotelsresorts.com/",
@@ -274,6 +286,7 @@ const D = {
         },
         {
           n: "Holiday Inn Resort Krabi Ao Nang Beach",
+          photo: "photos/kbi-holiday-inn-resort-krabi-ao-nang-beach.jpg",
           stars: 4,
           t: "או נאנג · בריכה ואפשרויות לינה למשפחות",
           u: "https://www.ihg.com/holidayinnresorts/hotels/us/en/krabi/kbvab/hoteldetail",
@@ -281,6 +294,7 @@ const D = {
         },
         {
           n: "Centara Anda Dhevi Resort & Spa",
+          photo: "photos/kbi-centara-anda-dhevi-resort-and-spa.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/4036386496",
@@ -288,6 +302,7 @@ const D = {
         },
         {
           n: "Aonang Fiore Resort",
+          photo: "photos/kbi-aonang-fiore-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/13551127901",
@@ -295,6 +310,7 @@ const D = {
         },
         {
           n: "Aonang Goodwill Hotel",
+          photo: "photos/kbi-aonang-goodwill-hotel.jpg",
           stars: 2,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/5097461323",
@@ -302,6 +318,7 @@ const D = {
         },
         {
           n: "Anyavee Ban AoNang Resort",
+          photo: "photos/kbi-anyavee-ban-aonang-resort.jpg",
           t: "או נאנג · בריכה חיצונית וקרבה לחוף · 211 Moo 2, Ao Nang Beach",
           u: "https://www.google.co.th/travel/hotels/entity/ChkI1ZaTr9uaouZJGg0vZy8xMWNsXzRkYjdjEAE",
           tier: 4,
@@ -310,6 +327,7 @@ const D = {
         },
         {
           n: "Krabi Tipa Resort",
+          photo: "photos/kbi-krabi-tipa-resort.jpg",
           stars: 4,
           t: "מלון · ריזורט באזור או נאנג",
           u: "https://www.krabi-tiparesort.com/",
@@ -317,6 +335,7 @@ const D = {
         },
         {
           n: "Anana Ecological Resort Krabi",
+          photo: "photos/kbi-anana-ecological-resort-krabi.jpg",
           stars: 5,
           t: "מלון · ריזורט באזור או נאנג",
           u: "https://www.ananakrabi.com/",
@@ -324,6 +343,7 @@ const D = {
         },
         {
           n: "Wake Up Aonang",
+          photo: "photos/kbi-wake-up-aonang.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/13678010949",
@@ -331,6 +351,7 @@ const D = {
         },
         {
           n: "Panan Krabi Resort",
+          photo: "photos/kbi-panan-krabi-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/363443764",
@@ -338,6 +359,7 @@ const D = {
         },
         {
           n: "Red Ginger Chic Resort",
+          photo: "photos/kbi-red-ginger-chic-resort.jpg",
           t: "או נאנג · קרוב לשתי רצועות החוף",
           stars: 4,
           ratingSource: "https://www.tourismthailand.org/Accommodation/red-ginger-chic-resort",
@@ -359,6 +381,7 @@ const D = {
       hotels: [
         {
           n: "SAii Phi Phi Island Village",
+          photo: "photos/phi-saii-phi-phi-island-village.jpg",
           stars: 5,
           t: "מפרץ לו בה קאו בפי פי דון",
           u: "https://www.saiihotels.com/phiphiisland-village/",
@@ -366,6 +389,7 @@ const D = {
         },
         {
           n: "Phi Phi Holiday Resort",
+          photo: "photos/phi-phi-phi-holiday-resort.jpg",
           stars: 4,
           t: "חוף לאם טונג בצפון פי פי דון",
           u: "https://www.phiphiholidayresort.com/",
@@ -373,6 +397,7 @@ const D = {
         },
         {
           n: "Phi Phi Natural Resort",
+          photo: "photos/phi-phi-phi-natural-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/632193061",
@@ -380,6 +405,7 @@ const D = {
         },
         {
           n: "P.P. Erawan Palms Dive Resort",
+          photo: "photos/phi-pp-erawan-palms-resort.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/632193063",
@@ -387,6 +413,7 @@ const D = {
         },
         {
           n: "OUTRIGGER Phi Phi Island Resort",
+          photo: "photos/phi-outrigger-phi-phi-island-resort.jpg",
           stars: 5,
           t: "מלון · ריזורט בחוף לאם טונג, לשעבר Zeavola Resort",
           u: "https://www.outrigger.com/thailand/outrigger-phi-phi-island-resort",
@@ -394,6 +421,7 @@ const D = {
         },
         {
           n: "Phi Phi Island Cabana",
+          photo: "photos/phi-phi-phi-island-cabana.jpg",
           t: "מפרץ טונסאי · מלון על קו המים עם בריכה ובריכת ילדים · 58 Moo 7, Ko Phi Phi Don",
           u: "https://www.phiphiislandcabana.com/",
           tier: 4,
@@ -402,12 +430,14 @@ const D = {
         },
         {
           n: "Phi phi hotel",
+          photo: "photos/phi-phi-phi-hotel.jpg",
           t: "טונסאי · במרחק הליכה קצר מהמזח ומהחנויות · 129 Moo 7, Ko Phi Phi Don",
           tier: 3,
           stars: 3,
         },
         {
           n: "PP Mountain Beach Resort",
+          photo: "photos/phi-pp-mountain-beach-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/7765348504",
@@ -415,6 +445,7 @@ const D = {
         },
         {
           n: "Phi Phi Harbor View",
+          photo: "photos/phi-phi-phi-harbour-view-hotel.jpg",
           stars: 4,
           t: "בין טונסאי ללוה דאלום · בריכה חיצונית לצד הים · 58/1 Moo 7, Ko Phi Phi Don",
           u: "https://www.phiphi-harbourview.com/reservation.php",
@@ -422,6 +453,7 @@ const D = {
         },
         {
           n: "Phi Phi Nice Beach Resort",
+          photo: "photos/phi-phi-phi-nice-beach-resort.jpg",
           stars: 3,
           t: "קו פי פי דון · אפשרות לינה בקרבת החוף · 17/1 Moo 7, Ko Phi Phi Don",
           u: "https://www.google.com/travel/hotels/entity/CiMI-PGJiZ-Wqo4VEMqWlZ-4x_yEMhoNL2cvMTF6NHNsYzB4axAC",
@@ -535,6 +567,7 @@ const D = {
       hotels: [
         {
           n: "OZO Chaweng Samui",
+          photo: "photos/sam-ozo-chaweng-samui.jpg",
           stars: 4,
           t: "חוף צ׳אוונג · קרוב בהליכה למרכז האזור לפי המלון",
           u: "https://www.ozohotels.com/chaweng-samui",
@@ -542,6 +575,7 @@ const D = {
         },
         {
           n: "Banana Fan Sea Resort",
+          photo: "photos/sam-banana-fan-sea-resort.jpg",
           stars: 4,
           t: "צ׳אוונג",
           u: "https://chabadthailand.co.il/hotels/",
@@ -549,6 +583,7 @@ const D = {
         },
         {
           n: "Anantara Bophut Koh Samui Resort",
+          photo: "photos/sam-anantara-bophut-koh-samui-resort.jpg",
           stars: 5,
           t: "בופוט · חלופה לצ׳אוונג באזור כפר הדייגים",
           u: "https://www.anantara.com/en/bophut-koh-samui",
@@ -556,6 +591,7 @@ const D = {
         },
         {
           n: "The Briza Beach Resort, Samui",
+          photo: "photos/sam-the-briza-beach-resort-samui.jpg",
           stars: 4,
           t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי",
           u: "https://www.thebriza.com/",
@@ -563,6 +599,7 @@ const D = {
         },
         {
           n: "Baan Samui Resort",
+          photo: "photos/sam-baan-samui-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/2325353180",
@@ -570,6 +607,7 @@ const D = {
         },
         {
           n: "The Library koh Samui resort",
+          photo: "photos/sam-the-library-koh-samui-resort.jpg",
           stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/11800131369",
@@ -577,6 +615,7 @@ const D = {
         },
         {
           n: "Nora Buri Resort & Spa",
+          photo: "photos/sam-nora-buri-resort-spa.jpg",
           stars: 5,
           t: "מלון · ריזורט באזור צ׳אוונג בקוסמוי",
           u: "https://www.noraburiresort.com/chaweng/contact-hotel.html",
@@ -584,6 +623,7 @@ const D = {
         },
         {
           n: "Chaweng Regent",
+          photo: "photos/sam-chaweng-regent.jpg",
           stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/1015251813",
@@ -591,6 +631,7 @@ const D = {
         },
         {
           n: "Chaweng Garden Beach Resort",
+          photo: "photos/sam-chaweng-garden-beach-resort.jpg",
           stars: 3,
           t: "מלון · ריזורט חוף בצ׳אוונג",
           u: "https://www.chawenggarden.com/",
@@ -598,6 +639,7 @@ const D = {
         },
         {
           n: "Kings Garden Resort",
+          photo: "photos/sam-kings-garden-resort.jpg",
           stars: 3,
           t: "מלון · ריזורט בוטיק בחוף צ׳אוונג",
           u: "https://www.kings-garden-resort.com/",
@@ -605,12 +647,14 @@ const D = {
         },
         {
           n: "Samui Buri Beach Resort",
+          photo: "photos/sam-samui-buri-beach-resort.jpg",
           t: "מאה נאם · אזור שקט בצפון האי",
           stars: 4,
           ratingSource: "https://www.tourismthailand.org/Accommodation/samui-buri-beach-resort",
         },
         {
           n: "Chaweng Cove Beach Resort",
+          photo: "photos/sam-chaweng-cove-beach-resort.jpg",
           t: "צ׳אוונג · על החוף",
           stars: 3,
           ratingSource: "https://www.tourismthailand.org/Accommodation/chaweng-cove-beach-resort",
@@ -632,6 +676,7 @@ const D = {
       hotels: [
         {
           n: "Santhiya Koh Phangan Resort & Spa",
+          photo: "photos/pha-santhiya-koh-phangan-resort-and-spa.jpg",
           stars: 5,
           t: "אזור תונג נאי פאן בצפון־מזרח האי",
           u: "https://www.thailandtourismdirectory.go.th/en/accommodations/89156",
@@ -639,6 +684,7 @@ const D = {
         },
         {
           n: "Phangan Akuna",
+          photo: "photos/pha-phangan-akuna.jpg",
           stars: 3,
           t: "מופיע ברשימת המלונות של חב״ד קופנגן",
           u: "https://chabadthailand.co.il/houses/koh-phangan/",
@@ -646,6 +692,7 @@ const D = {
         },
         {
           n: "Panviman Resort Koh Phangan",
+          photo: "photos/pha-panviman-resort-koh-phangan.jpg",
           stars: 5,
           t: "תונג נאי פאן נוי · לינה באזור המפרץ בצפון־מזרח האי",
           u: "https://www.tourismthailand.org/accommodation/panviman-resort-koh-phangan",
@@ -653,6 +700,7 @@ const D = {
         },
         {
           n: "Malibu Beach Bungalows",
+          photo: "photos/pha-malibu-beach-bungalows.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481251716",
@@ -660,6 +708,7 @@ const D = {
         },
         {
           n: "Sense Asia Resort",
+          photo: "photos/pha-sense-asia-resort.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481146207",
@@ -667,6 +716,7 @@ const D = {
         },
         {
           n: "Cookies Salad Resort",
+          photo: "photos/pha-cookies-salad-resort.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481146862",
@@ -674,6 +724,7 @@ const D = {
         },
         {
           n: "Cyana Beach Resort",
+          photo: "photos/pha-cyana-beach-resort.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/481469587",
@@ -681,6 +732,7 @@ const D = {
         },
         {
           n: "SaladHut Ko Pha-ngan",
+          photo: "photos/pha-saladhut-ko-pha-ngan.jpg",
           stars: 4,
           t: "ריזורט או יחידות אירוח",
           u: "https://www.openstreetmap.org/way/255275284",
@@ -688,6 +740,7 @@ const D = {
         },
         {
           n: "Doubleduke Bungalow",
+          photo: "photos/pha-double-duke-bungalows.jpg",
           stars: 3,
           t: "בית הארחה",
           u: "https://www.openstreetmap.org/way/255275273",
@@ -880,6 +933,7 @@ const D = {
       hotels: [
         {
           n: "Shangri-La Chiang Mai",
+          photo: "photos/cmi-shangri-la-chiang-mai.jpg",
           t: "אזור צ׳אנג קלאן",
           u: "https://chabadthailand.co.il/houses/chiang-mai/",
           stars: 5,
@@ -887,6 +941,7 @@ const D = {
         },
         {
           n: "Dusit Princess Chiang Mai",
+          photo: "photos/cmi-dusit-princess-chiang-mai.jpg",
           stars: 4,
           t: "אזור שוק הלילה · גישה נוחה לשיטוט בעיר",
           u: "https://www.dusit.com/dusitprincess-chiangmai/",
@@ -894,6 +949,7 @@ const D = {
         },
         {
           n: "At Chiang Mai Hotel",
+          photo: "photos/cmi-at-chiang-mai-hotel.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/324215297",
@@ -901,6 +957,7 @@ const D = {
         },
         {
           n: "U Chiang Mai",
+          photo: "photos/cmi-u-chiang-mai.jpg",
           stars: 4,
           t: "מלון · מלון בוטיק בצ׳יאנג מאי",
           u: "https://www.uhotelsresorts.com/uchiangmai/",
@@ -908,6 +965,7 @@ const D = {
         },
         {
           n: "dusitD2 Chiang Mai Hotel",
+          photo: "photos/cmi-dusitd2-chiang-mai.jpg",
           stars: 5,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/99685197",
@@ -915,6 +973,7 @@ const D = {
         },
         {
           n: "Suriwongse Hotel Chiang Mai",
+          photo: "photos/cmi-movenpick-suriwongse-hotel-chiang-mai.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/99685196",
@@ -922,6 +981,7 @@ const D = {
         },
         {
           n: "Away Chiang Mai Thapae Resort",
+          photo: "photos/cmi-away-chiang-mai-thapae-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/12642191034",
@@ -929,6 +989,7 @@ const D = {
         },
         {
           n: "Wealth Boutique Hotel",
+          photo: "photos/cmi-wealth-boutique-hotel.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/11809149230",
@@ -936,6 +997,7 @@ const D = {
         },
         {
           n: "Tamarind Village",
+          photo: "photos/cmi-tamarind-village.jpg",
           stars: 4,
           t: "מלון · מלון בוטיק בעיר העתיקה של צ׳יאנג מאי",
           u: "https://tamarindvillage.com/en/index.php",
@@ -943,6 +1005,7 @@ const D = {
         },
         {
           n: "Viang Thapae Resort",
+          photo: "photos/cmi-viang-thapae-resort.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/334312969",
@@ -950,6 +1013,7 @@ const D = {
         },
         {
           n: "Holiday Garden Hotel & Resort",
+          photo: "photos/cmi-holiday-garden-hotel-and-resort.jpg",
           t: "Huay Kaew · ריזורט עירוני עם בריכה",
           stars: 3,
           ratingSource: "https://www.tourismthailand.org/Accommodation/holiday-garden-hotel-resort-2",
@@ -1049,6 +1113,7 @@ const D = {
       hotels: [
         {
           n: "OZO North Pattaya",
+          photo: "photos/pty-ozo-north-pattaya.jpg",
           stars: 4,
           t: "צפון פטאיה · בסיס עירוני סמוך לאזור החוף",
           u: "https://www.ozohotels.com/hotels-resorts",
@@ -1056,6 +1121,7 @@ const D = {
         },
         {
           n: "Dusit Thani Pattaya",
+          photo: "photos/pty-dusit-thani-pattaya.jpg",
           stars: 5,
           t: "צפון פטאיה · ריזורט ליד החוף",
           u: "https://www.dusit.com/dusitthani-pattaya/",
@@ -1063,6 +1129,7 @@ const D = {
         },
         {
           n: "Sandy Spring Hotel",
+          photo: "photos/pty-sandy-spring-hotel.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/node/301331693",
@@ -1070,6 +1137,7 @@ const D = {
         },
         {
           n: "Page 10 Hotel",
+          photo: "photos/pty-page-10-hotel.jpg",
           stars: 4,
           t: "מלון · מלון במרכז פטאיה",
           u: "https://www.page10hotel.com/",
@@ -1077,6 +1145,7 @@ const D = {
         },
         {
           n: "Flipper House",
+          photo: "photos/pty-flipper-house-hotel.jpg",
           stars: 3,
           t: "מלון · מלון בפטאיה, ליד אזור החוף",
           u: "https://www.flipperhotels.com/flipper_house/",
@@ -1084,6 +1153,7 @@ const D = {
         },
         {
           n: "Sunbeam Hotel Pattaya",
+          photo: "photos/pty-sunbeam-hotel-pattaya.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/312051431",
@@ -1091,6 +1161,7 @@ const D = {
         },
         {
           n: "Baron Beach Hotel",
+          photo: "photos/pty-baron-beach-hotel.jpg",
           stars: 4,
           t: "מלון · מלון באזור סוי 9 בפטאיה",
           u: "https://baronbeach.com/",
@@ -1098,6 +1169,7 @@ const D = {
         },
         {
           n: "Basaya Beach Hotel",
+          photo: "photos/pty-basaya-beach-hotel.jpg",
           stars: 3,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/259502643",
@@ -1105,17 +1177,18 @@ const D = {
         },
         {
           n: "LK The Empress",
+          photo: "photos/pty-lk-the-empress.jpg",
           stars: 4,
           t: "מלון",
           u: "https://www.openstreetmap.org/way/201248564",
           tier: 4,
         },
         {
-          n: "Sunshine Hotel and Residences",
-          stars: 4,
-          t: "מלון",
-          u: "https://www.openstreetmap.org/way/153538003",
-          tier: 3,
+          n: "Amari Pattaya",
+          stars: 5,
+          t: "צפון חוף פטאיה · ריזורט עם בריכות ומועדון ילדים",
+          searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYW1hcmlfb2NlYW5fcGF0dGF5YV9mb3JtZXJseV9hbWFyaV9vcmNoaWRfcGF0dGF5YW9jZWFuX3Rvd2VyIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/pty-amari-pattaya.jpg",
         },
       ],
     },
