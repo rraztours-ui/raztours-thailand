@@ -38,14 +38,24 @@
           })
           .join("");
       })()}</ol>
-      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
+      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
     const send = $("rc-send");
-    const syncSend = () =>
-      (send.href =
-        $("plan-wa")?.href || `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`);
+    const syncSend = () => (send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`);
+    renderTripDetails(syncSend);
     syncSend();
-    send.addEventListener("click", syncSend);
+    send.addEventListener("click", (e) => {
+      const missing = missingTripDetails();
+      if (missing.length) {
+        e.preventDefault();
+        const box = $("rc-details");
+        box.querySelector(".rc-d-err").textContent = `חסר: ${missing.join(", ")}`;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        box.querySelector("button,input,select")?.focus({ preventScroll: true });
+        return;
+      }
+      syncSend();
+    });
     $("rc-pdf").onclick = () => print();
     $("rc-share").onclick = async () => {
       const text = message(total);
@@ -62,4 +72,50 @@
     };
   };
   renderPlan();
+}
+
+/* פרטי נסיעה חובה לפני שליחה, גם במסלול שנבנה ידנית בלי השאלון */
+function missingTripDetails() {
+  const m = [];
+  if (A[0] == null) m.push("מי נוסע");
+  if (!travelers || !travelers.adults) m.push("כמה נוסעים");
+  else if (A[0] === 1 && !travelers.children) m.push("כמה ילדים");
+  if (A[2] == null && !tripDates) m.push("חודש");
+  if (tripScope === null) m.push("מה להכין");
+  return m;
+}
+function renderTripDetails(onChange) {
+  const box = $("rc-details");
+  if (!box) return;
+  if (!missingTripDetails().length && !box.dataset.open) return void (box.innerHTML = "");
+  box.dataset.open = "1";
+  const t = travelers || { adults: 2, children: 0 };
+  const chips = (name, opts, cur) =>
+    `<div class="opts">${opts.map((o, i) => `<button type="button" class="chip" data-d="${name}" data-v="${i}" aria-pressed="${cur === i}">${esc(o)}</button>`).join("")}</div>`;
+  box.innerHTML = `<div class="rc-d"><p class="rc-d-title">כמה פרטים כדי שנכין לכם הצעה מדויקת</p>
+    <p class="rc-d-q">מי נוסע?</p>${chips("party", Q[0].o, A[0])}
+    <div class="rc-d-row"><label>מבוגרים <input type="number" min="1" max="20" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
+    <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
+    <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
+    <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
+    <label class="rc-d-q">תקציב משוער בש״ח לכל הנוסעים (לא חובה) <input type="number" min="0" id="rc-bud" inputmode="numeric" value="${A[6] || ""}"></label>
+    <p class="rc-d-err" role="alert"></p></div>`;
+  const sync = () => {
+    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };
+    const mv = $("rc-month").value;
+    A[2] = mv === "" ? null : +mv;
+    A[6] = +$("rc-bud").value || A[6] || null;
+    box.querySelector(".rc-d-err").textContent = "";
+    onChange();
+  };
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-d]");
+    if (!b) return;
+    if (b.dataset.d === "party") A[0] = +b.dataset.v;
+    else tripScope = +b.dataset.v;
+    box.querySelectorAll(`[data-d="${b.dataset.d}"]`).forEach((x) => x.setAttribute("aria-pressed", x === b));
+    sync();
+  });
+  box.addEventListener("input", sync);
+  if (travelers) sync();
 }

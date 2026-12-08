@@ -54,9 +54,7 @@ function renderPicksBar() {
   bar.hidden = (!picks.size && !n) || (onRoute && !picks.size) || (onRoute && n);
   if (bar.hidden) return void (bar.innerHTML = "");
   const parts = [n ? `${n} יעדים` : "", picks.size ? `${picks.size} ${picks.size === 1 ? "אטרקציה" : "אטרקציות"}` : ""].filter(Boolean).join(" · ");
-  bar.innerHTML = `<span>🗺️ המסלול שלכם: ${parts}</span><button type="button" class="btn hot" id="picks-route">${n ? "חזרה למסלול שלי" : "המשיכו לבנות מסלול"}</button>${
-    n ? "" : `<a class="btn wa ghost-wa" id="picks-send" target="_blank" rel="noopener" href="${waLink(picksMessage())}">שלחו לצוות שלנו</a>`
-  }${picks.size ? `<button type="button" class="rc-link" id="picks-clear">ניקוי אטרקציות</button>` : ""}`;
+  bar.innerHTML = `<span>🗺️ המסלול שלכם: ${parts}</span><button type="button" class="btn hot" id="picks-route">${n ? "חזרה למסלול שלי" : "המשיכו לבנות מסלול"}</button>${picks.size ? `<button type="button" class="rc-link" id="picks-clear">ניקוי אטרקציות</button>` : ""}`;
 }
 function waLink(text) {
   return `https://wa.me/972505192599?text=${encodeURIComponent(text)}`;
