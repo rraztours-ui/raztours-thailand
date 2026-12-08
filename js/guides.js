@@ -1,24 +1,24 @@
 /* אטרקציות, מלונות לפי יעד, מעברים וחלון פרטי יעד */
 for (const destination of D.dest) {
-  const guide = GUIDES[destination.id];
-  if (guide) {
-    const shots = (GUIDE_PHOTOS[destination.id] || {}).mustSee || {};
-    const top = guide.mustSee.slice(0, 6);
-    const cards = top
-      .map(([title, description]) => {
-        const photo = shots[title];
+  const tourRows =
+    TOURS[destination.id] ||
+    (PAID[destination.id] || []).map((t) => [t, attrEn(t), (Object.values(GUIDES[destination.id] || {}).flat().find((x) => Array.isArray(x) && x[0] === t) || [])[1] || "", []]);
+  if (tourRows.length) {
+    const shots = Object.assign({}, ...Object.values(GUIDE_PHOTOS[destination.id] || {}));
+    const cards = tourRows
+      .map(([title, en, description, cats, photoPath]) => {
+        const photo = photoPath ? { path: photoPath } : shots[title];
         const picture = photo
-          ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async" width="1000" height="${photo.height}"><small class="photo-credit"><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${esc(photo.license)}</small>`
+          ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit"><a href="${esc(photo.source)}">${esc(photo.artist)}</a> · ${esc(photo.license)}</small>` : ""}`
           : "";
-        const fee = isPaid(destination.id, title) ? `<span class="paid-tag">בתשלום</span>` : "";
-        const en = attrEn(title) ? `<span class="attr-en" lang="en" dir="ltr">${esc(attrEn(title))}</span>` : "";
-        return `<article class="activity-card">${picture}<h4>${esc(title)}${fee}</h4>${en}<p>${esc(description)}</p></article>`;
+        const key = `${destination.id}|${title}`;
+        return `<article class="activity-card tour-card" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
       })
       .join("");
-    const total = ["mustSee", "families", "couples", "dayTrips"].reduce((n, k) => n + (guide[k] || []).length, 0);
+    const guideLink = GUIDES[destination.id] ? `<a class="activity-all" href="${guideUrl(destination.id)}#see">אתרים חינמיים ועוד ב${esc(destination.name)}: למדריך המלא</a>` : "";
     $("activity-list").insertAdjacentHTML(
       "beforeend",
-      `<details data-destination="${destination.id}"><summary>${esc(destination.name)}</summary><div class="activity-grid">${cards}</div><a class="btn activity-all" href="${guideUrl(destination.id)}#see">לכל ${total} האטרקציות ב${esc(destination.name)}</a></details>`,
+      `<details data-destination="${destination.id}"><summary>${esc(destination.name)} · ${tourRows.length}</summary><div class="activity-grid">${cards}</div>${guideLink}</details>`,
     );
   }
   $("stay-list").insertAdjacentHTML(
@@ -77,6 +77,22 @@ function destinationFilter(filterId, listId) {
   update(true);
 }
 destinationFilter("activity-filter", "activity-list");
+$("activity-cats").innerHTML = `<div class="library-filter" role="group" aria-label="סינון לפי סוג"><button type="button" class="chip" data-cat="" aria-pressed="true">הכל</button>${Object.entries(TOUR_CATS)
+  .map(([k, v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${v}</button>`)
+  .join("")}</div>`;
+$("activity-cats").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  $("activity-cats").querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const cat = b.dataset.cat;
+  document.querySelectorAll("#activity-list .tour-card").forEach((card) => (card.hidden = !!cat && !card.dataset.cats.split(" ").includes(cat)));
+  document.querySelectorAll("#activity-list details").forEach((d) => {
+    const n = d.querySelectorAll(".tour-card:not([hidden])").length;
+    d.classList.toggle("no-match", !n);
+    if (cat && n) d.open = true;
+  });
+});
+syncPickButtons();
 destinationFilter("stay-filter", "stay-list");
 destinationFilter("transfer-filter", "transfer-destinations");
 function openSheet(id) {

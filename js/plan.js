@@ -62,6 +62,7 @@ function message(total) {
     if (chosenHotels.get(x.id)) L.push(`   מלון מועדף · ${chosenHotels.get(x.id)}`);
   });
   L.push(`סה״כ: ${total} לילות`, "");
+  if (typeof pickLines === "function") L.push(...pickLines());
   L.push(...tripDetailLines());
   L.push("", "אשמח להצעת מחיר.");
   return L.join("\n");
