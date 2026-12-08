@@ -82,6 +82,7 @@ function missingTripDetails() {
   else if (A[0] === 1 && !travelers.children) m.push("כמה ילדים");
   if (A[2] == null && !tripDates) m.push("חודש");
   if (tripScope === null) m.push("מה להכין");
+  if (!A[6]) m.push("תקציב");
   return m;
 }
 function renderTripDetails(onChange) {
@@ -98,13 +99,13 @@ function renderTripDetails(onChange) {
     <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
-    <label class="rc-d-q">תקציב משוער בש״ח לכל הנוסעים (לא חובה) <input type="number" min="0" id="rc-bud" inputmode="numeric" value="${A[6] || ""}"></label>
+    <label class="rc-d-q">תקציב משוער בש״ח לכל הנוסעים <input type="number" min="1" required id="rc-bud" inputmode="numeric" value="${A[6] || ""}"></label>
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
     travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };
     const mv = $("rc-month").value;
     A[2] = mv === "" ? null : +mv;
-    A[6] = +$("rc-bud").value || A[6] || null;
+    A[6] = +$("rc-bud").value || null;
     box.querySelector(".rc-d-err").textContent = "";
     onChange();
   };
