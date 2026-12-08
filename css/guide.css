@@ -1535,3 +1535,6 @@ body {
 #picks-bar .rc-link{color:#0d6151;background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700}
 #picks-bar .btn.wa{flex:1;text-align:center;justify-content:center}
 .tour-card[hidden]{display:none!important}
+#picks-bar .btn.hot{flex:1 1 100%;min-height:44px;justify-content:center}
+#picks-bar .ghost-wa{flex:1;font-size:14px}
+.rc-picks{margin:10px 0;padding:10px 12px;border-radius:12px;background:#f1faf8;color:#16323a;font-size:14px;line-height:1.6}

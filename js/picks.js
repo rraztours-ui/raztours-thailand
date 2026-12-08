@@ -8,6 +8,15 @@ function savePicks() {
     sessionStorage.setItem("raz-picks", JSON.stringify([...picks]));
   } catch (e) {}
 }
+function pickedDestinations() {
+  return [...new Set([...picks.keys()].map((k) => k.split("|")[0]))];
+}
+function continueRoute() {
+  const routeReady = typeof plan !== "undefined" && plan.length && typeof finish === "function" && A.every((a, i) => a != null || Q[i].budget);
+  location.hash = "#quiz";
+  if (routeReady) finish();
+  else document.getElementById("start-quiz")?.click();
+}
 function pickLines() {
   if (!picks.size) return [];
   return ["אטרקציות שמעניינות אותנו:", ...[...picks.values()].map((p) => `• ${p.t} (${p.d})`), ""];
@@ -33,11 +42,12 @@ function renderPicksBar() {
         syncPickButtons();
       }
       if (e.target.closest("#picks-send")) e.target.closest("#picks-send").href = waLink(picksMessage());
+      if (e.target.closest("#picks-route")) continueRoute();
     });
   }
   bar.hidden = !picks.size;
   bar.innerHTML = picks.size
-    ? `<span>🎟️ ${picks.size} ${picks.size === 1 ? "אטרקציה" : "אטרקציות"} במסלול</span><a class="btn wa" id="picks-send" target="_blank" rel="noopener" href="${waLink(picksMessage())}">שלחו לצוות שלנו</a><button type="button" class="rc-link" id="picks-clear">ניקוי</button>`
+    ? `<span>🎟️ ${picks.size} ${picks.size === 1 ? "אטרקציה" : "אטרקציות"} במסלול</span><button type="button" class="btn hot" id="picks-route">${typeof plan !== "undefined" && plan.length ? "עדכנו את המסלול שלי" : "המשיכו לבנות מסלול"}</button><a class="btn wa ghost-wa" id="picks-send" target="_blank" rel="noopener" href="${waLink(picksMessage())}">שלחו לצוות שלנו</a><button type="button" class="rc-link" id="picks-clear">ניקוי</button>`
     : "";
 }
 function waLink(text) {

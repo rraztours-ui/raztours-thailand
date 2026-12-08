@@ -149,6 +149,7 @@ function score(ids) {
   const want = (ints || []).map((i) => Q[3].o[i]);
   let s = 0;
   const stops = ids.map((id) => byId[id]);
+  if (typeof pickedDestinations === "function") s += pickedDestinations().filter((id) => ids.includes(id)).length * 40;
   for (const d of stops) {
     if (d.id !== "bkk") {
       s += d.tags.filter((t) => want.includes(t)).length * 3 + season(d, m) * 2;
