@@ -1534,3 +1534,4 @@ body {
 @media (min-width:800px){#picks-bar{inset-inline:auto 24px;max-width:520px}}
 #picks-bar .rc-link{color:#0d6151;background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700}
 #picks-bar .btn.wa{flex:1;text-align:center;justify-content:center}
+.tour-card[hidden]{display:none!important}
