@@ -1110,6 +1110,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Samphanthawong,_Ulica_Yaowarat_(05).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "אייקונסיאם ואסיאטיק": {
+        "path": "images/guides/bangkok/iconsiam.jpg",
+        "height": 667,
+        "artist": "Kelvin Zyteng",
+        "source": "https://unsplash.com/photos/iconsiam-skyscrapers-on-chao-phraya-river-YzRcev5dgpY",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license"
       }
     },
     "dayTrips": {
@@ -1402,6 +1410,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:1.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "לינה בריילי": {
+        "path": "images/guides/krabi/railay-beach.jpg",
+        "height": 667,
+        "artist": "Pratyush Joshi",
+        "source": "https://unsplash.com/photos/a-beautiful-beach-scene-with-rock-formations-and-boats-P0I_K9GweNg",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license"
       }
     }
   },
@@ -1424,6 +1440,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Panoramic_view,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "קו ננג יואן": {
+        "path": "images/guides/koh-phangan/nang-yuan.jpg",
+        "height": 750,
+        "artist": "ferda",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Koh_Nang_Yuan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     }
   },
@@ -1710,12 +1734,12 @@ const GUIDE_PHOTOS = {
   "cri": {
     "mustSee": {
       "המקדש הלבן": {
-        "path": "images/guides/chiang-rai/white-temple.jpg",
-        "height": 679,
-        "artist": "JohnoPolo",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_The_White_Temple_at_Chiang_Rai.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "path": "images/guides/chiang-rai/white-temple-sun.jpg",
+        "height": 1499,
+        "artist": "Ahmet Yüksek",
+        "source": "https://www.pexels.com/photo/exquisite-white-temple-in-chiang-rai-thailand-37612560/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
       },
       "מרכז העיר": {
         "path": "images/guides/chiang-rai/city.jpg",
@@ -1732,6 +1756,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Suea_Ten_(Blue_Temple,_Chiang_Rai)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_(October_2021)_-_img_01.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מגדל השעון": {
+        "path": "images/guides/chiang-rai/city.jpg",
+        "height": 1500,
+        "artist": "© CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chiang-Rai_Thailand_Clock-Tower-00.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "dayTrips": {}
@@ -1878,6 +1910,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_summer_palace,_Ayutthaya_province,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "וואט צ׳איוואטנאראם": {
+        "path": "images/guides/ayutthaya/ayutthaya.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     "dayTrips": {}
