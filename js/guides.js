@@ -7,7 +7,7 @@ for (const destination of D.dest) {
     const shots = Object.assign({}, ...Object.values(GUIDE_PHOTOS[destination.id] || {}));
     const cards = tourRows
       .map(([title, en, description, cats, photoPath]) => {
-        const photo = photoPath ? { path: photoPath } : shots[title];
+        const photo = photoPath ? (typeof photoPath === "string" ? { path: photoPath } : photoPath) : shots[title];
         const picture = photo
           ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit">צילום: ${esc(photo.artist)} · ${esc(photo.license)}</small>` : ""}`
           : "";
