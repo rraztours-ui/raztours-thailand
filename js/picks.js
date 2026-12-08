@@ -8,9 +8,21 @@ function savePicks() {
     sessionStorage.setItem("raz-picks", JSON.stringify([...picks]));
   } catch (e) {}
 }
+const wantedFromLink = (() => {
+  try {
+    const id = new URLSearchParams(location.search).get("with");
+    return id && typeof byId !== "undefined" && byId[id] ? [id] : [];
+  } catch (e) {
+    return [];
+  }
+})();
 function pickedDestinations() {
-  return [...new Set([...picks.keys()].map((k) => k.split("|")[0]))];
+  return [...new Set([...wantedFromLink, ...[...picks.keys()].map((k) => k.split("|")[0])])];
 }
+if (wantedFromLink.length)
+  addEventListener("load", () => {
+    if (location.hash === "#quiz") document.getElementById("start-quiz")?.click();
+  });
 function planSize() {
   return typeof plan !== "undefined" ? plan.length : 0;
 }

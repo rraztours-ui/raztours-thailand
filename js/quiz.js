@@ -192,6 +192,14 @@ function finish() {
     .map(([ids, txt]) => ({ ids, txt, s: score(ids) }))
     .sort((a, b) => b.s - a.s)
     .slice(0, 2);
+  const wanted = typeof pickedDestinations === "function" ? pickedDestinations() : [];
+  options.forEach((o) => {
+    const missing = wanted.filter((id) => !o.ids.includes(id) && byId[id]);
+    if (!missing.length || o.ids.length + missing.length > total) return;
+    const at = o.ids[0] === "bkk" ? 1 : 0;
+    o.ids = [...o.ids.slice(0, at), ...missing, ...o.ids.slice(at)];
+    o.txt = `${o.txt} הוספנו את ${missing.map((id) => byId[id].name).join(" ו")} כי בחרתם בהם.`;
+  });
   chosenHotels.clear();
   pick = 0;
   usePick(total);
