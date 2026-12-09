@@ -2,6 +2,7 @@
  * מוסיפים כאן כתבה חדשה, והיא מקושרת מכל שאר העמודים בבנייה הבאה. */
 const PAGES = [
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
+  ["thailand-trip-cost", "כמה עולה טיול לתאילנד"],
   ["thailand-2-weeks", "מסלול תאילנד לשבועיים"],
   ["thailand-with-kids", "תאילנד עם ילדים"],
   ["thailand-for-couples", "תאילנד לזוגות"],
