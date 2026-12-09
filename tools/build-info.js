@@ -1,3 +1,4 @@
+/* בונה את /info/ (מידע שימושי) מהנתונים שב־js/data/info.js. מופעל מתוך build-pages.js. */
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");

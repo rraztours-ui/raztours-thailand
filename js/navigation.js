@@ -1,3 +1,4 @@
+/* ניווט בין נושאי המדריך בעמוד הראשי (הלשוניות שב־.guide-nav) */
 {
   const links = [...document.querySelectorAll(".guide-nav a")];
   const panels = links.map((link) => document.querySelector(link.hash));

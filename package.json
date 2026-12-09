@@ -1,0 +1,9 @@
+{
+  "name": "raztours-thailand",
+  "private": true,
+  "description": "מדריך תאילנד של RAZ TOURS - אתר סטטי",
+  "scripts": {
+    "build": "node tools/build-pages.js",
+    "start": "npx serve ."
+  }
+}

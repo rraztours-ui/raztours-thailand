@@ -1,9 +1,5 @@
-/* VOICE everyday travel, warm and seductive, like a boutique resort brochure
-   IDEA a luxury island-hopping travel magazine: full-bleed lagoon, a route like a boarding itinerary
-   PICTURE the hero lagoon photo full-bleed; then the customer's own route drawn as a line of stops with photos
-   COLOUR deep lagoon teal ground, warm sand band, orchid-coral accent, turquoise support
-   TYPE Secular One display + Heebo text
-   LAYOUT hero full-bleed with title in its corner; quiz card on the sea band; route; destination gallery on sand; phone stacks */
+/* עיצוב הבסיס של המדריך: צבעים, טיפוגרפיה, שאלון, מסלול וקוביות יעד.
+   אחריו נטענים premium.css ואז vivid.css, וכל אחד מהם דורס את הקודם. */
 :root {
   color-scheme: light dark;
   --sea: #05343a;

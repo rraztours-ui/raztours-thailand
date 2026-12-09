@@ -1,4 +1,4 @@
-/* קיצורי דרך למדריכי היעד המלאים (destination.html), לפי היעדים שיש להם מדריך ב־js/data/guides.js */
+/* קיצורי דרך למדריכי היעד המלאים (למשל /phuket/), לפי היעדים שיש להם מדריך ב־js/data/guides.js */
 {
   const ids = D.dest.filter((d) => GUIDES[d.id]);
   if (ids.length)
