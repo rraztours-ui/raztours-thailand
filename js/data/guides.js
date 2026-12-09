@@ -2027,14 +2027,6 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Safari_World.jpg",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    "שיט ארוחת ערב בנהר": {
-      "path": "images/guides/bangkok/river-night.jpg",
-      "height": 667,
-      "artist": "Mark Fischer",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_At_Night_(87462663).jpeg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   },
   "hkt": {
@@ -2053,30 +2045,6 @@ const TOUR_PHOTOS = {
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Phuket_FantaSea_(6548117563).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    "חוות פילים טיפולית": {
-      "path": "images/guides/phuket/elephants.jpg",
-      "height": 667,
-      "artist": "Gracemontse",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Elefante_y_cuidador_en_santuario_de_Tailandia.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    "טרקטורונים (ATV)": {
-      "path": "images/guides/phuket/atv.jpg",
-      "height": 667,
-      "artist": "walid aissani",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/adventurer-riding-atv-through-jungle-pathway-38584614/",
-      "licenseUrl": "https://www.pexels.com/license/"
-    },
-    "אומגות הנומן וורלד": {
-      "path": "images/guides/phuket/zipline.jpg",
-      "height": 667,
-      "artist": "Robert So",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/joyful-woman-ziplining-through-forest-adventure-33872464/",
-      "licenseUrl": "https://www.pexels.com/license/"
     }
   },
   "pha": {
@@ -2105,22 +2073,6 @@ const TOUR_PHOTOS = {
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Patara_Elephant_Sanctuary,_Chiang_Mai_2012.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    "טרקטורונים (ATV)": {
-      "path": "images/guides/chiang-mai/atv.jpg",
-      "height": 667,
-      "artist": "king caplis",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/two-people-riding-quad-bikes-in-water-19995802/",
-      "licenseUrl": "https://www.pexels.com/license/"
-    },
-    "אומגות בג׳ונגל": {
-      "path": "images/guides/chiang-mai/zipline.jpg",
-      "height": 667,
-      "artist": "Robert So",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/group-adventure-in-forest-canopy-zipline-33872465/",
-      "licenseUrl": "https://www.pexels.com/license/"
     }
   },
   "pty": {
@@ -2139,14 +2091,6 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:RWP-Overview.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    "חוות פילים טיפולית": {
-      "path": "images/guides/pattaya/elephants.jpg",
-      "height": 667,
-      "artist": "gracemontse",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Elefante_en_Mae_Wang,_Chiang_Mai.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "lak": {
@@ -2157,66 +2101,6 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 2.5 ca",
       "source": "https://commons.wikimedia.org/wiki/File:Unnamed_beach,_North_Surin_Island_panorama.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
-    },
-    "מפגש עם פילים": {
-      "path": "images/guides/krabi/elephants.jpg",
-      "height": 667,
-      "artist": "Chirstelle EL JAMALI",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    }
-  },
-  "sam": {
-    "חוות פילים טיפולית": {
-      "path": "images/guides/koh-samui/elephants.jpg",
-      "height": 667,
-      "artist": "Eli Duke",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Thailand_-_fully_clothed_people_giving_bath_to_elephants.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    "טרקטורונים (ATV)": {
-      "path": "images/guides/koh-samui/atv.jpg",
-      "height": 667,
-      "artist": "Joel de la cruz",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/off-road-adventure-with-two-atvs-in-forest-31234080/",
-      "licenseUrl": "https://www.pexels.com/license/"
-    },
-    "אי החזירים (קו מדסום)": {
-      "path": "images/guides/koh-samui/pig-beach.jpg",
-      "height": 667,
-      "artist": "Ruben Boekeloo",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/wild-pig-on-tropical-beach-scenery-33639953/",
-      "licenseUrl": "https://www.pexels.com/license/"
-    },
-    "ספארי ג׳יפים בג׳ונגל": {
-      "path": "images/guides/koh-samui/jeep-safari.jpg",
-      "height": 667,
-      "artist": "ahmad syahrir",
-      "license": "Pexels",
-      "source": "https://www.pexels.com/photo/green-car-running-of-flooded-road-761816/",
-      "licenseUrl": "https://www.pexels.com/license/"
-    }
-  },
-  "kbi": {
-    "מקלט פילים": {
-      "path": "images/guides/krabi/elephants.jpg",
-      "height": 667,
-      "artist": "Chirstelle EL JAMALI",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    "קיאקים במנגרובים": {
-      "path": "images/guides/krabi/kayak.jpg",
-      "height": 667,
-      "artist": "Steve Cornish",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sea_Kayak_Ko_Hong.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   }
 };
