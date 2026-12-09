@@ -124,7 +124,7 @@ function routeHotelPicker(destination, target, expandedOnRender) {
     ${hotel.photo ? `<img src="${esc(hotel.photo)}" alt="" loading="lazy">` : ""}
     <strong dir="auto">${esc(hotel.n)}</strong>
     ${hotel.n === suggested?.n ? "<small>הצעה לפי התקציב</small>" : ""}
-    ${hotel.t ? `<small>${esc(hotel.t)}</small>` : ""}
+    ${hotel.t && hotel.t !== "מלון" ? `<small>${esc(hotel.t)}</small>` : ""}
     ${hotel.stars ? ratingBadge(hotel) : ""}
     <button type="button" class="chip" data-route-hotel="${esc(hotel.n)}" aria-pressed="${selected === hotel.n}">${selected === hotel.n ? "נבחר למסלול · להסרה" : "בחרו למסלול"}</button>
   </div>`;

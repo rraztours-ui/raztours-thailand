@@ -31,7 +31,7 @@ for (const destination of D.dest) {
             : destination.id === "bkk" && hotel.n === "Centara Grand"
               ? `<img src="photos/centara.jpg" alt="Centara Grand Bangkok" loading="lazy" width="180"><a href="https://commons.wikimedia.org/wiki/File:Centara_Grand_Hotel.jpg">צילום: Tee Meng, נחלת הכלל</a>`
               : "";
-          return `<article class="activity-card hotel-tile">${image}<h4 dir="auto">${esc(hotel.n)}</h4><p>${esc(hotel.t)}</p>${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">לחיפוש ולהזמנה ב־RAZ TOURS</a></article>`;
+          return `<article class="activity-card hotel-tile">${image}<h4 dir="auto">${esc(hotel.n)}</h4>${hotel.t && hotel.t !== "מלון" ? `<p>${esc(hotel.t)}</p>` : ""}${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">לחיפוש ולהזמנה ב־RAZ TOURS</a></article>`;
         })
         .join("") || "<p>עדיין אין מלונות ברשימה ליעד הזה.</p>"
     }</div></details>`,
@@ -114,7 +114,7 @@ function openSheet(id) {
     </dl>
     <h4>מה עושים ביעד</h4><ul class="hl">${d.hl.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
     ${d.source ? `<p><a href="${esc(d.source)}">מידע מרשות התיירות של תאילנד</a></p>` : ""}
-    ${d.hotels.length ? `<h4>איפה לנים · ${d.hotels.length} אפשרויות</h4><div class="hotels">${d.hotels.map((h) => `<div class="hotel"><div><b>${esc(h.n)}</b>${ratingBadge(h)}<span>${esc(h.t)}</span></div></div>`).join("")}</div>` : ""}
+    ${d.hotels.length ? `<h4>איפה לנים · ${d.hotels.length} אפשרויות</h4><div class="hotels">${d.hotels.map((h) => `<div class="hotel"><div><b>${esc(h.n)}</b>${ratingBadge(h)}${h.t && h.t !== "מלון" ? `<span>${esc(h.t)}</span>` : ""}</div></div>`).join("")}</div>` : ""}
     ${d.hi ? `<button class="btn add ${on ? "on" : ""}" id="tog">${on ? "הסירו מהמסלול" : "הוסיפו למסלול שלי +"}</button>` : ""}</div>`;
   const dlg = $("sheet");
   if (!dlg.open) dlg.showModal();

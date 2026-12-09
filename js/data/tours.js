@@ -18,6 +18,15 @@ const TOURS = {
     ["טיול יום לאיותאיה", "Ayutthaya Day Trip", "הבירה העתיקה ומקדשיה, כשעה וחצי מבנגקוק.", ["culture"], {"path":"images/guides/bangkok/ayutthaya.jpg","artist":"© Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg","license":"CC BY 4.0"}],
     ["טיול יום לקנצ׳נבורי", "Kanchanaburi Day Trip", "גשר הקוואי ומפלי אראוואן.", ["culture"], {"path":"images/guides/kanchanaburi/river-kwai-bridge.jpg","artist":"Krzysztof Golik","source":"https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg","license":"CC BY-SA 4.0"}],
   ],
+  lak: [
+    ["איי סימילן", "Similan Islands", "שייט יום לאחד מאתרי השנורקל היפים בעולם. פתוח רק בחלק מהשנה.", ["sea"]],
+    ["איי סורין", "Surin Islands", "שייט יום לשנורקל בפארק הימי מו קו סורין. פתוח רק בחלק מהשנה.", ["sea"]],
+    ["קאו סוק ואגם צ׳או לאן", "Khao Sok & Cheow Lan Lake", "טיול יום ליער הגשם: שיט בלונגטייל בין צוקי הגיר של האגם.", ["culture", "family"]],
+    ["רפטינג במבוק", "Bamboo Rafting", "שיט רגוע על רפסודת במבוק בנהר, בתוך הג׳ונגל.", ["family", "couples"]],
+    ["מפרץ פאנג נגה ואי ג׳יימס בונד", "Phang Nga Bay & James Bond Island", "שייט יום בין צוקי הגיר של המפרץ.", ["sea"]],
+    ["מפגש עם פילים", "Elephant Experience", "חצי יום עם פילים באזור קאו לאק.", ["animals", "family"]],
+    ["סדנת בישול תאילנדי", "Thai Cooking Class", "מבשלים מנות תאילנדיות עם שף מקומי.", ["culture", "couples"]],
+  ],
   hkt: [
     ["איי פי פי ומפרץ מאיה", "Phi Phi Islands & Maya Bay", "שייט יום בסירה מהירה, עם שנורקל וחופים.", ["sea"]],
     ["אי ג׳יימס בונד", "James Bond Island (Phang Nga Bay)", "שייט בין צוקי הגיר של מפרץ פאנג נגה, כולל קיאקים.", ["sea"]],

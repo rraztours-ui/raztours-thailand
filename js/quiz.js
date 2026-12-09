@@ -49,6 +49,14 @@ $("qbox").addEventListener("click", (e) => {
     const i = +o.dataset.i;
     if (step <= 1) {
       A[step] = i;
+      $("quiz-error").hidden = true;
+      if (step === 0) {
+        /* זוג = 2 מבוגרים, לבד = 1. במשפחה ממלאים 2 רק אם השדה ריק. */
+        const adults = $("adults");
+        if (i === 0) adults.value = 2;
+        else if (i === 3) adults.value = 1;
+        else if (i === 1 && !adults.value) adults.value = 2;
+      }
       o.parentElement
         .querySelectorAll(".opt")
         .forEach((b) => b.setAttribute("aria-pressed", String(b === o)));

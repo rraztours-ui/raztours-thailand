@@ -187,3 +187,36 @@ footer {
     background-position: 30% center;
   }
 }
+
+/* תפריט הנושאים במובייל: שורה אחת שנגללת לצדדים במקום 4 שורות */
+@media (max-width: 760px) {
+  .guide-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 12px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px);
+    mask-image: linear-gradient(to right, transparent 0, #000 34px);
+  }
+  .guide-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .guide-nav a {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    scroll-snap-align: center;
+  }
+  .guide-panel {
+    scroll-margin-top: 76px;
+  }
+}
