@@ -46,6 +46,10 @@ node tools/build-pages.js
 הסקריפט בונה מחדש את כל עמודי המדריכים ואת `sitemap.xml`. התבנית המשותפת של החלק העליון בעמוד נמצאת ב־`tools/page-head.html`, והתוכן נבנה ב־`js/guide-render.js`.
 כתובת המדריך לכל יעד מוגדרת ב־`GUIDE_SLUGS` שבקובץ `js/guide-render.js`. כתובות ישנות (`destination.html?d=...`) מעבירות אוטומטית לעמוד החדש.
 
+## עמודי נושא
+
+העמודים `/kosher/`, `/entry/`, `/transfers/` ו־`/where-to-stay/` נבנים ב־`tools/build-topics.js` (מופעל מתוך `build-pages.js`). שלושת הראשונים מעתיקים את הסעיף המתאים מ־`index.html`, ו־`/where-to-stay/` נבנה מ־`js/data/areas.js`. אחרי שינוי באחד הסעיפים האלה ב־`index.html` מריצים שוב `node tools/build-pages.js`.
+
 ## משימות נפוצות
 
 **הוספת מלון ליעד:** ב־`js/data/destinations.js`, ברשימת `hotels` של היעד, מוסיפים שורה:
