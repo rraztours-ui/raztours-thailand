@@ -2289,8 +2289,18 @@ const TOUR_PHOTOS = {
     ["lak", "קאו סוק ואגם צ׳או לאן", "sok", "אגם צ׳או לאן"],
     ["phi", "שייט לפי פי ליי ולמפרץ מאיה", "phi", "מפרץ מאיה"],
     ["phi", "קיאק למפרץ הקופים", "phi", "מפרץ הקופים"],
+    // שמות כפי שהם ב־js/data/activities.js (רשימת "אטרקציות בתשלום" במדריכי היעדים הקטנים)
+    ["phi", "שיט למאיה ביי", "phi", "מפרץ מאיה"],
+    ["lan", "סיור שנורקל לקו רוק", "lan", "קו רוק"],
+    ["tao", "שיט שנורקל סביב קו טאו", "tao", "שייט סביב האי"],
+    ["tao", "צלילת היכרות", "tao", "צלילה"],
+    ["cha", "שיט שנורקל מדרום לקו צ׳אנג", "cha", "שייט שנורקל לאיים בדרום"],
+    ["kan", "פארק אראוואן", "kan", "מפלי אראוואן"],
+    ["udo", "שיט באגם הלוטוסים האדומים", "udo", "אגם הלוטוס האדום"],
+    ["ayu", "הפארק ההיסטורי איותאיה", "ayu", "וואט מהאטאט"],
+    ["sok", "שיט באגם צ׳או לאן", "sok", "אגם צ׳או לאן"],
   ];
-  const find = (id, title) => Object.assign({}, ...Object.values(GUIDE_PHOTOS[id] || {}))[title];
+  const find = (id, title) => (TOUR_PHOTOS[id] || {})[title] || Object.assign({}, ...Object.values(GUIDE_PHOTOS[id] || {}))[title];
   for (const [id, title, from, key] of reuse) if (find(from, key)) (TOUR_PHOTOS[id] ||= {})[title] = find(from, key);
   for (const [id, shots] of Object.entries(TOUR_PHOTOS)) (GUIDE_PHOTOS[id] ||= {}).tours = shots;
 }
