@@ -350,5 +350,40 @@ ${monthBlocks}`;
 </ul></section>
 <section class="g-sec" id="quote"><h2>הצעת מחיר אישית</h2><p class="g-lead">ב־RAZ TOURS בונים הצעה לפי התאריכים, ההרכב והמסלול שלכם. בהזמנה קבוצתית כל נוסע יכול לשלם על עצמו.</p>${quote}</section>`;
   urls.push(page(cost, costBody, costToc));
+  // כתבה: תאילנד לשומרי כשרות. נבנית מרשימת הכשר ב־index.html (מספר המקומות בכל יעד), מפרק הכשר של כל מדריך ומרשימת בתי חב״ד.
+  const kosherTrip = {
+    slug: "thailand-kosher-trip",
+    h1: "תאילנד לשומרי כשרות",
+    title: "תאילנד לשומרי כשרות: באילו יעדים יש אוכל כשר ובתי חב״ד | RAZ TOURS",
+    description: "מתכננים טיול לתאילנד ושומרים כשרות? באילו יעדים יש מסעדות כשרות ובתי חב״ד, מה עושים ביעדים שאין בהם, ואיך בונים מסלול סביב שבת ואוכל כשר.",
+    tagline: "באילו יעדים יש אוכל כשר ובתי חב״ד, ואיך בונים סביבם מסלול",
+    image: "photos/destination-pha.jpg",
+  };
+  const kSec = index.slice(index.indexOf('<section class="band" id="kosher"'));
+  const kCounts = [...kSec.matchAll(/<summary>([^<·]+?) · (\d+ מקומות|מקום אחד)<\/summary/g)].map((m) => [m[1].trim(), m[2]]);
+  const chabadList = (kSec.match(/<summary>בתי חב״ד בתאילנד<\/summary>[\s\S]*?(<ul>[\s\S]*?<\/ul>)/) || [])[1] || "";
+  const byName = Object.fromEntries(D.dest.map((d) => [d.name, d]));
+  const withKosher = kCounts.map(([n, c]) => ({ d: byName[n], c })).filter((x) => x.d && GUIDES[x.d.id]);
+  const withIds = new Set(withKosher.map((x) => x.d.id));
+  const without = D.dest.filter((d) => GUIDES[d.id] && GUIDE_SLUGS[d.id] && !withIds.has(d.id) && GUIDES[d.id].kosher);
+  const kTotal = (kSec.match(/(\d+) מסעדות, בתי קפה/) || [])[1];
+  const kToc = `<a href="#short">בקצרה</a><a href="#with">יעדים עם אוכל כשר</a><a href="#chabad">בתי חב״ד ושבת</a><a href="#without">שאר היעדים</a><a href="#plan">איך בונים מסלול</a>`;
+  const kBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>ברשימת הכשר שלנו יש ${kTotal} מסעדות, בתי קפה ומאפיות ב־${withKosher.length} יעדים בתאילנד.</li>
+<li>המבחר הגדול ביותר נמצא בקוסמוי. גם בפוקט, בקופנגן ובבנגקוק יש כמה מקומות.</li>
+<li>בונים את המסלול סביב היעדים שיש בהם אוכל כשר, ולשאר היעדים יוצאים מהם או מתארגנים מראש.</li>
+<li>לארוחות שבת וחג בבתי חב״ד בודקים מראש אם צריך להירשם.</li>
+</ul><p><a href="/kosher/">לרשימת הכשר המלאה, עם מקור וניווט לכל מקום</a></p></section>
+<section class="g-sec" id="with"><h2>היעדים שיש בהם אוכל כשר</h2><div class="g-list">${withKosher.map(({ d, c }) => `<div><h3>${attr(d.name)} · ${c}</h3><p>${attr(GUIDES[d.id].kosher)}</p><p><a href="/${GUIDE_SLUGS[d.id]}/">למדריך ${attr(d.name)}</a></p></div>`).join("")}</div><p>סוג הכשרות של כל מקום מבוסס על המקור שמצורף אליו ברשימה. לפני ההגעה כדאי לאשר מול המקום שתעודת הכשרות בתוקף.</p></section>
+<section class="g-sec" id="chabad"><h2>בתי חב״ד ושבת</h2><p class="g-lead">בחרו יעד לפרטי קשר ולמידע על השירותים במקום.</p>${chabadList}<p><a href="https://chabadthailand.co.il/shabbat/">להרשמה לשבתות וחגים</a> · <a href="https://chabadthailand.co.il/houses/">כל הסניפים באתר חב״ד</a></p><p>אם מרחק הליכה בשבת חשוב לכם, בדקו את הדרך מהמלון לבית חב״ד לפני ההזמנה. נשמח לעזור בבחירת מלון לפי המרחק.</p></section>
+<section class="g-sec" id="without"><h2>שאר היעדים</h2><p class="g-lead">ליעדים האלה מגיעים מיעד סמוך שיש בו אוכל כשר, או מתארגנים עם אוכל מראש.</p><div class="g-list">${without.map((d) => `<div><h3><a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name)}</a></h3><p>${attr(GUIDES[d.id].kosher)}</p></div>`).join("")}</div></section>
+<section class="g-sec" id="plan"><h2>איך בונים מסלול לשומרי כשרות</h2><ul>
+<li>בוחרים כבסיס את היעדים שיש בהם אוכל כשר, ומתכננים את השבתות בהם.</li>
+<li>ליעדים בלי מסעדה כשרה יוצאים לטיול יום, או נשארים בהם באמצע השבוע.</li>
+<li>בוחרים את צד החוף לפי העונה. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
+<li>לא מזמינים טיסות ומעברים שחלים בשבת.</li>
+<li>למשפחות: ראו גם <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
+</ul><p>רוצים מסלול שמתחשב בשבת ובכשרות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  urls.push(page(kosherTrip, kBody, kToc));
   return urls;
 };

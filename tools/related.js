@@ -8,6 +8,7 @@ const PAGES = [
   ["thailand-for-couples", "תאילנד לזוגות"],
   ["where-to-stay", "איפה לישון בתאילנד"],
   ["kosher", "כשר ובתי חב״ד"],
+  ["thailand-kosher-trip", "תאילנד לשומרי כשרות"],
   ["entry", "כניסה לתאילנד"],
   ["transfers", "מעברים בין היעדים"],
   ["info", "מידע שימושי"],
