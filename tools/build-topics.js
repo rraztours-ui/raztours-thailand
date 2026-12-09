@@ -39,7 +39,7 @@ module.exports = function buildTopics(root, site, head, attr, ctx) {
   const { D, AREAS, GUIDE_SLUGS } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
   const footer = (extra = "") =>
-    `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/thailand-with-kids/">תאילנד עם ילדים</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
+    `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/thailand-2-weeks/">מסלול לשבועיים</a> · <a href="/thailand-with-kids/">תאילנד עם ילדים</a> · <a href="/thailand-for-couples/">תאילנד לזוגות</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const jsonld = {
@@ -173,5 +173,106 @@ ${tours.length ? `<p><b>אטרקציות למשפחות שאפשר להזמין 
 </ul><p>רוצים שנבנה לכם מסלול לפי גילי הילדים והתאריכים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${destBlocks}`;
   urls.push(page(kids, kidsBody, kidsToc));
+
+  // כתבה: תאילנד לזוגות. אותה שיטה: פרק הזוגות, האזורים והאטרקציות מתוך נתוני המדריכים.
+  const couples = {
+    slug: "thailand-for-couples",
+    h1: "תאילנד לזוגות",
+    title: "תאילנד לזוגות: לאן לנסוע, איפה לישון ומה לעשות | RAZ TOURS",
+    description: "מדריך לחופשה זוגית בתאילנד: היעדים המתאימים לזוגות, האזורים השקטים והרומנטיים בכל יעד, חוויות לזוגות ומתי כדאי לטוס.",
+    tagline: "היעדים, האזורים והחוויות שמתאימים לחופשה זוגית",
+    image: "photos/destination-sam.jpg",
+  };
+  const isCouple = (t) => /זוג/.test(t || "");
+  const cIds = ["hkt", "sam", "kbi", "pha", "phi", "lan", "lak", "cmi", "bkk"].filter((id) => GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].couples || []).length);
+  const cToc = `<a href="#short">בקצרה</a><a href="#when">מתי לטוס</a>` + cIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("");
+  const cBlocks = cIds
+    .map((id) => {
+      const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
+      const areas = ((AREAS[id] || {}).areas || []).filter((a) => isCouple(a.f));
+      const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("couples")).map((x) => x[0]);
+      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} לזוגות</h2><p class="g-lead">${attr(d.sum)}</p>
+<h3>חוויות לזוגות</h3><div class="g-list">${g.couples.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>
+${areas.length ? `<h3>איפה לישון</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
+${tours.length ? `<p><b>חוויות לזוגות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
+<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></section>`;
+    })
+    .join("");
+  const seasonsBlock = `<div class="g-list">
+<div><h4>חוף אנדמן: פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק</h4><p>העונה הנוחה: ${attr(S.and[0])}. ${attr(S.and[1])}.</p></div>
+<div><h4>איי המפרץ: קוסמוי, קופנגן, קו טאו</h4><p>${attr(S.gulf[0])}. ${attr(S.gulf[1])}</p></div>
+<div><h4>בנגקוק והסביבה</h4><p>${attr(S.center[0])}. ${attr(S.center[1])}.</p></div>
+<div><h4>צפון תאילנד: צ׳יאנג מאי</h4><p>${attr(S.north[0])}. ${attr(S.north[1])}</p></div>
+</div><p><a href="/info/#weather">טבלת מזג האוויר לפי חודש</a></p>`;
+  const cBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>לטיול ראשון מומלצים 10–14 ימים: כמה ימים בבנגקוק, ואחר כך הצפון או האיים.</li>
+<li>בוחרים את צד החוף לפי העונה: חוף אנדמן או איי המפרץ.</li>
+<li>בכל יעד יש אזורים שקטים שמתאימים לזוגות, ואזורים ערניים יותר. הפירוט בהמשך העמוד.</li>
+<li>השייטים מתמלאים בעונה, וכדאי להזמין יום או יומיים מראש.</li>
+</ul><p>רוצים מסלול זוגי לפי התאריכים והתקציב שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="when"><h2>מתי לטוס</h2><p class="g-lead">העונה משתנה בין שני צידי החוף.</p>${seasonsBlock}</section>
+${cBlocks}`;
+  urls.push(page(couples, cBody, cToc));
+
+  // כתבה: מסלול תאילנד שבועיים. המסלולים וחלוקת הלילות מגיעים מאותם נתונים שהשאלון משתמש בהם (D.routes, lo/hi, D.conn).
+  const two = {
+    slug: "thailand-2-weeks",
+    h1: "מסלול תאילנד לשבועיים",
+    title: "מסלול תאילנד לשבועיים: 4 מסלולים מומלצים עם חלוקת לילות | RAZ TOURS",
+    description: "ארבעה מסלולים ל־14 לילות בתאילנד: חוף אנדמן, איי המפרץ ושילובים עם בנגקוק. לכל מסלול חלוקת לילות, מעברים בין היעדים, העונה המתאימה ורעיונות לכל יום.",
+    tagline: "4 מסלולים ל־14 לילות, עם חלוקת לילות, מעברים ועונה מתאימה",
+    image: "photos/destination-kbi.jpg",
+  };
+  const NIGHTS = 14;
+  const allocate = (ids, total) => {
+    const st = ids.map((id) => ({ id, n: byId[id].lo }));
+    let left = total - st.reduce((t, x) => t + x.n, 0);
+    while (left > 0) {
+      const open = st.filter((x) => x.n < byId[x.id].hi && x.id !== "bkk");
+      const tgt = open.length ? open.sort((a, b) => a.n - b.n)[0] : st.filter((x) => x.n < byId[x.id].hi)[0];
+      if (!tgt) return null; // אי אפשר למלא 14 לילות בלי לחרוג מהטווח המומלץ
+      tgt.n++;
+      left--;
+    }
+    return left === 0 ? st : null;
+  };
+  const conn = (a, b) => D.conn[`${a}-${b}`] || D.conn[`${b}-${a}`] || (a === "bkk" ? D.conn[b] : b === "bkk" ? D.conn[a] : "") || "";
+  const wanted = [["bkk", "hkt", "phi", "kbi"], ["bkk", "kbi", "lan"], ["bkk", "sam", "pha"], ["bkk", "sam", "pha", "tao"]];
+  const routes = wanted
+    .map((ids) => {
+      const r = D.routes.find(([x]) => x.join() === ids.join());
+      const st = r && allocate(ids, NIGHTS);
+      return r && st ? { ids, txt: r[1], st } : null;
+    })
+    .filter(Boolean);
+  const names = (ids) => ids.map((id) => byId[id].name).join(" ← ");
+  const tBlocks = routes
+    .map((r, i) => {
+      const reg = byId[r.ids[1]].reg;
+      let night = 1;
+      const stops = r.st
+        .map((x, k) => {
+          const d = byId[x.id], g = GUIDES[x.id] || {};
+          const from = night, to = night + x.n - 1;
+          night += x.n;
+          const how = k === 0 ? "טיסה מישראל לבנגקוק" : conn(r.ids[k - 1], x.id);
+          const ideas = (g.itinerary || []).slice(0, Math.min(3, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
+          return `<div><h4>${attr(d.name)} · ${x.n} לילות (לילות ${from}–${to})</h4>${how ? `<p><b>איך מגיעים:</b> ${attr(how)}</p>` : ""}${ideas ? `<ul>${ideas}</ul>` : ""}<p><a href="/${GUIDE_SLUGS[x.id]}/">למדריך ${attr(d.name)}</a></p></div>`;
+        })
+        .join("");
+      return `<section class="g-sec" id="route-${i + 1}"><h2>מסלול ${i + 1}: ${attr(names(r.ids))}</h2><p class="g-lead">${attr(r.txt)}</p><p><b>העונה המתאימה (${attr(D.regions[reg])}):</b> ${attr(S[reg][0])}. ${attr(S[reg][1])}${/[.]$/.test(S[reg][1]) ? "" : "."}</p><div class="g-list">${stops}</div></section>`;
+    })
+    .join("");
+  const tToc = `<a href="#short">בקצרה</a>` + routes.map((r, i) => `<a href="#route-${i + 1}">מסלול ${i + 1}</a>`).join("") + `<a href="#north">ומה עם הצפון?</a>`;
+  const tBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>לטיול ראשון מומלצים 10–14 ימים: כמה ימים בבנגקוק, ואחר כך הצפון או האיים.</li>
+<li>בשבועיים עדיף לבחור צד אחד של החוף ולא לקפוץ בין שניהם. הצד נקבע לפי העונה.</li>
+<li>כל המסלולים כאן הם ל־${NIGHTS} לילות ומתחילים בבנגקוק. חלוקת הלילות היא המלצה, ואפשר לשנות אותה.</li>
+<li>מעבורות בין האיים מזמינים במקום, בשעה שנוחה לכם.</li>
+<li>קחו בחשבון את הדרך חזרה מהיעד האחרון לטיסה הביתה. את הטיסות נתאים לכם לפי המסלול.</li>
+</ul><div class="g-list">${routes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${attr(r.txt)}</p></div>`).join("")}</div></section>
+${tBlocks}
+<section class="g-sec" id="north"><h2>ומה עם צפון תאילנד?</h2><p>בשבועיים וחצי ומעלה אפשר לשלב גם צפון וגם איים בקצב נוח. בשבועיים בדיוק, מי שרוצה את הצפון יכול לשלב את <a href="/chiang-mai/">צ׳יאנג מאי</a> (מומלץ ${byId.cmi.lo}–${byId.cmi.hi} לילות, ${attr(D.conn.cmi)}) עם יעד חוף אחד במקום שניים.</p><p>רוצים מסלול שמותאם לתאריכים, להרכב ולתקציב שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  urls.push(page(two, tBody, tToc));
   return urls;
 };
