@@ -2079,6 +2079,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Full-Moon-Party-2016_DSC03418w.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "מסיבת חצי הירח": {
+      "path": "images/guides/koh-phangan/half-moon.jpg",
+      "height": 667,
+      "artist": "Deiz",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Halfmoondeiz.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
   },
   "cmi": {
@@ -2179,6 +2187,22 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:John-Suwan_Viewpoint_Ko_Tao_3.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "צלילה": {
+      "path": "images/guides/koh-tao/diving.jpg",
+      "height": 667,
+      "artist": "Amada44",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diving_Ko_Tao,_Thailand_1143.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "שייט סביב האי": {
+      "path": "images/guides/koh-tao/longtails.jpg",
+      "height": 667,
+      "artist": "ויקישיתוף",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_longtails.jpg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
     }
   },
   "cha": {
@@ -2188,6 +2212,14 @@ const TOUR_PHOTOS = {
       "artist": "kallerna",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Small_island_next_to_Ko_Rang.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "קיאקים במנגרובים": {
+      "path": "images/guides/koh-chang/mangrove.jpg",
+      "height": 667,
+      "artist": "MintJazzMania",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ID_1045_Salakpetch_Mangrove_Forest,_Mu_Ko_Chang_National_Park,_%E0%B8%AD%E0%B8%8A.%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87_YMD_20200213_172218.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
@@ -2217,6 +2249,34 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "הפארק הלאומי קאנג קראצ׳אן": {
+      "path": "images/guides/hua-hin/kaeng-krachan.jpg",
+      "height": 667,
+      "artist": "Kriengsak Jirasirirojanakorn",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_Phanoen_Thung_viewpoint_Kaeng_Krachan_National_Park_4.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "kbi": {
+    "קיאקים במנגרובים": {
+      "path": "images/guides/krabi/ao-thalane-kayak.jpg",
+      "height": 667,
+      "artist": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kayaking_in_Ao_Thalane_04.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "udo": {
+    "פארק פו פראבאט": {
+      "path": "images/guides/udon-thani/phu-phra-bat.jpg",
+      "height": 667,
+      "artist": "Theppitak Karoonboonyanan",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rock_formation_in_Phu_Phra_Bat.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   }
 };
