@@ -32,4 +32,17 @@ const breadcrumb = (site, url, name) => ({
   ],
 });
 
-module.exports = { PAGES, related, breadcrumb };
+const fs = require("fs");
+const path = require("path");
+const ROOT_DIR = path.join(__dirname, "..");
+const mobile = (img) => {
+  const m = img.replace(/\.jpg$/, "-m.jpg");
+  return m !== img && fs.existsSync(path.join(ROOT_DIR, m)) ? m : "";
+};
+// תמונת פתיחה: גרסה מלאה למסך רחב וגרסה קלה לטלפון, אם קיימת
+const heroStyle = (img) => `--hero: url('/${img}');${mobile(img) ? ` --hero-m: url('/${mobile(img)}');` : ""}`;
+// תמונת יעד בתוך כתבה, עם גרסה קלה לטלפון
+const picture = (img, alt) =>
+  img ? `<picture>${mobile(img) ? `<source media="(max-width: 760px)" srcset="/${mobile(img)}">` : ""}<img class="art-img" src="/${img}" alt="${String(alt).replace(/"/g, "&quot;")}" loading="lazy"></picture>` : "";
+
+module.exports = { PAGES, related, breadcrumb, heroStyle, picture };

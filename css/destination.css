@@ -209,3 +209,12 @@ body:has(.g-dock){padding-bottom:84px}
 .g-dock .btn{width:auto;margin:0}
 .g-dock .btn.hot{flex:1 1 0;min-width:0;padding-inline:12px;font-size:15px;line-height:1.25}
 .g-dock .btn.wa{flex:0 0 auto;width:auto}
+
+/* תמונת הפתיחה של מדריך: בטלפון קצרה יותר ונטענת בגרסה קלה */
+.g-hero { background-image: var(--hero); }
+@media (max-width: 760px) {
+  .g-hero { min-height: min(52svh, 420px); padding-bottom: 28px; background-image: var(--hero-m, var(--hero)); }
+}
+/* תמונת יעד בתוך כתבה */
+.art-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin: 0 0 14px; }
+@media (min-width: 761px) { .art-img { aspect-ratio: 21 / 9; } }

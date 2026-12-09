@@ -24,7 +24,7 @@ for (const f of [
 }
 const { guideContent, GUIDE_SLUGS, GUIDES } = vm.runInContext("({ guideContent, GUIDE_SLUGS, GUIDES })", ctx);
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const { related, breadcrumb } = require("./related");
+const { related, breadcrumb, heroStyle } = require("./related");
 const head = fs.readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8");
 
 const urls = [`${SITE}/`];
@@ -85,7 +85,7 @@ ${head
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
-    <header class="g-hero" style="background-image: url('/${g.image}')">
+    <header class="g-hero" style="${heroStyle(g.image)}">
       <div class="g-top">
         <a class="g-back" href="/#guides">→ כל המדריכים</a>
         <a class="phone" href="tel:+972505192599">050-519-2599</a>
@@ -110,7 +110,7 @@ ${head
   console.log("built", `/${slug}/`);
 }
 urls.push(require("./build-info")(ROOT, SITE, head, attr));
-urls.push(...require("./build-topics")(ROOT, SITE, head, attr, vm.runInContext("({ D, AREAS, GUIDE_SLUGS, GUIDES, TOURS })", ctx)));
+urls.push(...require("./build-topics")(ROOT, SITE, head, attr, vm.runInContext("({ D, AREAS, GUIDE_SLUGS, GUIDES, TOURS, IMG })", ctx)));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),

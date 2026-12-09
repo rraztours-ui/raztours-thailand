@@ -488,3 +488,10 @@ h3,
 .guide-articles { display: flex; flex-wrap: wrap; gap: 8px; }
 .guide-articles a { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid #d4e8df; color: #0b4f3c; font-weight: 600; text-decoration: none; }
 .guide-articles a:hover, .guide-articles a:focus-visible { background: #0b6e4f; border-color: #0b6e4f; color: #fff; }
+
+/* כרטיסי מדריכי היעד בטלפון: שניים בשורה */
+@media (max-width: 760px) {
+  .guide-link-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .guide-link { aspect-ratio: 1 / 1; }
+  .guide-link span { inset-inline: 10px; bottom: 9px; font-size: 1.05rem; }
+}

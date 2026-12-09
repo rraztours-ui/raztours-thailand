@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb } = require("./related");
+const { related, breadcrumb, heroStyle, picture } = require("./related");
 
 const TOPICS = [
   {
@@ -38,7 +38,7 @@ const TOPICS = [
 
 module.exports = function buildTopics(root, site, head, attr, ctx) {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const { D, AREAS, GUIDE_SLUGS } = ctx;
+  const { D, AREAS, GUIDE_SLUGS, IMG } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
   const footer = (extra = "") =>
     `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/thailand-2-weeks/">מסלול לשבועיים</a> · <a href="/thailand-with-kids/">תאילנד עם ילדים</a> · <a href="/thailand-for-couples/">תאילנד לזוגות</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
@@ -68,7 +68,7 @@ ${head
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
-    <header class="g-hero" style="background-image: url('/${t.image}')">
+    <header class="g-hero" style="${heroStyle(t.image)}">
       <div class="g-top">
         <a class="g-back" href="/">→ למדריך תאילנד</a>
         <a class="phone" href="tel:+972505192599">050-519-2599</a>
@@ -145,7 +145,7 @@ ${head
       const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
       const areas = ((AREAS[id] || {}).areas || []).filter((a) => isFam(a.f));
       const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("family")).map((x) => x[0]);
-      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} עם ילדים</h2><p class="g-lead">${attr(d.sum)}</p>
+      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} עם ילדים</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
 ${g.families && g.families.length ? `<h3>מה עושים עם ילדים</h3><div class="g-list">${g.families.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>` : ""}
 ${areas.length ? `<h3>איפה לישון עם ילדים</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
 ${tours.length ? `<p><b>אטרקציות למשפחות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
@@ -194,7 +194,7 @@ ${destBlocks}`;
       const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
       const areas = ((AREAS[id] || {}).areas || []).filter((a) => isCouple(a.f));
       const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("couples")).map((x) => x[0]);
-      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} לזוגות</h2><p class="g-lead">${attr(d.sum)}</p>
+      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} לזוגות</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
 <h3>חוויות לזוגות</h3><div class="g-list">${g.couples.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>
 ${areas.length ? `<h3>איפה לישון</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
 ${tours.length ? `<p><b>חוויות לזוגות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
@@ -409,7 +409,7 @@ ${monthBlocks}`;
   const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${vsIds.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${vsIds.map((id) => `<td>${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const vsBlocks = vsIds.map((id) => {
     const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
-    return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2><p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
+    return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
   }).join("");
   const vsBody = `<link rel="stylesheet" href="/css/info.css" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>שני האיים נמצאים בשני צידי החוף, ולכן העונה שלהם שונה. זה השיקול הראשון בבחירה.</li>
