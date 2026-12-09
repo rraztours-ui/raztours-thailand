@@ -252,15 +252,6 @@ const D = {
           u: "https://www.pshotel.com/",
           tier: 3,
         },
-        {
-          n: "DoubleTree by Hilton Phuket Banthai Resort",
-          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
-          photo: "photos/hkt-doubletree-by-hilton-phuket-banthai-resort.jpg",
-          t: "פאטונג · בסמוך לחוף",
-          stars: 4,
-          ratingSource:
-            "https://www.tourismthailand.org/Accommodation/doubletree-by-hilton-phuket-banthai-resort",
-        },
       ],
     },
     {
