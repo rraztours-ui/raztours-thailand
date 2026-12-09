@@ -3,6 +3,8 @@
  * מופעל מתוך build-pages.js. */
 const fs = require("fs");
 const path = require("path");
+const info = require("../js/data/info");
+const { related, breadcrumb } = require("./related");
 
 const TOPICS = [
   {
@@ -50,6 +52,7 @@ module.exports = function buildTopics(root, site, head, attr, ctx) {
       image: `${site}/${t.image}`,
       inLanguage: "he",
       mainEntityOfPage: url,
+      dateModified: new Date().toISOString().slice(0, 10),
       publisher: { "@type": "TravelAgency", name: "RAZ TOURS", url: "https://www.raztours.co.il/", telephone: "+972505192599" },
     };
     const html = `<!doctype html>
@@ -61,7 +64,7 @@ ${head
   .replaceAll("{{URL}}", url)
   .replace("{{IMAGE}}", `${site}/${t.image}`)
   .replace("{{OGTITLE}}", attr(t.title))}
-    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)])}</script>
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
@@ -77,7 +80,7 @@ ${head
       </div>
     </header>
     ${toc ? `<nav class="g-toc" aria-label="תוכן העמוד">${toc}</nav>` : ""}
-    <main class="g-main" id="guide" tabindex="-1">${body}</main>
+    <main class="g-main" id="guide" tabindex="-1">${body}${related(t.slug)}</main>
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">תכננו מסלול לתאילנד</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
     ${footer()}
   </body>
@@ -274,5 +277,37 @@ ${cBlocks}`;
 ${tBlocks}
 <section class="g-sec" id="north"><h2>ומה עם צפון תאילנד?</h2><p>בשבועיים וחצי ומעלה אפשר לשלב גם צפון וגם איים בקצב נוח. בשבועיים בדיוק, מי שרוצה את הצפון יכול לשלב את <a href="/chiang-mai/">צ׳יאנג מאי</a> (מומלץ ${byId.cmi.lo}–${byId.cmi.hi} לילות, ${attr(D.conn.cmi)}) עם יעד חוף אחד במקום שניים.</p><p>רוצים מסלול שמותאם לתאריכים, להרכב ולתקציב שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(two, tBody, tToc));
+  // כתבה: מתי לטוס לתאילנד. נבנית מטבלת מזג האוויר שבעמוד המידע (js/data/info.js) ומתיאורי העונות (D.seasons).
+  const when = {
+    slug: "best-time-to-visit-thailand",
+    h1: "מתי לטוס לתאילנד",
+    title: "מתי הכי כדאי לטוס לתאילנד: מזג האוויר לפי חודש ולפי אזור | RAZ TOURS",
+    description: "מתי כדאי לטוס לתאילנד: דירוג עונתי לכל חודש בצפון, בחוף אנדמן ובאיי המפרץ, מה מתאים בפסח, בחופש הגדול, בסוכות ובחנוכה, וקישור למדריך של כל יעד.",
+    tagline: "דירוג עונתי לכל חודש ולכל אזור, ולאן נוסעים בכל חג",
+    image: "photos/phi.jpg",
+  };
+  const W_LABELS = ["מאוד מומלץ", "טוב", "גשום"];
+  const W_REGIONS = [["north", "צפון תאילנד"], ["and", "חוף אנדמן"], ["gulf", "איי המפרץ"]];
+  const regLinks = (reg) => D.dest.filter((d) => d.reg === reg && GUIDE_SLUGS[d.id]).map((d) => `<a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name)}</a>`).join(" · ");
+  const monthBlocks = info.months
+    .map((m, i) => {
+      const w = info.weather[i], best = Math.min(...w);
+      const top = W_REGIONS.filter((_, k) => w[k] === best).map(([, n]) => n).join(" ו");
+      return `<section class="g-sec" id="month-${i + 1}"><h2>תאילנד ב${m}</h2><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></section>`;
+    })
+    .join("");
+  const HOLIDAYS = [["פסח", [3, 4]], ["החופש הגדול", [7, 8]], ["סוכות", [9, 10]], ["חנוכה", [12]]];
+  const holidayBlocks = HOLIDAYS.map(([n, ms]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
+  const wTable = `<table class="info-weather"><thead><tr><th scope="col">חודש</th>${W_REGIONS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>${info.months.map((m, i) => `<tr><th scope="row"><a href="#month-${i + 1}">${m}</a></th>${info.weather[i].map((v) => `<td>${W_LABELS[v]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const wToc = `<a href="#short">בקצרה</a><a href="#table">טבלה לפי חודש</a><a href="#holidays">לפי חגים</a>` + info.months.map((m, i) => `<a href="#month-${i + 1}">${m}</a>`).join("");
+  const wBody = `<link rel="stylesheet" href="/css/info.css" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בתאילנד העונה משתנה בין האזורים, ולכן כמעט בכל חודש יש אזור שמתאים לטיול.</li>
+<li>בוחרים את צד החוף לפי העונה: חוף אנדמן (פוקט, קראבי, קאו לאק) או איי המפרץ (קוסמוי, קופנגן, קו טאו).</li>
+<li>הדירוג כאן הוא הערכה עונתית לתכנון. לפני שסוגרים תאריכים בודקים תחזית עדכנית.</li>
+</ul><p class="g-lead">העונות בכל אזור:</p>${seasonsBlock.replace(/<p><a href="\/info\/#weather">[\s\S]*$/, "")}</section>
+<section class="g-sec" id="table"><h2>מזג האוויר בתאילנד לפי חודש</h2>${wTable}</section>
+<section class="g-sec" id="holidays"><h2>לאן נוסעים בכל חג</h2><p class="g-lead">הדירוג של כל אזור בחודשים שבהם חלים החגים והחופשות.</p><div class="g-list">${holidayBlocks}</div><p>רוצים מסלול לפי התאריכים שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${monthBlocks}`;
+  urls.push(page(when, wBody, wToc));
   return urls;
 };
