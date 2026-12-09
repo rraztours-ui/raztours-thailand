@@ -8,7 +8,7 @@ function connLabel(a, b) {
     "טיסת פנים או העברה"
   );
 }
-const chosenHotels = new Map();
+const chosenHotels = new Map(savedHotels);
 const hotelRating = (h) => `${h.stars} כוכבים`;
 const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
 function suggestHotel(destination, target) {
@@ -64,7 +64,7 @@ function message(total) {
   L.push(`סה״כ: ${total} לילות`, "");
   if (typeof pickLines === "function") L.push(...pickLines());
   L.push(...tripDetailLines());
-  L.push("", "אשמח להצעת מחיר.");
+  L.push("", "אשמח להצעת מחיר.", `מס׳ פנייה: ${routeCode}`);
   return L.join("\n");
 }
 $("plan").addEventListener("click", (e) => {
@@ -157,6 +157,7 @@ $("plan").addEventListener("click", event => {
   const text = message(total);
   $("message-text").textContent = text;
   $("plan-wa").href = "https://wa.me/972505192599?text=" + encodeURIComponent(text);
+  saveState();
 });
 function renderRouteComparison(total) {
   if (options.length < 2) return "";
@@ -194,7 +195,7 @@ function tripDetailLines() {
   if (A[2] != null) L.push(`חודש: ${MONTHS[A[2]]}`);
   if (A[3]?.length) L.push(`חשוב לנו: ${A[3].map((i) => Q[3].o[i]).join(", ")}`);
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
-  if (A[6]) L.push(`תקציב בש״ח לכל הנוסעים: ${A[6].toLocaleString("he-IL")}`);
+  if (budgetPick != null) L.push(`תקציב לכל הנוסעים: ${BUDGETS[budgetPick][0]}`);
   if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
   return L;
 }

@@ -24,5 +24,10 @@ mapFrame.addEventListener("load", () => {
 });
 renderQ();
 renderPlan();
+/* קישור ישיר לשאלון (למשל ממודעה) או חזרה באמצע: השאלון נפתח מיד */
+if (location.hash === "#quiz" || step > 0 || A[0] != null) {
+  $("qbox").hidden = false;
+  $("start-quiz").setAttribute("aria-expanded", "true");
+}
 renderFilters();
 renderCards();

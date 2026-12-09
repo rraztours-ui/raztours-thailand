@@ -11,7 +11,7 @@ function renderQ() {
     a = A[step];
   let body;
   if (q.budget) {
-    body = `<div class="budget"><input id="bud" type="number" min="1" max="100000000" step=".01" required inputmode="decimal" placeholder="לדוגמה 25000" value="${esc(a || "")}" aria-label="תקציב בש״ח לכל הנוסעים"></div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div>`;
+    body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div>`;
   } else {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
@@ -30,9 +30,10 @@ function renderQ() {
     ${q.budget ? `<button class="btn ghost" id="own-plan">רוצים מסלול משלכם?</button>` : ""}</div>
     <p class="q-error" id="quiz-error" role="alert" hidden></p>
     <a class="q-wa" target="_blank" rel="noopener" href="${quizWaHref()}">מעדיפים שנבנה לכם? שלחו לצוות שלנו את הפרטים בוואטסאפ</a>`;
+  saveState();
 }
 function quizWaHref() {
-  const L = ["שלום RAZ TOURS! אשמח שתבנו לי מסלול לתאילנד 🇹🇭", "", ...tripDetailLines()];
+  const L = ["שלום RAZ TOURS! אשמח שתבנו לי מסלול לתאילנד 🇹🇭", "", ...tripDetailLines(), "", `מס׳ פנייה: ${routeCode}`];
   return `https://wa.me/972505192599?text=${encodeURIComponent(L.join("\n"))}`;
 }
 function quizError(message) {
@@ -44,12 +45,14 @@ $("qbox").addEventListener("click", (e) => {
   const o = e.target.closest(".opt"),
     q = Q[step];
   if (o) {
+    if (once("rt_start")) track("route_start", { route_type: "recommended" });
     const i = +o.dataset.i;
     if (step <= 1) {
       A[step] = i;
       o.parentElement
         .querySelectorAll(".opt")
         .forEach((b) => b.setAttribute("aria-pressed", String(b === o)));
+      saveState();
       return;
     }
     if (q.multi) {
@@ -107,12 +110,14 @@ $("qbox").addEventListener("click", (e) => {
       }
     }
     if (q.budget) {
-      if (!$("bud").reportValidity()) return;
+      if (budgetPick === null) {
+        quizError("בחרו טווח תקציב.");
+        return;
+      }
       if (tripScope === null) {
         quizError("בחרו אם להכין חבילה מלאה עם טיסות או רק בתי מלון.");
         return;
       }
-      A[step] = $("bud").valueAsNumber;
       if (e.target.id === "own-plan") {
         location.hash = "dest";
         return;
@@ -128,9 +133,6 @@ $("qbox").addEventListener("click", (e) => {
     step++;
     renderQ();
   }
-});
-$("qbox").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && e.target.id === "bud") $("next").click();
 });
 
 /* ---------- recommendation ---------- */
@@ -223,6 +225,7 @@ $("qbox").addEventListener("click", (e) => {
     travelers = null;
     tripDates = null;
     tripScope = null;
+    setBudget(null);
     renderQ();
   }
 });
@@ -234,4 +237,15 @@ $("qbox").addEventListener("click", (e) => {
   b.parentElement
     .querySelectorAll("[data-scope]")
     .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  saveState();
+});
+$("qbox").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bud]");
+  if (!b) return;
+  setBudget(+b.dataset.bud);
+  $("quiz-error").hidden = true;
+  b.parentElement
+    .querySelectorAll("[data-bud]")
+    .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  saveState();
 });

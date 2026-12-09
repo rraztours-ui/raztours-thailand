@@ -28,7 +28,7 @@ const Q = [
   { q: "מה הכי חשוב לכם?", o: ["חופים", "טבע", "חיי לילה", "שופינג", "שקט", "תרבות"], multi: true },
   { q: "איך תרצו לטייל?", o: ["עיר ובסיס חוף אחד", "כמה יעדים, לגלות כמה שיותר"] },
   { q: "חשוב לכם להיות ליד בית חב״ד?", o: ["כן, בכל יעד", "לפחות ביעד אחד", "לא צריך"] },
-  { q: "מה התקציב המשוער?", budget: true },
+  { q: "מה התקציב המשוער לכל הנוסעים?", budget: true },
 ];
 const NIGHTS = [9, 12, 17, 23];
 const GOOD = {
@@ -56,6 +56,95 @@ let step = 0,
   options = [],
   pick = 0,
   why = "";
+
+/* טווחי תקציב: התווית נשלחת בהודעה, והמספר משמש רק להתאמת רמת המלון */
+const BUDGETS = [
+  ["עד 15,000 ₪", 12000],
+  ["15,000 עד 30,000 ₪", 22000],
+  ["30,000 עד 45,000 ₪", 37000],
+  ["45,000 עד 60,000 ₪", 52000],
+  ["מעל 60,000 ₪", 75000],
+  ["עוד לא יודעים", -1],
+];
+let budgetPick = null;
+const setBudget = (i) => {
+  budgetPick = i;
+  A[6] = i == null ? null : BUDGETS[i][1];
+};
+
+/* מדידה: אירועי GA4. לא עושה כלום אם המדידה לא נטענה */
+const track = (name, params) => {
+  try {
+    if (typeof gtag === "function") gtag("event", name, params || {});
+  } catch (e) {}
+};
+const onceFlags = {};
+const once = (key) => {
+  try {
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, "1");
+    return true;
+  } catch (e) {
+    if (onceFlags[key]) return false;
+    onceFlags[key] = 1;
+    return true;
+  }
+};
+const routeType = () => (options.length ? "recommended" : "custom");
+/* מספר פנייה: מופיע בהודעת הוואטסאפ ונשלח גם למדידה, כדי לקשר הודעה שהתקבלה לביקור באתר */
+const routeCode = (() => {
+  let c = null;
+  try {
+    c = sessionStorage.getItem("rt_code");
+  } catch (e) {}
+  if (!c) {
+    c = "T-" + Math.floor(10000 + Math.random() * 90000);
+    try {
+      sessionStorage.setItem("rt_code", c);
+    } catch (e) {}
+  }
+  return c;
+})();
+
+/* שמירת התשובות והמסלול עד סגירת הלשונית, כדי שחזרה מוואטסאפ לא תמחק אותם */
+const STATE_KEY = "rt_state_v1";
+let savedHotels = [];
+function saveState() {
+  try {
+    sessionStorage.setItem(
+      STATE_KEY,
+      JSON.stringify({
+        A,
+        step,
+        travelers,
+        tripDates,
+        tripScope,
+        budgetPick,
+        plan,
+        options,
+        pick,
+        why,
+        hotels: typeof chosenHotels !== "undefined" ? [...chosenHotels] : savedHotels,
+      }),
+    );
+  } catch (e) {}
+}
+try {
+  const s = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+  if (s && Array.isArray(s.A) && s.A.length === A.length) {
+    s.A.forEach((v, i) => (A[i] = v));
+    step = Math.min(Math.max(0, s.step | 0), Q.length - 1);
+    travelers = s.travelers || null;
+    tripDates = s.tripDates || null;
+    tripScope = s.tripScope ?? null;
+    budgetPick = s.budgetPick ?? null;
+    plan = (Array.isArray(s.plan) ? s.plan : []).filter((x) => x && byId[x.id]);
+    options = plan.length && Array.isArray(s.options) ? s.options.filter((o) => o && Array.isArray(o.ids) && o.ids.every((id) => byId[id])) : [];
+    pick = Math.min(Math.max(0, s.pick | 0), Math.max(0, options.length - 1));
+    why = s.why || "";
+    savedHotels = Array.isArray(s.hotels) ? s.hotels : [];
+  }
+} catch (e) {}
 
 /* נגישות: הודעה לקורא מסך על קישורים שנפתחים בחלון חדש */
 {

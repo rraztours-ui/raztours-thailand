@@ -19,7 +19,9 @@
   renderPlan = function () {
     if (typeof renderPicksBar === "function") setTimeout(renderPicksBar);
     base();
+    saveState();
     if (!plan.length) return;
+    if (!options.length && once("rt_start")) track("route_start", { route_type: "custom" });
     const el = $("plan");
     el.classList.add("route-card");
     const total = plan.reduce((t, x) => t + x.n, 0);
@@ -41,10 +43,14 @@
       ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
     const send = $("rc-send");
-    const syncSend = () => (send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`);
+    const syncSend = () => {
+      send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`;
+      if ($("plan-wa")) $("plan-wa").href = send.href;
+    };
     renderTripDetails(syncSend);
     syncSend();
-    send.addEventListener("click", (e) => {
+    /* אותה בדיקת פרטים לשני כפתורי השליחה. route_sent נספר רק כשהוואטסאפ באמת נפתח */
+    const guardSend = (e) => {
       const missing = missingTripDetails();
       if (missing.length) {
         e.preventDefault();
@@ -55,7 +61,12 @@
         return;
       }
       syncSend();
-    });
+      track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname });
+      track("generate_lead", { method: "whatsapp", lead_type: "route" });
+    };
+    send.addEventListener("click", guardSend);
+    $("plan-wa")?.addEventListener("click", guardSend);
+    checkComplete();
     $("rc-pdf").onclick = () => print();
     $("rc-share").onclick = async () => {
       const text = message(total);
@@ -74,6 +85,11 @@
   renderPlan();
 }
 
+/* השלמת מסלול: יש מסלול וכל פרטי החובה מולאו. נספר פעם אחת בביקור */
+function checkComplete() {
+  if (plan.length && !missingTripDetails().length && once("rt_complete"))
+    track("route_complete", { route_code: routeCode, route_type: routeType() });
+}
 /* פרטי נסיעה חובה לפני שליחה, גם במסלול שנבנה ידנית בלי השאלון */
 function missingTripDetails() {
   const m = [];
@@ -82,7 +98,7 @@ function missingTripDetails() {
   else if (A[0] === 1 && !travelers.children) m.push("כמה ילדים");
   if (A[2] == null && !tripDates) m.push("חודש");
   if (tripScope === null) m.push("מה להכין");
-  if (!A[6]) m.push("תקציב");
+  if (budgetPick === null) m.push("תקציב");
   return m;
 }
 function renderTripDetails(onChange) {
@@ -99,20 +115,22 @@ function renderTripDetails(onChange) {
     <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
-    <label class="rc-d-q">תקציב משוער בש״ח לכל הנוסעים <input type="number" min="1" required id="rc-bud" inputmode="numeric" value="${A[6] || ""}"></label>
+    <p class="rc-d-q">תקציב משוער לכל הנוסעים</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
     travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };
     const mv = $("rc-month").value;
     A[2] = mv === "" ? null : +mv;
-    A[6] = +$("rc-bud").value || null;
     box.querySelector(".rc-d-err").textContent = "";
     onChange();
+    saveState();
+    checkComplete();
   };
   box.addEventListener("click", (e) => {
     const b = e.target.closest("[data-d]");
     if (!b) return;
     if (b.dataset.d === "party") A[0] = +b.dataset.v;
+    else if (b.dataset.d === "budget") setBudget(+b.dataset.v);
     else tripScope = +b.dataset.v;
     box.querySelectorAll(`[data-d="${b.dataset.d}"]`).forEach((x) => x.setAttribute("aria-pressed", x === b));
     sync();

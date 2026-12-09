@@ -40,15 +40,17 @@
       var isWa = href.indexOf("https://wa.me/") === 0;
       var isTel = href.indexOf("tel:") === 0;
       if (!isWa && !isTel) return;
-      var route = a.id === "plan-wa" || a.classList.contains("q-wa") || !!a.closest(".route-card");
-      var where = (a.closest("section[id]") || {}).id || location.pathname;
-      gtag("event", isWa ? (route ? "route_sent" : "whatsapp_click") : "phone_click", {
+      // שליחת מסלול נספרת ב־route-card.js, רק אחרי שפרטי החובה מולאו והוואטסאפ נפתח
+      if (isWa && (a.id === "rc-send" || a.id === "plan-wa")) return;
+      var shortcut = isWa && a.classList.contains("q-wa");
+      var where = shortcut ? "quiz_shortcut" : (a.closest("section[id]") || {}).id || location.pathname;
+      gtag("event", isWa ? "whatsapp_click" : "phone_click", {
         link_location: where,
         page_path: location.pathname,
       });
       gtag("event", "generate_lead", {
         method: isWa ? "whatsapp" : "phone",
-        lead_type: route ? "route" : "contact",
+        lead_type: "contact",
       });
     },
     true,
