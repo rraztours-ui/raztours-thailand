@@ -5,7 +5,7 @@
   --line: light-dark(#d8ecef, #24474b);
   --soft: light-dark(#4d6467, #a9c3c0);
   --sunset: linear-gradient(135deg, #ff8a5c, #ff5a6e);
-  --sea-grad: linear-gradient(135deg, #0aa5a8, #05343a);
+  --sea-grad: linear-gradient(135deg, #0a9aa0, #086a78);
 }
 body {
   background: var(--sand);
@@ -113,4 +113,71 @@ body {
 }
 .g-cta {
   background: var(--sea-grad);
+}
+
+/* ---------- אתר בהיר: פחות כהה, יותר ים טרופי (דצמבר 2026) ---------- */
+/* האתר תמיד בהיר, גם כשהטלפון של הגולש במצב כהה */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: light;
+}
+
+/* תמונת הפתיחה: צל קל רק מאחורי הטקסט, שהתמונה תיראה בהירה */
+.hero::before {
+  background:
+    linear-gradient(to top, rgb(4 58 66 / 80%) 0%, rgb(4 58 66 / 38%) 36%, transparent 62%),
+    linear-gradient(to left, rgb(4 58 66 / 32%), transparent 55%);
+}
+.hero h1,
+.hero p {
+  text-shadow: 0 2px 18px rgb(0 30 36 / 45%);
+}
+.hero .ghost {
+  background: rgb(255 255 255 / 16%);
+  backdrop-filter: blur(8px);
+}
+.g-hero::after {
+  background: linear-gradient(180deg, rgb(2 40 46 / 28%), transparent 32%, rgb(2 40 46 / 68%));
+}
+
+/* פס תכנון המסלול: טורקיז לגונה במקום ירוק-שחור */
+.sea {
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgb(67 211 198 / 30%), transparent 60%),
+    linear-gradient(160deg, #0a7f8a 0%, #086a78 100%);
+  color: #fff;
+}
+.sea .sec-head p {
+  color: #e4f7f5;
+}
+.quiz {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 24%);
+  backdrop-filter: blur(6px);
+}
+.route-choice:first-child {
+  background: var(--sunset);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* כרטיסי יעד וכפתורים */
+.add,
+.activity-all,
+.pick-btn[aria-pressed="true"] {
+  background: var(--sea-grad);
+}
+.destination-tile .card {
+  background: linear-gradient(145deg, #0a8f96, #0b6b7d);
+}
+
+/* כותרת תחתונה וקריאה לפעולה */
+footer {
+  background: linear-gradient(160deg, #0a6f7c, #07525c);
+}
+.g-cta {
+  background: linear-gradient(160deg, #0a7f8a, #086a78);
+}
+.sea .q-wa {
+  color: #fff;
 }
