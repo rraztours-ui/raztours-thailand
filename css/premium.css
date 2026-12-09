@@ -482,3 +482,9 @@ h3,
     background-position: left calc(50% + var(--py, 0px));
   }
 }
+
+/* כתבות ומדריכי נושא בדף הבית */
+.guide-articles-title { margin: 26px 0 10px; }
+.guide-articles { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-articles a { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid #d4e8df; color: #0b4f3c; font-weight: 600; text-decoration: none; }
+.guide-articles a:hover, .guide-articles a:focus-visible { background: #0b6e4f; border-color: #0b6e4f; color: #fff; }
