@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb, heroStyle, picture } = require("./related");
+const { related, breadcrumb, heroStyle, picture, footer } = require("./related");
 
 const TOPICS = [
   {
@@ -37,12 +37,10 @@ const TOPICS = [
   },
 ];
 
-module.exports = function buildTopics(root, site, head, attr, ctx) {
+module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const { D, AREAS, GUIDE_SLUGS, IMG } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
-  const footer = (extra = "") =>
-    `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/thailand-2-weeks/">מסלול לשבועיים</a> · <a href="/thailand-with-kids/">תאילנד עם ילדים</a> · <a href="/thailand-for-couples/">תאילנד לזוגות</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const jsonld = {
@@ -83,7 +81,7 @@ ${head
     ${toc ? `<nav class="g-toc" aria-label="תוכן העמוד">${toc}</nav>` : ""}
     <main class="g-main" id="guide" tabindex="-1">${body}${related(t.slug)}</main>
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">תכננו מסלול לתאילנד</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
-    ${footer()}
+    ${footer(guideList)}
   </body>
 </html>
 `;
