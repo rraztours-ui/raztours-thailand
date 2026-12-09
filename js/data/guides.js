@@ -2027,6 +2027,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Safari_World.jpg",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "שיט ארוחת ערב בנהר": {
+      "path": "images/guides/bangkok/dinner-cruise.jpg",
+      "height": 667,
+      "artist": "permanently scatterbrained",
+      "license": "CC BY 2.0",
+      "source": "https://www.flickr.com/photos/iamagenious/365652448/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     }
   },
   "hkt": {
@@ -2045,6 +2053,22 @@ const TOUR_PHOTOS = {
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Phuket_FantaSea_(6548117563).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "טרקטורונים (ATV)": {
+      "path": "images/guides/phuket/atv.jpg",
+      "height": 667,
+      "artist": "gstrosaker",
+      "license": "CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/28477708@N04/5550553698/",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "חוות פילים טיפולית": {
+      "path": "images/guides/phuket/elephants.jpg",
+      "height": 667,
+      "artist": "un.cloned",
+      "license": "CC BY 2.0",
+      "source": "https://www.flickr.com/photos/uncloned/45786034584/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     }
   },
   "pha": {
