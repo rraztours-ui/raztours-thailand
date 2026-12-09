@@ -31,7 +31,7 @@ function guideContent(id) {
   const SHOW = 6;
   const list = (rows, photos = {}, more = "") => {
     const card = ([title, description]) => {
-      const photo = photos[title];
+      const photo = photos[title] || tourShots[title];
       const figure = photo
         ? `<figure class="g-attraction-photo"><img src="/${esc(photo.path)}" width="1000" height="${photo.height}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption>צילום: ${esc(photo.artist)} · ${esc(photo.license)}</figcaption></figure>`
         : "";
