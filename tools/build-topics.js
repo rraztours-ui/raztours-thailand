@@ -39,7 +39,7 @@ module.exports = function buildTopics(root, site, head, attr, ctx) {
   const { D, AREAS, GUIDE_SLUGS } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
   const footer = (extra = "") =>
-    `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
+    `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><b>עוד במדריך:</b> <a href="/">מדריך תאילנד</a> · <a href="/thailand-with-kids/">תאילנד עם ילדים</a> · <a href="/where-to-stay/">איפה לישון</a> · <a href="/kosher/">כשר וחב״ד</a> · <a href="/entry/">כניסה לתאילנד</a> · <a href="/transfers/">מעברים</a> · <a href="/info/">מידע שימושי</a>${extra}<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const jsonld = {
@@ -122,5 +122,56 @@ ${head
     })
     .join("");
   urls.push(page(stay, body, toc));
+
+  // כתבה: תאילנד עם ילדים. נבנית מהנתונים שכבר במדריכים (פרק המשפחות, האזורים והאטרקציות), כך שהיא מתעדכנת איתם.
+  const { GUIDES, TOURS } = ctx;
+  const kids = {
+    slug: "thailand-with-kids",
+    h1: "תאילנד עם ילדים",
+    title: "תאילנד עם ילדים: לאן לנסוע, איפה לישון ומה לעשות | RAZ TOURS",
+    description: "מדריך לטיול משפחתי בתאילנד: היעדים שמתאימים לילדים, האזורים הנוחים למשפחות בכל יעד, אטרקציות לילדים, מתי לטוס וטיפים לתכנון.",
+    tagline: "היעדים, האזורים והאטרקציות שמתאימים למשפחות, ומתי כדאי לטוס",
+    image: "photos/hkt.jpg",
+  };
+  const kidIds = ["bkk", "hkt", "sam", "kbi", "cmi", "lak", "pha", "phi", "pty"].filter((id) => GUIDES[id] && GUIDE_SLUGS[id]);
+  const byId = Object.fromEntries(D.dest.map((d) => [d.id, d]));
+  const isFam = (t) => /משפח/.test(t || "");
+  const kidsToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#when">מתי לטוס</a><a href="#tips">טיפים</a>` + kidIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("");
+  const destBlocks = kidIds
+    .map((id) => {
+      const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
+      const areas = ((AREAS[id] || {}).areas || []).filter((a) => isFam(a.f));
+      const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("family")).map((x) => x[0]);
+      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} עם ילדים</h2><p class="g-lead">${attr(d.sum)}</p>
+${g.families && g.families.length ? `<h3>מה עושים עם ילדים</h3><div class="g-list">${g.families.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>` : ""}
+${areas.length ? `<h3>איפה לישון עם ילדים</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
+${tours.length ? `<p><b>אטרקציות למשפחות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
+<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></section>`;
+    })
+    .join("");
+  const S = D.seasons;
+  const kidsBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>לטיול ראשון מומלצים 10–14 ימים: כמה ימים בבנגקוק, ואחר כך הצפון או האיים.</li>
+<li>בוחרים את צד החוף לפי העונה: חוף אנדמן (פוקט, קראבי, קאו לאק) או איי המפרץ (קוסמוי, קופנגן).</li>
+<li>האזור שבו ישנים חשוב לא פחות מהמלון. בכל יעד יש אזורים רגועים שמתאימים למשפחות.</li>
+<li>שומרי כשרות ימצאו <a href="/kosher/">מסעדות כשרות ובתי חב״ד</a> ביעדים המרכזיים.</li>
+</ul></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים עם ילדים</h2><p class="g-lead">אלה היעדים המרכזיים שמתאימים למשפחות. לכל אחד פירוט בהמשך העמוד: מה עושים, איפה ישנים ואילו אטרקציות אפשר להזמין.</p><div class="g-list">${kidIds.map((id) => `<div><h4><a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a></h4><p>${attr(byId[id].sum)}</p></div>`).join("")}</div></section>
+<section class="g-sec" id="when"><h2>מתי לטוס לתאילנד עם ילדים</h2><p class="g-lead">העונה משתנה בין שני צידי החוף, ולכן היעד תלוי בחופשה שבה אתם טסים.</p><div class="g-list">
+<div><h4>חוף אנדמן: פוקט, קראבי, קו פי פי, קאו לאק</h4><p>העונה הנוחה: ${attr(S.and[0])}. ${attr(S.and[1])}.</p></div>
+<div><h4>איי המפרץ: קוסמוי, קופנגן, קו טאו</h4><p>${attr(S.gulf[0])}. ${attr(S.gulf[1])}</p></div>
+<div><h4>בנגקוק והסביבה</h4><p>${attr(S.center[0])}. ${attr(S.center[1])}.</p></div>
+<div><h4>צפון תאילנד: צ׳יאנג מאי</h4><p>${attr(S.north[0])}. ${attr(S.north[1])}</p></div>
+</div><p>בפועל: בפסח נוחים שני צידי החוף. בחופש הגדול עדיף לבדוק את איי המפרץ, כי בצד האנדמן הים גלי יותר. בחנוכה העונה הנוחה היא בצד האנדמן. לפני שסוגרים כדאי לבדוק תחזית עדכנית.</p><p><a href="/info/#weather">טבלת מזג האוויר לפי חודש</a></p></section>
+<section class="g-sec" id="tips"><h2>טיפים לתכנון טיול משפחתי</h2><ul>
+<li>בדקו מראש אם חדר משפחתי באמת מכיל את כל ההרכב, או אם נדרשים שני חדרים.</li>
+<li>ביום שיט בררו על משך ההפלגה, צל בסירה ואפודי הצלה במידות ילדים.</li>
+<li>בשייט לוקחים קרם הגנה, כובע, כדור נגד בחילה ושקית אטומה לטלפון.</li>
+<li>בעונת הגשמים שוחים רק ליד דגל ירוק ובאזור שיש בו מציל.</li>
+<li>במקלט פילים מומלץ לבחור מקום אתי שלא מציע רכיבה.</li>
+<li>לפני הטיסה עברו על <a href="/entry/">דרישות הכניסה לתאילנד</a> ועל <a href="/transfers/">המעברים בין היעדים</a>.</li>
+</ul><p>רוצים שנבנה לכם מסלול לפי גילי הילדים והתאריכים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${destBlocks}`;
+  urls.push(page(kids, kidsBody, kidsToc));
   return urls;
 };
