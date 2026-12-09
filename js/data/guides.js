@@ -2016,3 +2016,163 @@ const GUIDE_PHOTOS = {
     "dayTrips": {}
   }
 };
+
+/* תמונות לאטרקציות בתשלום (לשונית "אטרקציות" ועמודי המדריך). המפתח הוא שם האטרקציה כפי שהוא ב־js/data/tours.js. */
+const TOUR_PHOTOS = {
+  "bkk": {
+    "ספארי וורלד": {
+      "path": "images/guides/bangkok/safari-world.jpg",
+      "height": 667,
+      "artist": "Lerdsuwa",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Safari_World.jpg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "שיט ארוחת ערב בנהר": {
+      "path": "images/guides/bangkok/river-night.jpg",
+      "height": 667,
+      "artist": "Mark Fischer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_At_Night_(87462663).jpeg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "hkt": {
+    "אי ג׳יימס בונד": {
+      "path": "images/guides/phuket/james-bond-island.jpg",
+      "height": 667,
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "מופע פוקט פנטזי": {
+      "path": "images/guides/phuket/fantasea.jpg",
+      "height": 667,
+      "artist": "Walter Lim",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phuket_FantaSea_(6548117563).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "חוות פילים טיפולית": {
+      "path": "images/guides/phuket/elephants.jpg",
+      "height": 667,
+      "artist": "Gracemontse",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elefante_y_cuidador_en_santuario_de_Tailandia.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "pha": {
+    "מסיבת הירח המלא": {
+      "path": "images/guides/koh-phangan/full-moon-party.jpg",
+      "height": 667,
+      "artist": "Per Meistrup",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Full-Moon-Party-2016_DSC03418w.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "cmi": {
+    "הספארי הלילי": {
+      "path": "images/guides/chiang-mai/night-safari.jpg",
+      "height": 667,
+      "artist": "KungDekZa",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Safari_Rhinoceros.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "מקלט פילים אתי": {
+      "path": "images/guides/chiang-mai/elephants.jpg",
+      "height": 667,
+      "artist": "Evo Flash",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Patara_Elephant_Sanctuary,_Chiang_Mai_2012.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "pty": {
+    "פארק המים קולומביה פיקצ׳רס": {
+      "path": "images/guides/pattaya/aquaverse.jpg",
+      "height": 667,
+      "artist": "Tozpithan",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aquaverse_mega_pool.jpg",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "פארק המים רמאיאנה": {
+      "path": "images/guides/pattaya/ramayana.jpg",
+      "height": 667,
+      "artist": "Ramayana Water Park",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:RWP-Overview.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "חוות פילים טיפולית": {
+      "path": "images/guides/pattaya/elephants.jpg",
+      "height": 667,
+      "artist": "gracemontse",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elefante_en_Mae_Wang,_Chiang_Mai.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "lak": {
+    "איי סורין": {
+      "path": "images/guides/khao-lak/surin-islands.jpg",
+      "height": 667,
+      "artist": "The Cosmonaut",
+      "license": "CC BY-SA 2.5 ca",
+      "source": "https://commons.wikimedia.org/wiki/File:Unnamed_beach,_North_Surin_Island_panorama.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
+    },
+    "מפגש עם פילים": {
+      "path": "images/guides/krabi/elephants.jpg",
+      "height": 667,
+      "artist": "Chirstelle EL JAMALI",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  "sam": {
+    "חוות פילים טיפולית": {
+      "path": "images/guides/koh-samui/elephants.jpg",
+      "height": 667,
+      "artist": "Eli Duke",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Thailand_-_fully_clothed_people_giving_bath_to_elephants.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "kbi": {
+    "מקלט פילים": {
+      "path": "images/guides/krabi/elephants.jpg",
+      "height": 667,
+      "artist": "Chirstelle EL JAMALI",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "קיאקים במנגרובים": {
+      "path": "images/guides/krabi/kayak.jpg",
+      "height": 667,
+      "artist": "Steve Cornish",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sea_Kayak_Ko_Hong.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  }
+};
+{
+  // אטרקציות שמשתמשות בתמונה שכבר קיימת במדריך: [יעד, שם האטרקציה, יעד המקור, שם התמונה במקור]
+  const reuse = [
+    ["pha", "טיול יום לקו טאו ולקו ננג יואן", "pha", "קו ננג יואן"],
+    ["cmi", "טיול יום לצ׳יאנג ראי", "cmi", "צ׳יאנג ראי"],
+    ["cmi", "טיול יום לדוי אינתנון", "cmi", "דוי אינתנון"],
+    ["lak", "קאו סוק ואגם צ׳או לאן", "sok", "אגם צ׳או לאן"],
+  ];
+  const find = (id, title) => Object.assign({}, ...Object.values(GUIDE_PHOTOS[id] || {}))[title];
+  for (const [id, title, from, key] of reuse) if (find(from, key)) (TOUR_PHOTOS[id] ||= {})[title] = find(from, key);
+  for (const [id, shots] of Object.entries(TOUR_PHOTOS)) (GUIDE_PHOTOS[id] ||= {}).tours = shots;
+}

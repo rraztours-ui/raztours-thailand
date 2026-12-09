@@ -43,6 +43,12 @@ function guideContent(id) {
     return `<div class="g-list">${rows.slice(0, SHOW).map(card).join("")}</div><details class="g-more"><summary>${esc(more)} (${rows.length - SHOW} נוספות)</summary><div class="g-list">${rows.slice(SHOW).map(card).join("")}</div></details>`;
   };
   const photos = GUIDE_PHOTOS[id] || {};
+  // תמונה לאטרקציה בתשלום, אם יש (TOUR_PHOTOS או תמונה קיימת באותו שם)
+  const tourShots = Object.assign({}, ...Object.values(photos));
+  const tourFigure = (title) => {
+    const p = tourShots[title];
+    return p ? `<figure class="g-attraction-photo"><img src="/${esc(p.path)}" width="1000" height="${p.height || 667}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption>צילום: ${esc(p.artist)} · ${esc(p.license)}</figcaption></figure>` : "";
+  };
   const bullets = (rows) => `<ul class="g-bullets">${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const areas = AREAS[id];
   const paid = paidActivities[id] || [];
@@ -75,7 +81,7 @@ function guideContent(id) {
             const top = typeof toursTop === "function" ? toursTop(id) : 4;
             if (rows.length <= top + 1) return `<div class="g-list">${rows.join("")}</div>`;
             return `<div class="g-list">${rows.slice(0, top).join("")}</div><details class="g-more"><summary>כל האטרקציות ב${esc(d.name)} (${rows.length - top} נוספות)</summary><div class="g-list">${rows.slice(top).join("")}</div></details>`;
-          })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div><h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
+          })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div>${tourFigure(n)}<h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
         : "",
     ],
     ["food", "אוכל", bullets(g.food)],
