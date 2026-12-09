@@ -258,3 +258,16 @@ footer {
     background-image: url("../photos/hero-krabi-m.jpg");
   }
 }
+
+.destination-picture { display: contents; }
+
+@media (max-width: 760px) {
+  #guides { --cover: url("../photos/destination-sam-m.jpg"); }
+  #dest { --cover: url("../photos/hkt-m.jpg"); }
+  #transfers { --cover: url("../photos/destination-kbi-m.jpg"); }
+  #info { --cover: url("../photos/cmi-m.jpg"); }
+  #activities { --cover: url("../photos/palace-m.jpg"); }
+  #areas { --cover: url("../photos/bkk-m.jpg"); }
+  #stays { --cover: url("../photos/destination-lak-m.jpg"); }
+  #kosher { --cover: url("../photos/destination-pha-m.jpg"); }
+}

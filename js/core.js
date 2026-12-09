@@ -7,6 +7,36 @@ const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const img = (id) => IMG[id];
+const destinationImageSizes = {
+  bkk: [1200, 660],
+  cha: [900, 1349],
+  cmi: [1200, 800],
+  cri: [1200, 800],
+  hkt: [1200, 676],
+  hua: [500, 332],
+  kbi: [1280, 655],
+  kol: [800, 533],
+  lan: [1280, 627],
+  pha: [1280, 960],
+  phi: [1200, 829],
+  pty: [1200, 675],
+  sam: [1280, 720],
+  tao: [750, 499],
+  kan: [1280, 539],
+  pai: [960, 720],
+  sok: [960, 720],
+  ayu: [1280, 794],
+  lak: [1280, 509],
+  ubo: [1280, 651],
+  udo: [1280, 960],
+};
+function destinationImage(id, alt, sizes) {
+  const src = img(id);
+  if (!src) return "";
+  const [width, height] = destinationImageSizes[id];
+  const mobile = src.replace(/\.jpg$/, "-m.jpg");
+  return `<picture class="destination-picture"><source media="(max-width: 760px)" srcset="${mobile} 640w" sizes="${sizes}"><img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy"></picture>`;
+}
 const MONTHS = [
   "ינואר",
   "פברואר",

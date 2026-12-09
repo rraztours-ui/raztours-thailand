@@ -40,7 +40,7 @@ function renderPlan() {
       .map((x, i) => {
         const d = byId[x.id];
         return `${i ? `<li class="leg">${esc(connLabel(plan[i - 1].id, x.id))}</li>` : `<li class="leg" style="border-color:var(--turq)">טיסה מישראל לבנגקוק${x.id === "bkk" ? "" : ` ומשם ל${d.name}`}</li>`}
-      <li class="stop">${img(d.id) ? `<img src="${img(d.id)}" alt="${d.name}" loading="lazy">` : ""}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small>
+      <li class="stop">${destinationImage(d.id, d.name, "96px")}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small>
       ${routeHotelPicker(d, target, openPickers.has(d.id))}${typeof routeTourPicker === "function" ? routeTourPicker(d) : ""}</div>
       <div class="ctrl"><button data-m="${i}" aria-label="פחות לילות ב${d.name}">−</button><b>${x.n} לילות</b><button data-p="${i}" aria-label="יותר לילות ב${d.name}">+</button>${i ? `<button class="x" data-up="${i}" aria-label="הקדימו את ${d.name}" title="הקדמה">↑</button>` : ""}<button class="x" data-rm="${i}" aria-label="הסירו את ${d.name}" title="הסרה">✕</button></div></li>`;
       })

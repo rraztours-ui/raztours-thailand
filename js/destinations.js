@@ -39,7 +39,7 @@ function renderCards() {
         (
           d,
         ) => `<article class="destination-tile ${d.hi ? "has-action" : ""}"><button class="card" data-id="${d.id}" aria-label="פרטים על ${d.name}">
-    ${img(d.id) ? `<img src="${img(d.id)}" alt="" loading="lazy">` : ""}
+    ${destinationImage(d.id, "", "calc(100vw - 32px)")}
     <div class="tagrow"><span class="pill ${inPlan(d.id) ? "in-plan" : ""}">${inPlan(d.id) ? "במסלול שלכם ✓" : D.regions[d.reg]}</span>${d.chabad ? `<span class="pill ch">בית חב״ד</span>` : ""}</div>
     <div class="in"><h3>${d.name}</h3><p>${esc(d.sum)}</p><div class="meta">${d.hi ? `<span>${d.lo}–${d.hi} לילות</span>` : `<span>טיול יום מפטאיה</span>`}<span>· ${d.tags.slice(0, 3).join(" · ")}</span></div></div>
   </button>${d.hi ? `<button type="button" class="card-route-action" data-toggle-destination="${d.id}" aria-pressed="${inPlan(d.id)}" aria-label="${inPlan(d.id) ? "הסרת" : "הוספת"} ${d.name} ${inPlan(d.id) ? "מהמסלול" : "למסלול"}">${inPlan(d.id) ? "✓ במסלול · הסרה" : "+ הוספה למסלול"}</button>` : ""}</article>`,
