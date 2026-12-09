@@ -827,7 +827,7 @@ const D = {
         {
           n: "Baan Leelawadee Resort & View Point Restaurant",
           stars: 3,
-          t: "מלון",
+          t: "דרך טאנוט ביי, בפנים האי · מלון עם מסעדת תצפית",
           u: "https://www.openstreetmap.org/node/3898402505",
           tier: 3,
         },
@@ -905,7 +905,7 @@ const D = {
         {
           n: "Leelawadee Resort",
           stars: 3,
-          t: "מלון",
+          t: "אזור קלונג פראו · בונגלוס עם בריכה חיצונית וגינה",
           u: "https://www.openstreetmap.org/node/6316673049",
           tier: 3,
         },
