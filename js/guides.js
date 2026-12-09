@@ -6,19 +6,19 @@ for (const destination of D.dest) {
   if (tourRows.length) {
     const shots = Object.assign({}, ...Object.values(GUIDE_PHOTOS[destination.id] || {}));
     const cards = tourRows
-      .map(([title, en, description, cats, photoPath]) => {
+      .map(([title, en, description, cats, photoPath], index) => {
         const photo = photoPath ? (typeof photoPath === "string" ? { path: photoPath } : photoPath) : shots[title];
         const picture = photo
           ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit">צילום: ${esc(photo.artist)} · ${esc(photo.license)}</small>` : ""}`
           : "";
         const key = `${destination.id}|${title}`;
-        return `<article class="activity-card tour-card" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
+        return `<article class="activity-card tour-card${index >= TOURS_TOP ? " tour-extra" : ""}" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
       })
       .join("");
     const guideLink = GUIDES[destination.id] ? `<a class="activity-all" href="${guideUrl(destination.id)}#see">אתרים חינמיים ועוד ב${esc(destination.name)}: למדריך המלא</a>` : "";
     $("activity-list").insertAdjacentHTML(
       "beforeend",
-      `<details data-destination="${destination.id}"><summary>${esc(destination.name)} · ${tourRows.length}</summary><div class="activity-grid">${cards}</div>${guideLink}</details>`,
+      `<details data-destination="${destination.id}"><summary>${esc(destination.name)} · ${tourRows.length}</summary><div class="activity-grid">${cards}</div>${tourRows.length > TOURS_TOP ? `<button type="button" class="more-tours" aria-expanded="false" data-label="כל האטרקציות ב${esc(destination.name)} (${tourRows.length})">כל האטרקציות ב${esc(destination.name)} (${tourRows.length})</button>` : ""}${guideLink}</details>`,
     );
   }
   $("stay-list").insertAdjacentHTML(
@@ -80,11 +80,20 @@ destinationFilter("activity-filter", "activity-list");
 $("activity-cats").innerHTML = `<div class="library-filter" role="group" aria-label="סינון לפי סוג"><button type="button" class="chip" data-cat="" aria-pressed="true">הכל</button>${Object.entries(TOUR_CATS)
   .map(([k, v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${v}</button>`)
   .join("")}</div>`;
+// "כל האטרקציות": פותח וסוגר את שאר האטרקציות של היעד
+$("activity-list").addEventListener("click", (e) => {
+  const b = e.target.closest(".more-tours");
+  if (!b) return;
+  const open = b.closest("details").classList.toggle("show-all");
+  b.setAttribute("aria-expanded", open);
+  b.textContent = open ? "הציגו פחות" : b.dataset.label;
+});
 $("activity-cats").addEventListener("click", (e) => {
   const b = e.target.closest("[data-cat]");
   if (!b) return;
   $("activity-cats").querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   const cat = b.dataset.cat;
+  $("activity-list").classList.toggle("filtering", !!cat);
   document.querySelectorAll("#activity-list .tour-card").forEach((card) => (card.hidden = !!cat && !card.dataset.cats.split(" ").includes(cat)));
   document.querySelectorAll("#activity-list details").forEach((d) => {
     const n = d.querySelectorAll(".tour-card:not([hidden])").length;
