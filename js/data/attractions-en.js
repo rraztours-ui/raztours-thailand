@@ -21,7 +21,7 @@ const ATTR_EN = {
   "איותאיה": "Ayutthaya",
   "השוק הצף דאמנון סדואק ושוק הרכבת מאקלונג": "Damnoen Saduak Floating Market & Maeklong Railway Market",
   "קנצ׳נבורי": "Kanchanaburi",
-  "פטונג ובנגלה רואד": "Patong Beach & Bangla Road",
+  "פאטונג ובנגלה רואד": "Patong Beach & Bangla Road",
   "איי פי פי": "Phi Phi Islands",
   "מפרץ פאנג נגה": "Phang Nga Bay (James Bond Island)",
   "הבודהה הגדול": "Big Buddha Phuket",
