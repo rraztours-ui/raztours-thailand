@@ -3,19 +3,21 @@
  * קטגוריות: sea ים ושייט · extreme אקסטרים · family משפחות · animals בעלי חיים · shows מופעים ומסיבות · culture תרבות וטיולי יום · couples זוגות */
 const TOUR_CATS = { sea: "ים ושייט", extreme: "אקסטרים", family: "משפחות", animals: "בעלי חיים", shows: "מופעים ומסיבות", culture: "תרבות וטיולי יום", couples: "זוגות" };
 // כמה אטרקציות מוצגות מיד בכל יעד. הראשונות ברשימה הן הפופולריות, והשאר נפתחות בכפתור "כל האטרקציות".
-const TOURS_TOP = 4;
+// יעד שלא מופיע כאן מציג 4.
+const TOURS_TOP = { bkk: 6, hkt: 7, sam: 6, kbi: 6, pha: 5, cmi: 6, pty: 6 };
+const toursTop = (id) => TOURS_TOP[id] || 4;
 const TOURS = {
   bkk: [
     ["הארמון המלכותי ומקדש הבודהה מאמרלד", "Grand Palace & Wat Phra Kaew", "סיור במתחם המלכותי ובמקדש החשוב ביותר בתאילנד.", ["culture"]],
     ["ספארי וורלד", "Safari World", "ספארי בנסיעה ופארק חיות עם מופעים. יום שלם.", ["family", "animals"]],
     ["השוק הצף ושוק הרכבת", "Damnoen Saduak & Maeklong Railway Market", "טיול יום לשוק הצף ולשוק שהרכבת עוברת בתוכו.", ["culture"], {"path":"images/guides/bangkok/floating-market.jpg","artist":"No(0)GoodNamesLeft","source":"https://commons.wikimedia.org/wiki/File:(02g)_Damnoen_Saduak_Floating_Market_(NgnL)-07580.jpg","license":"CC BY-SA 4.0"}],
     ["שיט ארוחת ערב בנהר", "Chao Phraya Dinner Cruise", "ארוחת ערב על סירה לאורך המקדשים המוארים.", ["couples"]],
+    ["מהאנאקון סקיווק", "Mahanakhon SkyWalk", "תצפית עם רצפת זכוכית בראש אחד המגדלים הגבוהים בעיר.", ["couples", "family"]],
+    ["קרב מואי תאי", "Muay Thai Fight Night", "ערב קרבות אגרוף תאילנדי באצטדיון.", ["shows"]],
     ["דרים וורלד", "Dream World", "פארק שעשועים עם מתקנים לכל הגילים.", ["family"]],
     ["SEA LIFE Bangkok", "SEA LIFE Bangkok Ocean World", "אקווריום עם מנהרה תת־ימית בקניון סיאם פרגון.", ["family", "animals"]],
     ["מדאם טוסו בנגקוק", "Madame Tussauds Bangkok", "מוזיאון דמויות שעווה במרכז סיאם.", ["family"]],
-    ["מהאנאקון סקיווק", "Mahanakhon SkyWalk", "תצפית עם רצפת זכוכית בראש אחד המגדלים הגבוהים בעיר.", ["couples", "family"]],
     ["מופע הקברט קליפסו", "Calypso Cabaret", "מופע קברט ותיק ומוכר באסיאטיק.", ["shows"]],
-    ["קרב מואי תאי", "Muay Thai Fight Night", "ערב קרבות אגרוף תאילנדי באצטדיון.", ["shows"]],
     ["סיור אוכל בבנגקוק", "Bangkok Food Tour", "סיור טעימות עם מדריך בצ׳יינה טאון או בעיר העתיקה.", ["culture"]],
     ["טיול יום לאיותאיה", "Ayutthaya Day Trip", "הבירה העתיקה ומקדשיה, כשעה וחצי מבנגקוק.", ["culture"], {"path":"images/guides/bangkok/ayutthaya.jpg","artist":"© Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg","license":"CC BY 4.0"}],
     ["טיול יום לקנצ׳נבורי", "Kanchanaburi Day Trip", "גשר הקוואי ומפלי אראוואן.", ["culture"], {"path":"images/guides/kanchanaburi/river-kwai-bridge.jpg","artist":"Krzysztof Golik","source":"https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg","license":"CC BY-SA 4.0"}],
@@ -34,14 +36,14 @@ const TOURS = {
     ["אי ג׳יימס בונד", "James Bond Island (Phang Nga Bay)", "שייט בין צוקי הגיר של מפרץ פאנג נגה, כולל קיאקים.", ["sea"]],
     ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי ג׳ונגל עם נוף לים.", ["extreme"]],
     ["חוות פילים טיפולית", "Elephant Sanctuary Phuket", "האכלה ורחצה של פילים בלי רכיבה.", ["animals", "family"]],
+    ["פארק המים אנדמנדה", "Andamanda Water Park", "פארק המים הגדול של פוקט.", ["family"]],
+    ["מופע סיימון קברט", "Simon Cabaret", "מופע הקברט המפורסם של פוקט, בפאטונג.", ["shows"]],
     ["אי הקורל (קו הה)", "Coral Island", "שייט קצר לאי עם שנורקל, אופנועי ים ופאראסייל.", ["sea", "extreme", "family"]],
     ["איי סימילן", "Similan Islands", "שייט יום לאחד מאתרי השנורקל היפים בעולם. פתוח רק בחלק מהשנה.", ["sea"]],
     ["טיול אופנועי ים", "Jet Ski Tour", "יציאה מודרכת באופנועי ים לאיים שמסביב לפוקט.", ["sea", "extreme"]],
     ["אומגות הנומן וורלד", "Hanuman World Zipline", "פארק אומגות בין עצי הג׳ונגל.", ["extreme", "family"]],
-    ["פארק המים אנדמנדה", "Andamanda Water Park", "פארק המים הגדול של פוקט.", ["family"]],
     ["מופע פוקט פנטזי", "Phuket FantaSea", "מופע ענק עם פילים, אקרובטיקה וארוחת ערב.", ["shows", "family"]],
     ["מופע סיאם נירמיט", "Siam Niramit Phuket", "מופע על ההיסטוריה והתרבות של תאילנד.", ["shows", "culture"]],
-    ["מופע סיימון קברט", "Simon Cabaret", "מופע הקברט המפורסם של פוקט, בפאטונג.", ["shows"]],
     ["קרנבל מג׳יק", "Carnival Magic", "פארק אורות ומופעים בערב.", ["shows", "family"]],
   ],
   sam: [
@@ -49,25 +51,25 @@ const TOURS = {
     ["שמורת אנג טונג", "Ang Thong Marine Park", "שייט יום ל־42 איים, קיאקים ותצפית על הלגונה.", ["sea"]],
     ["ספארי ג׳יפים בג׳ונגל", "Jungle Jeep Safari", "סיור בג׳יפ להרים, מפלים ותצפיות.", ["extreme", "family"]],
     ["חוות פילים טיפולית", "Elephant Sanctuary Samui", "האכלה ורחצה של פילים בלי רכיבה.", ["animals", "family"]],
+    ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי ג׳ונגל במרכז האי.", ["extreme"]],
+    ["קו טאו וקו ננג יואן", "Koh Tao & Koh Nang Yuan", "שייט יום עם שנורקל ותצפית על לשון החול.", ["sea"]],
     ["יאכטה לחמשת האיים", "5 Islands Yacht Tour", "שייט ביאכטה לאיים בדרום קוסמוי, כולל אי החזירים.", ["sea", "couples"]],
     ["טיול אופנועי ים לאיים", "Jet Ski Island Tour", "יציאה מודרכת באופנועי ים לאיים הקטנים.", ["sea", "extreme"]],
-    ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי ג׳ונגל במרכז האי.", ["extreme"]],
     ["אומגות", "Zipline Koh Samui", "אומגות מעל הג׳ונגל.", ["extreme", "family"]],
     ["טיול דייג", "Fishing Trip", "יציאה לים עם ציוד ודייג מקומי.", ["sea"]],
     ["פיינטבול", "Paintball", "מתחם פיינטבול לקבוצות.", ["extreme"]],
     ["קורס בישול תאילנדי", "Thai Cooking Class", "מבשלים כמה מנות ואוכלים אותן בסוף.", ["culture", "couples"]],
-    ["קו טאו וקו ננג יואן", "Koh Tao & Koh Nang Yuan", "שייט יום עם שנורקל ותצפית על לשון החול.", ["sea"]],
   ],
   kbi: [
     ["שייט ארבעת האיים", "4 Islands Tour", "פרה נאנג, קו פודה, צ׳יקן איילנד ותאלה וואק.", ["sea", "family"]],
     ["שייט שבעת האיים בשקיעה", "7 Islands Sunset & Plankton", "שייט אחר הצהריים, שקיעה ושחייה עם פלנקטון זוהר.", ["sea", "couples"]],
     ["איי הונג", "Hong Islands", "לגונה סגורה בין צוקים ומים צלולים.", ["sea"]],
     ["איי פי פי", "Phi Phi Islands from Krabi", "שייט יום לפי פי ולמפרץ מאיה.", ["sea"]],
-    ["אי ג׳יימס בונד", "James Bond Island from Krabi", "שייט במפרץ פאנג נגה.", ["sea"]],
     ["הבריכה הירוקה והמעיינות החמים", "Emerald Pool & Hot Springs", "טיול יום בג׳ונגל עם רחצה בבריכה טבעית.", ["family", "culture"]],
+    ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי ג׳ונגל ומטעים.", ["extreme"]],
+    ["אי ג׳יימס בונד", "James Bond Island from Krabi", "שייט במפרץ פאנג נגה.", ["sea"]],
     ["קיאקים במנגרובים", "Mangrove Kayaking", "שיט קיאק בין צוקים ויערות מנגרובים.", ["sea", "family"]],
     ["מקלט פילים", "Elephant Sanctuary Krabi", "האכלה ורחצה של פילים בלי רכיבה.", ["animals", "family"]],
-    ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי ג׳ונגל ומטעים.", ["extreme"]],
     ["טיפוס צוקים בריילי", "Railay Rock Climbing", "קורס טיפוס לכל הרמות על צוקי הגיר.", ["extreme"]],
   ],
   pha: [
@@ -90,14 +92,14 @@ const TOURS = {
   ],
   cmi: [
     ["מקלט פילים אתי", "Ethical Elephant Sanctuary", "יום עם פילים: האכלה ורחצה, בלי רכיבה.", ["animals", "family"]],
-    ["אומגות בג׳ונגל", "Jungle Zipline", "מסלול אומגות ארוך בין עצי היער.", ["extreme", "family"]],
     ["טרקטורונים (ATV)", "ATV Tour", "רכיבה בשבילי הרים וכפרים.", ["extreme"]],
+    ["אומגות בג׳ונגל", "Jungle Zipline", "מסלול אומגות ארוך בין עצי היער.", ["extreme", "family"]],
     ["רפטינג במאה טנג", "Mae Taeng Rafting", "רפטינג ושיט ברפסודות במבוק.", ["extreme"]],
+    ["טיול יום לצ׳יאנג ראי", "Chiang Rai Day Trip", "המקדש הלבן, המקדש הכחול ומשולש הזהב.", ["culture"]],
+    ["טיול יום לדוי אינתנון", "Doi Inthanon Day Trip", "ההר הגבוה בתאילנד, מפלים ופגודות המלך והמלכה.", ["culture"]],
     ["הספארי הלילי", "Chiang Mai Night Safari", "ספארי לילי ברכבת, עם מופע אורות.", ["family", "animals"]],
     ["גרנד קניון צ׳יאנג מאי", "Grand Canyon Chiang Mai", "מחצבה מוצפת עם מתקני מים וקפיצות.", ["family", "extreme"]],
     ["שיעור בישול תאילנדי", "Thai Cooking Class", "ביקור בשוק ובישול כמה מנות.", ["culture", "couples"]],
-    ["טיול יום לדוי אינתנון", "Doi Inthanon Day Trip", "ההר הגבוה בתאילנד, מפלים ופגודות המלך והמלכה.", ["culture"]],
-    ["טיול יום לצ׳יאנג ראי", "Chiang Rai Day Trip", "המקדש הלבן, המקדש הכחול ומשולש הזהב.", ["culture"]],
   ],
   pty: [
     ["קו לאן", "Koh Larn Island Trip", "שייט לאי עם חופים וספורט ימי.", ["sea", "family"]],
@@ -105,12 +107,12 @@ const TOURS = {
     ["גן נונג נוץ׳", "Nong Nooch Tropical Garden", "גנים טרופיים ענקיים ומופעים.", ["family", "culture"]],
     ["פארק המים רמאיאנה", "Ramayana Water Park", "פארק מים גדול עם מגלשות לכל הגילים.", ["family"]],
     ["פארק המים קולומביה פיקצ׳רס", "Columbia Pictures Aquaverse", "פארק מים בעיצוב סרטים.", ["family"]],
+    ["מופע טיפאני׳ס", "Tiffany's Show", "מופע הקברט המפורסם של פטאיה.", ["shows"]],
     ["אומגות בפטאיה", "Zipline Pattaya", "מסלול אומגות בג׳ונגל ליד העיר.", ["extreme", "family"]],
     ["חוות פילים טיפולית", "Elephant Sanctuary Pattaya", "האכלה ורחצה של פילים בלי רכיבה.", ["animals", "family"]],
     ["Art in Paradise", "Art in Paradise 3D Museum", "מוזיאון ציורי תלת־ממד לתמונות.", ["family"]],
     ["ריפליס", "Ripley's Believe It or Not!", "מוזיאון מוזרויות ואטרקציות.", ["family"]],
     ["מיני סיאם", "Mini Siam", "מודלים מוקטנים של אתרים מפורסמים.", ["family"]],
-    ["מופע טיפאני׳ס", "Tiffany's Show", "מופע הקברט המפורסם של פטאיה.", ["shows"]],
     ["גן החיות הפתוח קאו קיאו", "Khao Kheow Open Zoo", "גן חיות פתוח גדול, כשעה מפטאיה.", ["animals", "family"]],
   ],
 };

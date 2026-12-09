@@ -12,13 +12,13 @@ for (const destination of D.dest) {
           ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit">צילום: ${esc(photo.artist)} · ${esc(photo.license)}</small>` : ""}`
           : "";
         const key = `${destination.id}|${title}`;
-        return `<article class="activity-card tour-card${index >= TOURS_TOP ? " tour-extra" : ""}" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
+        return `<article class="activity-card tour-card${index >= toursTop(destination.id) ? " tour-extra" : ""}" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
       })
       .join("");
     const guideLink = GUIDES[destination.id] ? `<a class="activity-all" href="${guideUrl(destination.id)}#see">אתרים חינמיים ועוד ב${esc(destination.name)}: למדריך המלא</a>` : "";
     $("activity-list").insertAdjacentHTML(
       "beforeend",
-      `<details data-destination="${destination.id}"><summary>${esc(destination.name)} · ${tourRows.length}</summary><div class="activity-grid">${cards}</div>${tourRows.length > TOURS_TOP ? `<button type="button" class="more-tours" aria-expanded="false" data-label="כל האטרקציות ב${esc(destination.name)} (${tourRows.length})">כל האטרקציות ב${esc(destination.name)} (${tourRows.length})</button>` : ""}${guideLink}</details>`,
+      `<details data-destination="${destination.id}"><summary>${esc(destination.name)} · ${tourRows.length}</summary><div class="activity-grid">${cards}</div>${tourRows.length > toursTop(destination.id) ? `<button type="button" class="more-tours" aria-expanded="false" data-label="כל האטרקציות ב${esc(destination.name)} (${tourRows.length})">כל האטרקציות ב${esc(destination.name)} (${tourRows.length})</button>` : ""}${guideLink}</details>`,
     );
   }
   $("stay-list").insertAdjacentHTML(

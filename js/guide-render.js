@@ -72,7 +72,7 @@ function guideContent(id) {
       "אטרקציות בתשלום",
       (typeof TOURS !== "undefined" && TOURS[id]) || paid.length
         ? ((rows) => {
-            const top = typeof TOURS_TOP !== "undefined" ? TOURS_TOP : 4;
+            const top = typeof toursTop === "function" ? toursTop(id) : 4;
             if (rows.length <= top + 1) return `<div class="g-list">${rows.join("")}</div>`;
             return `<div class="g-list">${rows.slice(0, top).join("")}</div><details class="g-more"><summary>כל האטרקציות ב${esc(d.name)} (${rows.length - top} נוספות)</summary><div class="g-list">${rows.slice(top).join("")}</div></details>`;
           })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div><h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
