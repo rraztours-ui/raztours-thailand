@@ -1,3 +1,5 @@
 .info-weather { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(.71rem, 2.7vw, 1rem); }
 .info-weather th, .info-weather td { border: 1px solid #c7dfd8; padding: .45em; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .info-weather thead { background: #e6f4ed; color: #14352e; }
+
+.vs-table td, .vs-table th { vertical-align: top; text-align: start; padding: 8px 6px; }

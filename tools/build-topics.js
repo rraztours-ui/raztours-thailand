@@ -181,8 +181,8 @@ ${destBlocks}`;
   const couples = {
     slug: "thailand-for-couples",
     h1: "תאילנד לזוגות",
-    title: "תאילנד לזוגות: לאן לנסוע, איפה לישון ומה לעשות | RAZ TOURS",
-    description: "מדריך לחופשה זוגית בתאילנד: היעדים המתאימים לזוגות, האזורים השקטים והרומנטיים בכל יעד, חוויות לזוגות ומתי כדאי לטוס.",
+    title: "תאילנד לזוגות ולירח דבש: לאן לנסוע, איפה לישון ומה לעשות | RAZ TOURS",
+    description: "מדריך לחופשה זוגית ולירח דבש בתאילנד: היעדים המתאימים לזוגות, האזורים השקטים והרומנטיים בכל יעד, חוויות לזוגות ומתי כדאי לטוס.",
     tagline: "היעדים, האזורים והחוויות שמתאימים לחופשה זוגית",
     image: "photos/destination-sam.jpg",
   };
@@ -385,5 +385,75 @@ ${monthBlocks}`;
 <li>למשפחות: ראו גם <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
 </ul><p>רוצים מסלול שמתחשב בשבת ובכשרות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(kosherTrip, kBody, kToc));
+  // כתבה: פוקט או קוסמוי. השוואה שנבנית מנתוני שני המדריכים (עונות, לילות, אזורים, כשר, אטרקציות).
+  const versus = {
+    slug: "phuket-or-koh-samui",
+    h1: "פוקט או קוסמוי",
+    title: "פוקט או קוסמוי: מה ההבדלים ואיך בוחרים | RAZ TOURS",
+    description: "פוקט או קוסמוי? השוואה בין שני האיים: מתי העונה בכל אחד, איך מגיעים, כמה לילות, האזורים המרכזיים, אוכל כשר ומה עושים, ואיך בוחרים לפי תאריך הטיסה.",
+    tagline: "ההבדלים בין שני האיים, ואיך בוחרים לפי העונה",
+    image: "photos/hkt.jpg",
+  };
+  const vsIds = ["hkt", "sam"];
+  const fact = (g, k) => ((g.facts || []).find(([n]) => n === k) || [])[1] || "";
+  const vsRows = [
+    ["עונה מומלצת", (d, g) => fact(g, "עונה מומלצת")],
+    ["עונת גשמים", (d, g) => fact(g, "עונת גשמים")],
+    ["כמה לילות", (d) => `${d.lo}–${d.hi} לילות`],
+    ["איך מגיעים", (d) => d.acc],
+    ["למי מתאים", (d) => d.aud],
+    ["האזורים המרכזיים", (d) => ((AREAS[d.id] || {}).areas || []).map((x) => x.n).join(", ")],
+    ["אוכל כשר", (d, g) => g.kosher],
+  ];
+  const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${vsIds.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${vsIds.map((id) => `<td>${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const vsBlocks = vsIds.map((id) => {
+    const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
+    return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2><p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
+  }).join("");
+  const vsBody = `<link rel="stylesheet" href="/css/info.css" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>שני האיים נמצאים בשני צידי החוף, ולכן העונה שלהם שונה. זה השיקול הראשון בבחירה.</li>
+<li>פוקט (חוף אנדמן): ${attr(S.and[0])}.</li>
+<li>קוסמוי (איי המפרץ): ${attr(S.gulf[0])}.</li>
+<li>מפוקט ממשיכים בקלות לקראבי ולקו פי פי. מקוסמוי ממשיכים במעבורת לקופנגן ולקו טאו.</li>
+<li>שומרי כשרות ימצאו מבחר בשני האיים, והמבחר בקוסמוי גדול במיוחד.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>פוקט מול קוסמוי: טבלת השוואה</h2>${vsTable}</section>
+<section class="g-sec" id="choose"><h2>איך בוחרים</h2><div class="g-list">
+<div><h4>לפי התאריך</h4><p>בודקים באיזה צד של החוף העונה נוחה בחודש הטיסה. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>, עם דירוג לכל חודש.</p></div>
+<div><h4>לפי ההמשך של המסלול</h4><p>מי שרוצה לשלב את קראבי או קו פי פי בוחר בפוקט. מי שרוצה את קופנגן או קו טאו בוחר בקוסמוי. ראו <a href="/thailand-2-weeks/">מסלולים לשבועיים</a>.</p></div>
+<div><h4>לפי האזור שבו ישנים</h4><p>בשני האיים יש אזורים שקטים ואזורים תוססים, והבחירה באזור משפיעה על החופשה לא פחות מהבחירה באי.</p></div>
+</div><p>מתלבטים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> ונבנה לכם מסלול, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${vsBlocks}`;
+  urls.push(page(versus, vsBody, `<a href="#short">בקצרה</a><a href="#compare">טבלת השוואה</a><a href="#choose">איך בוחרים</a>${vsIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("")}`));
+
+  // כתבה: תאילנד בפעם הראשונה. מרכזת את מה שכבר במדריך: מסלולים לדוגמה, עונות, והשאלות הנפוצות מדף הבית.
+  const first = {
+    slug: "thailand-first-time",
+    h1: "תאילנד בפעם הראשונה",
+    title: "תאילנד בפעם הראשונה: מאיפה מתחילים ואיך בונים מסלול | RAZ TOURS",
+    description: "טסים לתאילנד בפעם הראשונה? כמה ימים צריך, אילו יעדים משלבים, מתי העונה, מה צריך כדי להיכנס, ואיך בונים מסלול ראשון בלי לרוץ בין יעדים.",
+    tagline: "כמה ימים, אילו יעדים, מתי לטוס ואיך בונים מסלול ראשון",
+    image: "photos/bkk.jpg",
+  };
+  const faqSec = index.slice(index.indexOf('id="faq"'));
+  const homeFaq = [...faqSec.matchAll(/<details class="faq-item"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1].trim(), m[2].trim().replace(homeAnchors, 'href="/#$1"')]);
+  const firstRoutes = D.routes.slice(0, 4).filter(([ids]) => ids.every((id) => byId[id] && GUIDE_SLUGS[id]));
+  const fBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>לטיול ראשון מומלצים 10–14 ימים: כמה ימים בבנגקוק, ואחר כך הצפון או האיים.</li>
+<li>עדיף פחות יעדים ויותר זמן בכל אחד. כל מעבר בין יעדים לוקח חלק מהיום.</li>
+<li>בוחרים את צד החוף לפי העונה: חוף אנדמן (פוקט, קראבי) או איי המפרץ (קוסמוי, קופנגן).</li>
+<li>לפני הטיסה עוברים על <a href="/entry/">דרישות הכניסה לתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="routes"><h2>מסלולים לדוגמה לטיול ראשון</h2><div class="g-list">${firstRoutes.map(([ids, txt]) => `<div><h4>${ids.map((id) => `<a href="/${GUIDE_SLUGS[id]}/">${attr(byId[id].name)}</a>`).join(" ← ")}</h4><p>${attr(txt)}</p></div>`).join("")}</div><p>לחלוקת לילות מפורטת ראו <a href="/thailand-2-weeks/">מסלול תאילנד לשבועיים</a>.</p></section>
+<section class="g-sec" id="when"><h2>מתי לטוס</h2><p class="g-lead">העונה משתנה בין האזורים.</p>${seasonsBlock.replace(/<p><a href="\/info\/#weather">[\s\S]*$/, "")}<p><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: דירוג לכל חודש</a></p></section>
+<section class="g-sec" id="plan"><h2>איך בונים את המסלול</h2><div class="g-list">
+<div><h4>בוחרים יעדים</h4><p>לכל יעד יש <a href="/#guides">מדריך מלא</a>: מה עושים, איך מגיעים וכמה לילות מומלץ.</p></div>
+<div><h4>בוחרים איפה לישון</h4><p>בכל יעד יש אזורים שונים מאוד זה מזה. ראו <a href="/where-to-stay/">איפה לישון בתאילנד</a>.</p></div>
+<div><h4>מתכננים את המעברים</h4><p>טיסות פנים, העברות ומעבורות. ראו <a href="/transfers/">מעברים בין היעדים</a>.</p></div>
+<div><h4>בודקים תקציב</h4><p>ראו <a href="/thailand-trip-cost/">ממה מורכב המחיר של טיול לתאילנד</a>.</p></div>
+<div><h4>שומרי כשרות</h4><p>ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</p></div>
+</div></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${homeFaq.map(([q, t]) => `<div><h3>${q}</h3><p>${t}</p></div>`).join("")}</div><p>רוצים שנבנה לכם מסלול ראשון? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  urls.push(page(first, fBody, `<a href="#short">בקצרה</a><a href="#routes">מסלולים לדוגמה</a><a href="#when">מתי לטוס</a><a href="#plan">איך בונים מסלול</a><a href="#faq">שאלות נפוצות</a>`));
   return urls;
 };

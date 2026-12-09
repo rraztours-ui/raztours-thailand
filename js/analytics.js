@@ -47,7 +47,21 @@
       t.async = !0;
       t.src = v;
       sc = b.getElementsByTagName(e)[0];
-      sc.parentNode.insertBefore(t, sc);
+      // הקובץ של מטא כבד, ולכן נטען אחרי שהדף עלה או בפעולה הראשונה של הגולש. האירועים נשמרים בתור עד אז.
+      var loaded = false;
+      var load = function () {
+        if (loaded) return;
+        loaded = true;
+        sc.parentNode.insertBefore(t, sc);
+      };
+      ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        f.addEventListener(ev, load, { once: true, passive: true });
+      });
+      if (b.readyState === "complete") setTimeout(load, 3000);
+      else
+        f.addEventListener("load", function () {
+          setTimeout(load, 3000);
+        });
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     if (state === "denied") fbq("consent", "revoke");
     fbq("init", META_PIXEL_ID);
