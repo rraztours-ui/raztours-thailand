@@ -2126,6 +2126,98 @@ const TOUR_PHOTOS = {
       "source": "https://commons.wikimedia.org/wiki/File:Unnamed_beach,_North_Surin_Island_panorama.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
     }
+  },
+  "kan": {
+    "הפארק הלאומי סאי יוק": {
+      "path": "images/guides/kanchanaburi/sai-yok-noi.jpg",
+      "height": 667,
+      "artist": "Draeco",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Sai_Yok_Noi_Falls_wv.JPG",
+      "licenseUrl": ""
+    },
+    "רכבת מסילת המוות": {
+      "path": "images/guides/kanchanaburi/death-railway.jpg",
+      "height": 667,
+      "artist": "Nick Steemans",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kanchanaburi,_death_railway_-_panoramio.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "lan": {
+    "הפארק הלאומי מו קו לנטה": {
+      "path": "images/guides/koh-lanta/national-park.jpg",
+      "height": 667,
+      "artist": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lighthouse_in_Mu_Ko_Lanta_NP_(1).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "שייט ארבעת האיים": {
+      "path": "images/guides/koh-lanta/koh-kradan.jpg",
+      "height": 667,
+      "artist": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Trang,_Ko_Kradan_(02).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "קו רוק": {
+      "path": "images/guides/koh-lanta/koh-rok.jpg",
+      "height": 667,
+      "artist": "dronepicr",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beach_ko_rok_yai,_Thailand_-_Strand_(19507307333).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "tao": {
+    "תצפית ג׳ון סוואן": {
+      "path": "images/guides/koh-tao/john-suwan.jpg",
+      "height": 667,
+      "artist": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John-Suwan_Viewpoint_Ko_Tao_3.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "cha": {
+    "שייט שנורקל לאיים בדרום": {
+      "path": "images/guides/koh-chang/koh-rang.jpg",
+      "height": 667,
+      "artist": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_island_next_to_Ko_Rang.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "cri": {
+    "הבית השחור (באן דאם)": {
+      "path": "images/guides/chiang-rai/baan-dam.jpg",
+      "height": 667,
+      "artist": "Szwendam się",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Muzeum_Baan_Dam,_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai,_Tajlandia.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "hua": {
+    "ארמון מריגדאיוואן": {
+      "path": "images/guides/hua-hin/mrigadayavan.jpg",
+      "height": 667,
+      "artist": "Supanut Arunoprayote",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maruekkhathayawan_(III).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "מערת פראיה נקון": {
+      "path": "images/guides/hua-hin/phraya-nakhon.jpg",
+      "height": 667,
+      "artist": "BerryJ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 };
 {
@@ -2135,6 +2227,8 @@ const TOUR_PHOTOS = {
     ["cmi", "טיול יום לצ׳יאנג ראי", "cmi", "צ׳יאנג ראי"],
     ["cmi", "טיול יום לדוי אינתנון", "cmi", "דוי אינתנון"],
     ["lak", "קאו סוק ואגם צ׳או לאן", "sok", "אגם צ׳או לאן"],
+    ["phi", "שייט לפי פי ליי ולמפרץ מאיה", "phi", "מפרץ מאיה"],
+    ["phi", "קיאק למפרץ הקופים", "phi", "מפרץ הקופים"],
   ];
   const find = (id, title) => Object.assign({}, ...Object.values(GUIDE_PHOTOS[id] || {}))[title];
   for (const [id, title, from, key] of reuse) if (find(from, key)) (TOUR_PHOTOS[id] ||= {})[title] = find(from, key);
