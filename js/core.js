@@ -76,6 +76,7 @@ const setBudget = (i) => {
 const track = (name, params) => {
   try {
     if (typeof gtag === "function") gtag("event", name, params || {});
+    if (name === "generate_lead" && typeof window.rtFbTrack === "function") window.rtFbTrack("Lead", { content_name: (params || {}).lead_type || "lead" });
   } catch (e) {}
 };
 const onceFlags = {};

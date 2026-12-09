@@ -1,7 +1,8 @@
-// מדידה: Google Analytics 4 + ספירת לידים (וואטסאפ / טלפון) לקמפיינים בגוגל.
-// משנים רק את המזהה כאן. אם המזהה ריק, שום דבר לא נטען.
+// מדידה: Google Analytics 4 + פיקסל של Meta + ספירת לידים (וואטסאפ / טלפון) לקמפיינים.
+// משנים רק את המזהים כאן. אם מזהה GA ריק, שום דבר לא נטען.
 (function () {
   var GA_ID = "G-E07V9VT6HV";
+  var META_PIXEL_ID = "1870054277347360";
   if (!GA_ID || GA_ID.indexOf("G-") !== 0) return;
 
   var KEY = "rt_consent";
@@ -30,6 +31,35 @@
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
   document.head.appendChild(s);
 
+  // פיקסל של Meta (פייסבוק/אינסטגרם): צפייה בדף ולידים, לפי אותה הסכמה לעוגיות
+  if (META_PIXEL_ID) {
+    !(function (f, b, e, v, n, t, sc) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      sc = b.getElementsByTagName(e)[0];
+      sc.parentNode.insertBefore(t, sc);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    if (state === "denied") fbq("consent", "revoke");
+    fbq("init", META_PIXEL_ID);
+    fbq("track", "PageView");
+  }
+  function fbTrack(ev, params) {
+    try {
+      if (typeof fbq === "function") fbq("track", ev, params || {});
+    } catch (e) {}
+  }
+  window.rtFbTrack = fbTrack;
+
   // ספירת לחיצות שמביאות ליד
   document.addEventListener(
     "click",
@@ -52,6 +82,7 @@
         method: isWa ? "whatsapp" : "phone",
         lead_type: "contact",
       });
+      fbTrack("Contact", { content_name: isWa ? "whatsapp" : "phone" });
     },
     true,
   );
@@ -64,7 +95,7 @@
     d.setAttribute("role", "region");
     d.setAttribute("aria-label", "הודעה על עוגיות");
     d.innerHTML =
-      '<p>אנחנו משתמשים בעוגיות של גוגל כדי למדוד את השימוש באתר ולשפר את הפרסום שלנו.</p>' +
+      '<p>אנחנו משתמשים בעוגיות של גוגל ושל מטא (פייסבוק) כדי למדוד את השימוש באתר ולשפר את הפרסום שלנו.</p>' +
       '<button type="button" data-c="granted">אישור</button>' +
       '<button type="button" data-c="denied" class="ghost">בלי עוגיות</button>';
     d.addEventListener("click", function (ev) {
@@ -79,6 +110,7 @@
         ad_user_data: v,
         ad_personalization: v,
       });
+      if (typeof fbq === "function") fbq("consent", v === "granted" ? "grant" : "revoke");
       d.remove();
     });
     document.body.appendChild(d);
