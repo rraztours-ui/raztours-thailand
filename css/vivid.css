@@ -51,8 +51,12 @@ body {
   display: block;
   height: clamp(150px, 22vw, 260px);
   margin: calc(-1 * clamp(40px, 6vw, 88px)) calc(-1 * max(5vw, 16px)) clamp(24px, 3vw, 40px);
-  background: var(--cover) center / cover no-repeat;
+  background: center / cover no-repeat;
   mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+/* התמונה נטענת רק לנושא שפתוח כרגע (guide-panel מתווסף ב-navigation.js), כדי לא להוריד 9 תמונות בכניסה */
+.band[id].guide-panel:not(#quiz):not([hidden])::before {
+  background-image: var(--cover);
 }
 #guides {
   --cover: url("../photos/destination-sam.jpg");
@@ -203,11 +207,38 @@ footer {
     position: sticky;
     top: 0;
     z-index: 20;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px);
-    mask-image: linear-gradient(to right, transparent 0, #000 34px);
   }
   .guide-nav::-webkit-scrollbar {
     display: none;
+  }
+  /* חץ בקצה שמראה שיש עוד נושאים; נעלם כשמגיעים לסוף (navigation.js מוסיף at-end) */
+  .guide-nav::after {
+    content: "‹";
+    flex: none;
+    position: sticky;
+    left: -14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    min-height: 44px;
+    margin: 0 -14px 0 -54px;
+    padding-left: 4px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0a7f86;
+    background: linear-gradient(to right, #f2fafb 58%, transparent);
+    pointer-events: none;
+    animation: nav-hint 1.6s ease-in-out 3;
+  }
+  .guide-nav.at-end::after {
+    visibility: hidden;
+  }
+  @keyframes nav-hint {
+    50% {
+      text-indent: -8px;
+    }
   }
   .guide-nav a {
     flex: none;
@@ -218,5 +249,12 @@ footer {
   }
   .guide-panel {
     scroll-margin-top: 76px;
+  }
+}
+
+/* תמונת פתיחה קלה יותר לטלפון */
+@media (max-width: 760px) {
+  .hero {
+    background-image: url("../photos/hero-krabi-m.jpg");
   }
 }

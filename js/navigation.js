@@ -16,6 +16,12 @@
     });
     if (selected) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   }
+  /* בתפריט הנגלל במובייל: מסתירים את החץ כשמגיעים לסוף */
+  const nav = links[0].parentElement;
+  const markEnd = () => nav.classList.toggle("at-end", Math.abs(nav.scrollLeft) + nav.clientWidth >= nav.scrollWidth - 12);
+  nav.addEventListener("scroll", markEnd, { passive: true });
+  addEventListener("resize", markEnd);
+  markEnd();
   addEventListener("hashchange", showSection);
   /* לחיצה חוזרת על קישור לנושא שכבר פתוח לא מפעילה hashchange, אז גוללים אליו ידנית */
   document.addEventListener("click", (e) => {
