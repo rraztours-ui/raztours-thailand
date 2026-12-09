@@ -181,3 +181,9 @@ footer {
 .sea .q-wa {
   color: #fff;
 }
+/* בנייד רואים את הסירה ואת השמיים */
+@media (max-width: 760px) {
+  .hero {
+    background-position: 30% center;
+  }
+}

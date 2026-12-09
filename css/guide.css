@@ -81,7 +81,7 @@ input:focus-visible {
   display: grid;
   align-content: space-between;
   color: #fff;
-  background: #063b40 url(../photos/hero.jpg) center/cover;
+  background: #063b40 url(../photos/hero-krabi.jpg) center/cover;
   padding: 22px max(5vw, 16px) clamp(32px, 6vw, 72px);
   isolation: isolate;
 }
