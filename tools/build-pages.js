@@ -25,7 +25,19 @@ for (const f of [
 const { guideContent, GUIDE_SLUGS, GUIDES } = vm.runInContext("({ guideContent, GUIDE_SLUGS, GUIDES })", ctx);
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const { related, breadcrumb, heroStyle, footer, AGENCY } = require("./related");
-const head = fs.readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8");
+// כל קבצי העיצוב של העמודים הנבנים מאוחדים לקובץ אחד (css/pages.css), כדי שהדפדפן יטען קובץ אחד במקום שישה.
+// עורכים את הקבצים המקוריים ב־css/, וה־build מאחד אותם מחדש. הגרסה (?v=) נקבעת לפי התוכן.
+const BUNDLE = ["fonts", "guide", "premium", "destination", "vivid", "info"];
+const bundleCss = BUNDLE.map((n) => fs.readFileSync(path.join(ROOT, "css", `${n}.css`), "utf8"))
+  .join("\n")
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\s*\n\s*/g, "\n")
+  .replace(/\n+/g, "\n");
+fs.writeFileSync(path.join(ROOT, "css", "pages.css"), bundleCss);
+const bundleVer = require("crypto").createHash("md5").update(bundleCss).digest("hex").slice(0, 10);
+const head = fs
+  .readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8")
+  .replace(/(\s*<link rel="stylesheet" href="\/css\/(?:fonts|guide|premium|destination|vivid)\.css[^"]*" \/>)+/, `\n    <link rel="stylesheet" href="/css/pages.css?v=${bundleVer}" />`);
 
 const urls = [`${SITE}/`];
 const { D: DATA, AREAS: AREA_DATA } = vm.runInContext("({ D, AREAS })", ctx);
