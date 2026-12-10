@@ -6,9 +6,9 @@
   panels.forEach((panel) => { panel.hidden = true; panel.classList.add("guide-panel"); });
   function showSection() {
     const target = document.getElementById(location.hash.slice(1));
-    // בכניסה לעמוד בלי נושא נבחר מציגים את מדריכי היעדים, כדי שלא יישאר ריק מתחת לתפריט
+    // בכניסה לעמוד בלי נושא נבחר מציגים את בניית המסלול (השאלון), כדי שלא יישאר ריק מתחת לתפריט
     const chosen = panels.find((panel) => panel.contains(target));
-    const selected = chosen || document.getElementById("guides");
+    const selected = chosen || document.getElementById("quiz");
     // קודם מסתירים את כל הנושאים הסגורים, ורק אחר כך מודדים את התפריט.
     // מדידה לפני ההסתרה גורמת לדפדפן להוריד את תמונות השער של כל הנושאים.
     panels.forEach((panel, index) => {
