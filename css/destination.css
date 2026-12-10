@@ -252,3 +252,10 @@ body:has(.g-dock) .cookie-bar{bottom:92px}
   opacity: 0.75;
   margin-top: 4px;
 }
+.g-food-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}

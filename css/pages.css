@@ -2252,6 +2252,13 @@ font-size: 0.85rem;
 opacity: 0.75;
 margin-top: 4px;
 }
+.g-food-nav {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+margin-top: 12px;
+}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);
