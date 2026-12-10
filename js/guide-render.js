@@ -64,7 +64,7 @@ function guideContent(id) {
     trips: `טיולי יום מ${nm}`,
     tickets: `אטרקציות ב${nm}`,
     food: `אוכל ב${nm}`,
-    kosher: `כשר וחב״ד ב${nm}`,
+    kosher: d.chabad ? `כשר וחב״ד ב${nm}` : `אוכל כשר ב${nm}`,
     plan: `מסלול מומלץ ב${nm}`,
     tips: `טיפים ל${nm}`,
   };
@@ -102,7 +102,7 @@ function guideContent(id) {
     ["food", "אוכל", bullets(g.food)],
     [
       "kosher",
-      "כשר וחב״ד",
+      d.chabad ? "כשר וחב״ד" : "כשר",
       `<p class="g-lead">${esc(g.kosher)}</p><a class="btn ghost-dark" href="/#kosher">לרשימת הכשר המלאה</a>`,
     ],
     [
