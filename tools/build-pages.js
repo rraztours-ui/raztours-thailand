@@ -100,6 +100,7 @@ ${head
       </div>
     </header>
     <nav class="g-toc" aria-label="תוכן המדריך">${g.toc}<a href="#faq">שאלות נפוצות</a></nav>
+    <aside class="g-plan" aria-label="תכנון מסלול"><p><b>רוצים את ${attr(g.name)} בטיול שלכם?</b> עונים על 7 שאלות קצרות ומקבלים מסלול מותאם.</p><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול עם ${attr(g.name)}</a></aside>
     <main class="g-main" id="guide" tabindex="-1">${g.body}${faqHtml}${related("")}</main>
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">תכננו מסלול עם ${attr(g.name)}</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
     ${footer(GUIDE_LIST)}
