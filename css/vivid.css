@@ -68,7 +68,7 @@ body {
   --cover: url("../photos/destination-kbi.jpg");
 }
 #info {
-  --cover: url("../photos/cmi.jpg");
+  --cover: url("../photos/destination-cmi.jpg");
 }
 #activities {
   --cover: url("../photos/palace.jpg");
@@ -265,7 +265,7 @@ footer {
   #guides { --cover: url("../photos/destination-sam-m.jpg"); }
   #dest { --cover: url("../photos/hkt-m.jpg"); }
   #transfers { --cover: url("../photos/destination-kbi-m.jpg"); }
-  #info { --cover: url("../photos/cmi-m.jpg"); }
+  #info { --cover: url("../photos/destination-cmi-m.jpg"); }
   #activities { --cover: url("../photos/palace-m.jpg"); }
   #areas { --cover: url("../photos/bkk-m.jpg"); }
   #stays { --cover: url("../photos/destination-lak-m.jpg"); }
