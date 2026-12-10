@@ -27,7 +27,7 @@ function ratingBadge(h) {
 function renderPlan() {
   const el = $("plan");
   if (!plan.length) {
-    el.innerHTML = `<h3>עדיין אין מסלול</h3><p class="empty">ענו על השאלון למעלה, או הוסיפו יעדים מהכרטיסים למטה, והמסלול ייבנה כאן.</p>`;
+    el.innerHTML = `<h3>עדיין אין מסלול</h3><p class="empty">ענו על השאלון למעלה, או לחצו על "הרכיבו מסלול בהתאמה אישית" ובחרו את היעדים, והמסלול ייבנה כאן.</p>`;
     return;
   }
   const openPickers = new Set([...el.querySelectorAll(".route-hotel-choices[open]")].map(details => details.closest("[data-route-destination]").dataset.routeDestination));
