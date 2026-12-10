@@ -305,3 +305,23 @@ a.phone::before,
 .hero .direct-contact span{color:#fff;text-shadow:0 1px 6px rgb(0 0 0 / 45%)}
 .direct-contact.in-quiz{justify-content:center;margin:18px 0 6px;text-align:center}
 @media (max-width:760px){.direct-contact .btn{flex:1 1 0;justify-content:center;padding-inline:8px;font-size:15px;white-space:nowrap}}
+
+/* תפריט המדריך בשורות במקום גלילה הצידה, כדי שכל הכפתורים ייראו (דצמבר 2026) */
+.g-toc {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow-x: visible;
+}
+@media (max-width: 760px) {
+  .g-toc {
+    position: static;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .g-toc a {
+    padding: 6px 11px;
+    font-size: 0.9rem;
+    background: rgb(255 255 255 / 70%);
+    border: 1px solid var(--line);
+  }
+}
