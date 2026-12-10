@@ -384,47 +384,102 @@ ${monthBlocks}`;
 <li>למשפחות: ראו גם <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
 </ul><p>רוצים מסלול שמתחשב בשבת ובכשרות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(kosherTrip, kBody, kToc));
-  // כתבה: פוקט או קוסמוי. השוואה שנבנית מנתוני שני המדריכים (עונות, לילות, אזורים, כשר, אטרקציות).
-  const versus = {
-    slug: "phuket-or-koh-samui",
-    h1: "פוקט או קוסמוי",
-    title: "פוקט או קוסמוי: מה ההבדלים ואיך בוחרים | RAZ TOURS",
-    description: "פוקט או קוסמוי? השוואה בין שני האיים: מתי העונה בכל אחד, איך מגיעים, כמה לילות, האזורים המרכזיים, אוכל כשר ומה עושים, ואיך בוחרים לפי תאריך הטיסה.",
-    tagline: "ההבדלים בין שני האיים, ואיך בוחרים לפי העונה",
-    image: "photos/hkt.jpg",
-  };
-  const vsIds = ["hkt", "sam"];
+  // כתבות השוואה בין שני יעדים. הטבלה והסיכום של כל יעד נבנים מנתוני המדריכים (עונות, לילות, אזורים, כשר, אטרקציות).
+  // להוספת השוואה: מוסיפים פריט ל־versusPages, ושורה ב־PAGES שב־tools/related.js.
   const fact = (g, k) => ((g.facts || []).find(([n]) => n === k) || [])[1] || "";
   const vsRows = [
     ["עונה מומלצת", (d, g) => fact(g, "עונה מומלצת")],
     ["עונת גשמים", (d, g) => fact(g, "עונת גשמים")],
     ["כמה לילות", (d) => `${d.lo}–${d.hi} לילות`],
-    ["איך מגיעים", (d) => D.conn[d.id]],
+    ["איך מגיעים", (d) => D.conn[d.id] || (d.id === "pha" ? "מעבורת מקוסמוי" : "")],
     ["לאן ממשיכים משם", (d) => Object.keys(D.conn).filter((k) => k.split("-").includes(d.id) && k.includes("-")).map((k) => byId[k.split("-").find((x) => x !== d.id)]).concat(d.id === "sam" ? [byId.tao] : []).filter(Boolean).map((x) => x.name).join(", ")],
     ["למי מתאים", (d) => d.aud],
     ["האזורים המרכזיים", (d) => ((AREAS[d.id] || {}).areas || []).map((x) => x.n).join(", ")],
     ["אוכל כשר", (d, g) => g.kosher],
   ];
-  const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${vsIds.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${vsIds.map((id) => `<td data-label="${attr(byId[id].name)}">${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  const vsBlocks = vsIds.map((id) => {
-    const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
-    return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
-  }).join("");
-  const vsBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
-<li>שני האיים נמצאים בשני צידי החוף, ולכן העונה שלהם שונה. זה השיקול הראשון בבחירה.</li>
-<li>פוקט (חוף אנדמן): ${attr(S.and[0])}.</li>
-<li>קוסמוי (איי המפרץ): ${attr(S.gulf[0])}.</li>
-<li>מפוקט ממשיכים בקלות לקראבי ולקו פי פי. מקוסמוי ממשיכים במעבורת לקופנגן ולקו טאו.</li>
-<li>שומרי כשרות ימצאו מבחר בשני האיים, והמבחר בקוסמוי גדול במיוחד.</li>
+  const nights = (id) => `${byId[id].lo}–${byId[id].hi}`;
+  const versusPages = [
+    {
+      slug: "phuket-or-koh-samui",
+      ids: ["hkt", "sam"],
+      h1: "פוקט או קוסמוי",
+      title: "פוקט או קוסמוי: מה ההבדלים ואיך בוחרים | RAZ TOURS",
+      description: "פוקט או קוסמוי? השוואה בין שני האיים: מתי העונה בכל אחד, איך מגיעים, כמה לילות, האזורים המרכזיים, אוכל כשר ומה עושים, ואיך בוחרים לפי תאריך הטיסה.",
+      tagline: "ההבדלים בין שני האיים, ואיך בוחרים לפי העונה",
+      image: "photos/hkt.jpg",
+      short: [
+        "שני האיים נמצאים בשני צידי החוף, ולכן העונה שלהם שונה. זה השיקול הראשון בבחירה.",
+        `פוקט (חוף אנדמן): ${attr(S.and[0])}.`,
+        `קוסמוי (איי המפרץ): ${attr(S.gulf[0])}.`,
+        "מפוקט ממשיכים בקלות לקראבי ולקו פי פי. מקוסמוי ממשיכים במעבורת לקופנגן ולקו טאו.",
+        "שומרי כשרות ימצאו מבחר בשני האיים, והמבחר בקוסמוי גדול במיוחד.",
+      ],
+      choose: [
+        ["לפי התאריך", `בודקים באיזה צד של החוף העונה נוחה בחודש הטיסה. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>, עם דירוג לכל חודש.`],
+        ["לפי ההמשך של המסלול", `מי שרוצה לשלב את קראבי או קו פי פי בוחר בפוקט. מי שרוצה את קופנגן או קו טאו בוחר בקוסמוי. ראו <a href="/thailand-2-weeks/">מסלולים לשבועיים</a>.`],
+        ["לפי האזור שבו ישנים", "בשני האיים יש אזורים שקטים ואזורים תוססים, והבחירה באזור משפיעה על החופשה לא פחות מהבחירה באי."],
+      ],
+    },
+    {
+      slug: "krabi-or-phuket",
+      ids: ["kbi", "hkt"],
+      h1: "קראבי או פוקט",
+      title: "קראבי או פוקט: מה ההבדלים ואיך בוחרים | RAZ TOURS",
+      description: "קראבי או פוקט? השוואה בין שני היעדים בחוף אנדמן: העונה, כמה לילות, האזורים המרכזיים, אוכל כשר ומה עושים, ואיך משלבים את שניהם בטיול אחד.",
+      tagline: "שני יעדים באותו חוף ובאותה עונה, עם אופי שונה",
+      image: "photos/hero-krabi.jpg",
+      short: [
+        `שני היעדים נמצאים בחוף אנדמן, והעונה שלהם זהה: ${attr(S.and[0])} היא התקופה המומלצת.`,
+        `קראבי: ${attr(byId.kbi.sum)}`,
+        `פוקט: ${attr(byId.hkt.sum)}`,
+        "לשניהם יש טיסות פנים מבנגקוק, ומשניהם יוצאים במעבורת או בסירה לקו פי פי.",
+        "המעבר ביניהם הוא נסיעה בכביש, ולכן קל לשלב את שניהם באותו טיול.",
+      ],
+      choose: [
+        ["לפי האופי", "קראבי מתאימה למי שמחפש נוף של צוקי גיר, ימי חוף ושיט בין איים. פוקט מתאים למי שרוצה אי גדול עם מבחר של חופים, מלונות ואטרקציות."],
+        ["לפי אורך השהות", `בקראבי נהוג להישאר ${nights("kbi")} לילות, ובפוקט ${nights("hkt")} לילות.`],
+        ["אפשר גם לשלב", `הרבה מטיילים מחלקים את הזמן בין שני היעדים. ראו <a href="/transfers/">מעברים בין היעדים</a> ו<a href="/thailand-2-weeks/">מסלולים לשבועיים</a>.`],
+      ],
+    },
+    {
+      slug: "koh-phangan-or-koh-samui",
+      ids: ["pha", "sam"],
+      h1: "קופנגן או קוסמוי",
+      title: "קופנגן או קוסמוי: מה ההבדלים ואיך בוחרים | RAZ TOURS",
+      description: "קופנגן או קוסמוי? השוואה בין שני האיים השכנים במפרץ תאילנד: העונה, איך מגיעים, כמה לילות, האזורים המרכזיים, אוכל כשר ומה עושים, ואיך משלבים את שניהם.",
+      tagline: "שני איים שכנים באותה עונה, ואיך מחלקים ביניהם את הזמן",
+      image: "photos/destination-pha.jpg",
+      short: [
+        `שני האיים שכנים במפרץ תאילנד, והעונה שלהם זהה. ${attr(S.gulf[0])}.`,
+        `קופנגן: ${attr(byId.pha.sum)}`,
+        `קוסמוי: ${attr(byId.sam.sum)}`,
+        "לקוסמוי מגיעים בטיסת פנים מבנגקוק, ולקופנגן ממשיכים ממנו במעבורת.",
+        "מקופנגן אפשר להמשיך במעבורת גם לקו טאו.",
+      ],
+      choose: [
+        ["לפי האופי", "קוסמוי מתאים למי שרוצה אי נופש עם מבחר של מלונות, מסעדות וחופים. קופנגן מתאים למי שמחפש מפרצים רגועים, או את האווירה התוססת סביב האד רין."],
+        ["לפי אורך השהות", `בקופנגן נהוג להישאר ${nights("pha")} לילות, ובקוסמוי ${nights("sam")} לילות.`],
+        ["אפשר גם לשלב", `המעבורת בין שני האיים קצרה, והרבה מטיילים משלבים את שניהם. ראו <a href="/transfers/">מעברים בין היעדים</a> ו<a href="/thailand-2-weeks/">מסלולים לשבועיים</a>.`],
+      ],
+    },
+  ];
+  for (const v of versusPages) {
+    const [n1, n2] = v.ids.map((id) => attr(byId[id].name));
+    const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${v.ids.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${v.ids.map((id) => `<td data-label="${attr(byId[id].name)}">${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const vsBlocks = v.ids.map((id) => {
+      const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
+      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
+    }).join("");
+    const vsBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+${v.short.map((x) => `<li>${x}</li>`).join("\n")}
 </ul></section>
-<section class="g-sec" id="compare"><h2>פוקט מול קוסמוי: טבלת השוואה</h2>${vsTable}</section>
+<section class="g-sec" id="compare"><h2>${n1} מול ${n2}: טבלת השוואה</h2>${vsTable}</section>
 <section class="g-sec" id="choose"><h2>איך בוחרים</h2><div class="g-list">
-<div><h4>לפי התאריך</h4><p>בודקים באיזה צד של החוף העונה נוחה בחודש הטיסה. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>, עם דירוג לכל חודש.</p></div>
-<div><h4>לפי ההמשך של המסלול</h4><p>מי שרוצה לשלב את קראבי או קו פי פי בוחר בפוקט. מי שרוצה את קופנגן או קו טאו בוחר בקוסמוי. ראו <a href="/thailand-2-weeks/">מסלולים לשבועיים</a>.</p></div>
-<div><h4>לפי האזור שבו ישנים</h4><p>בשני האיים יש אזורים שקטים ואזורים תוססים, והבחירה באזור משפיעה על החופשה לא פחות מהבחירה באי.</p></div>
+${v.choose.map(([h, x]) => `<div><h4>${h}</h4><p>${x}</p></div>`).join("\n")}
 </div><p>מתלבטים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> ונבנה לכם מסלול, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${vsBlocks}`;
-  urls.push(page(versus, vsBody, `<a href="#short">בקצרה</a><a href="#compare">טבלת השוואה</a><a href="#choose">איך בוחרים</a>${vsIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("")}`));
+    urls.push(page(v, vsBody, `<a href="#short">בקצרה</a><a href="#compare">טבלת השוואה</a><a href="#choose">איך בוחרים</a>${v.ids.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("")}`));
+  }
 
   // כתבה: תאילנד בפעם הראשונה. מרכזת את מה שכבר במדריך: מסלולים לדוגמה, עונות, והשאלות הנפוצות מדף הבית.
   const first = {

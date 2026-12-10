@@ -4,6 +4,8 @@ const PAGES = [
   ["thailand-first-time", "תאילנד בפעם הראשונה"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["phuket-or-koh-samui", "פוקט או קוסמוי"],
+  ["krabi-or-phuket", "קראבי או פוקט"],
+  ["koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],
   ["thailand-trip-cost", "כמה עולה טיול לתאילנד"],
   ["thailand-2-weeks", "מסלול תאילנד לשבועיים"],
   ["thailand-with-kids", "תאילנד עם ילדים"],
