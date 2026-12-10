@@ -64,7 +64,7 @@ const TOURS = {
     ["שייט ארבעת האיים", "4 Islands Tour", "פרה נאנג, קו פודה, צ׳יקן איילנד ותאלה וואק.", ["sea", "family"]],
     ["איי פי פי", "Phi Phi Islands from Krabi", "שייט יום לפי פי ולמפרץ מאיה.", ["sea"]],
     ["איי הונג", "Hong Islands", "לגונה סגורה בין צוקים ומים צלולים.", ["sea"]],
-    ["הבריכה הירוקה והמעיינות החמים", "Emerald Pool & Hot Springs", "טיול יום בג׳ונגל עם רחצה בבריכה טבעית.", ["family", "culture"]],
+    ["בריכת האמרלד והמעיינות החמים", "Emerald Pool & Hot Springs", "טיול יום בג׳ונגל עם רחצה בבריכה טבעית.", ["family", "culture"]],
     ["קיאקים במנגרובים", "Mangrove Kayaking", "שיט קיאק בין צוקים ויערות מנגרובים.", ["sea", "family"]],
     ["מקלט פילים", "Elephant Sanctuary Krabi", "האכלה ורחצה של פילים בלי רכיבה.", ["animals", "family"]],
     ["שייט שבעת האיים בשקיעה", "7 Islands Sunset & Plankton", "שייט אחר הצהריים, שקיעה ושחייה עם פלנקטון זוהר.", ["sea", "couples"]],
@@ -88,7 +88,7 @@ const TOURS = {
     ["אי במבו", "Bamboo Island", "חוף לבן ומים רדודים, טוב למשפחות.", ["sea", "family"]],
     ["שייט שקיעה ופלנקטון", "Sunset & Plankton Cruise", "שקיעה מהסירה ושחייה עם פלנקטון זוהר.", ["sea", "couples"]],
     ["צלילה ושנורקל", "Diving & Snorkeling", "צלילות היכרות וקורסים.", ["sea", "extreme"]],
-    ["קיאק למפרץ הקופים", "Monkey Beach Kayak", "חתירה קצרה לחוף עם קופים.", ["sea", "family", "animals"]],
+    ["קיאק לחוף הקופים", "Monkey Beach Kayak", "חתירה קצרה לחוף עם קופים.", ["sea", "family", "animals"]],
   ],
   cmi: [
     ["מקלט פילים אתי", "Ethical Elephant Sanctuary", "יום עם פילים: האכלה ורחצה, בלי רכיבה.", ["animals", "family"]],
