@@ -110,7 +110,7 @@ function openSheet(id) {
     s = D.seasons[d.reg];
   const on = inPlan(id);
   $("sheet").innerHTML =
-    `<div class="sh-img">${destinationImage(id, c?.caption || d.name, "100vw")}<button class="close" id="cls" aria-label="סגירה">✕</button>
+    `<div class="sh-img">${destinationImage(id, c?.caption || d.name, "(max-width: 760px) 100vw, 720px")}<button class="close" id="cls" aria-label="סגירה">✕</button>
     ${c ? `<span class="credit">${esc(c.caption)} · ${esc(c.artist)} · ${esc(c.license)}</span>` : ""}</div>
     <div class="sh"><h3>${d.name}</h3><p>${esc(d.sum)}</p>${typeof GUIDES !== "undefined" && GUIDES[id] ? `<a class="btn hot sh-guide" href="${guideUrl(id)}">למדריך המלא על ${esc(d.name)} ←</a>` : ""}
     <dl class="facts">

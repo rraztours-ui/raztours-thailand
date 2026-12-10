@@ -2,21 +2,23 @@
 {
   const links = [...document.querySelectorAll(".guide-nav a")];
   const panels = links.map((link) => document.querySelector(link.hash));
-  panels.forEach((panel) => panel.classList.add("guide-panel"));
+  // מסתירים את כל הנושאים לפני שמסמנים אותם, כדי שתמונת השער תיטען רק לנושא שנפתח
+  panels.forEach((panel) => { panel.hidden = true; panel.classList.add("guide-panel"); });
   function showSection() {
     const target = document.getElementById(location.hash.slice(1));
     // בכניסה לעמוד בלי נושא נבחר מציגים את מדריכי היעדים, כדי שלא יישאר ריק מתחת לתפריט
     const chosen = panels.find((panel) => panel.contains(target));
     const selected = chosen || document.getElementById("guides");
+    // קודם מסתירים את כל הנושאים הסגורים, ורק אחר כך מודדים את התפריט.
+    // מדידה לפני ההסתרה גורמת לדפדפן להוריד את תמונות השער של כל הנושאים.
     panels.forEach((panel, index) => {
       panel.hidden = panel !== selected;
-      if (panel === selected) {
-        links[index].setAttribute("aria-current", "location");
-        const nav = links[index].parentElement;
-        if (chosen && nav.scrollWidth > nav.clientWidth) links[index].scrollIntoView({ inline: "center", block: "nearest" });
-      }
+      if (panel === selected) links[index].setAttribute("aria-current", "location");
       else links[index].removeAttribute("aria-current");
     });
+    const current = links[panels.indexOf(selected)];
+    if (chosen && current && current.parentElement.scrollWidth > current.parentElement.clientWidth)
+      current.scrollIntoView({ inline: "center", block: "nearest" });
     if (chosen) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   }
   /* בתפריט הנגלל במובייל: מסתירים את החץ כשמגיעים לסוף */

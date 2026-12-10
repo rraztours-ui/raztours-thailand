@@ -35,8 +35,8 @@ function destinationImage(id, alt, sizes) {
   if (!src) return "";
   const [width, height] = destinationImageSizes[id];
   const mobile = src.replace(/\.jpg$/, "-m.jpg"), small = src.replace(/\.jpg$/, "-s.jpg");
-  // בטלפון: גרסה של 360 פיקסלים לכרטיסים קטנים, ו־640 לתמונות ברוחב מלא
-  return `<picture class="destination-picture"><source media="(max-width: 760px)" srcset="${small} 360w, ${mobile} 640w" sizes="${sizes}"><img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy"></picture>`;
+  // שלושה גדלים (360, 640 והמקור), והדפדפן בוחר לפי הגודל שהתמונה מוצגת בו בפועל, בטלפון ובמחשב
+  return `<picture class="destination-picture"><img src="${src}" srcset="${small} 360w, ${mobile} 640w, ${src} ${width}w" sizes="${sizes}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy"></picture>`;
 }
 const MONTHS = [
   "ינואר",
