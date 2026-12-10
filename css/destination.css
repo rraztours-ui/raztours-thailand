@@ -227,3 +227,5 @@ body:has(.g-dock){padding-bottom:84px}
 @media print{.g-plan{display:none}}
 /* הודעת העוגיות יושבת מעל סרגל התכנון ולא מסתירה אותו */
 body:has(.g-dock) .cookie-bar{bottom:92px}
+.g-dock{transition:opacity .2s,transform .2s}
+.g-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
