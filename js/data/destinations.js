@@ -224,6 +224,8 @@ const D = {
          stars: 4 },
         {
           n: "Novotel Phuket Vintage Park Resort",
+          photo: "photos/hkt-novotel-phuket-vintage-park.jpg",
+          stars: 4,
           t: "פאטונג · ריזורט בדרך ראט אותית, במרחק הליכה מהחוף ומהקניות",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibm92b3RlbF9waHVrZXRfdmludGFnZV9wYXJrX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
@@ -285,6 +287,8 @@ const D = {
         },
         {
           n: "Aonang Villa Resort",
+          photo: "photos/kbi-aonang-villa-resort.jpg",
+          stars: 4,
           t: "או נאנג · ריזורט על חוף או נאנג",
           tier: 4,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYW9uYW5nX3ZpbGxhX3Jlc29ydF8yIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
@@ -411,6 +415,8 @@ const D = {
         },
         {
           n: "Phi Phi Bayview & Premier Resort",
+          photo: "photos/phi-phi-phi-bayview-premier.jpg",
+          stars: 3,
           t: "חוף לאם הין · ריזורט מחוץ להמולה של טונסאי",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYXJheWFidXJpX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
@@ -454,6 +460,8 @@ const D = {
         },
         {
           n: "Twin Lotus Resort and Spa",
+          photo: "photos/lan-twin-lotus-resort.jpg",
+          stars: 4,
           t: "חוף קלונג דאו · ריזורט למבוגרים בלבד",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidHdpbl9sb3R1c19rb2hfbGFudGEiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
@@ -791,6 +799,8 @@ const D = {
         },
         {
           n: "View Point Resort Koh Tao",
+          photo: "photos/tao-view-point-resort.jpg",
+          stars: 2,
           t: "קו טאו · ריזורט עם נוף לים",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidmlld19wb2ludF9yZXNvcnRfIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
@@ -868,6 +878,8 @@ const D = {
         },
         {
           n: "Koh Chang Paradise Resort & Spa",
+          photo: "photos/cha-koh-chang-paradise-resort.jpg",
+          stars: 3,
           t: "קלונג פראו · ריזורט באזור החוף",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia29oX2NoYW5nX3Jlc29ydF9fc3BhIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
@@ -1472,6 +1484,8 @@ const D = {
         },
         {
           n: "Khaolak Laguna Resort",
+          photo: "photos/lak-khaolak-laguna-resort.jpg",
+          stars: 4,
           t: "קוק קאק, קאו לאק · ריזורט באזור החוף",
           tier: 3,
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia2hhb2xha19sYWd1bmFfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
