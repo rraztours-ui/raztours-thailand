@@ -119,4 +119,17 @@ fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`,
 );
+// טעינה מוקדמת של תמונת הפתיחה בכל עמוד שנבנה, כדי שהדפדפן לא יחכה לקובץ העיצוב כדי לגלות אותה
+for (const u of urls) {
+  const file = path.join(ROOT, u.replace(SITE, "").replace(/^\//, ""), "index.html");
+  if (!fs.existsSync(file)) continue;
+  let html = fs.readFileSync(file, "utf8");
+  if (html.includes('rel="preload" as="image"')) continue;
+  const m = html.match(/--hero: url\('([^']+)'\);(?: --hero-m: url\('([^']+)'\);)?/);
+  if (!m) continue;
+  const links = m[2]
+    ? `<link rel="preload" as="image" href="${m[2]}" media="(max-width: 760px)" fetchpriority="high" />\n    <link rel="preload" as="image" href="${m[1]}" media="(min-width: 761px)" fetchpriority="high" />`
+    : `<link rel="preload" as="image" href="${m[1]}" fetchpriority="high" />`;
+  fs.writeFileSync(file, html.replace("</head>", `    ${links}\n  </head>`));
+}
 console.log("sitemap:", urls.length, "urls");
