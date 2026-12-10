@@ -67,4 +67,7 @@ const fixHeadings = (html) => {
   });
 };
 
-module.exports = { PAGES, related, footer, fixHeadings, breadcrumb, heroStyle, picture };
+// פרטי הסוכנות לנתונים המובנים (גוגל). כתובת ברמת עיר בלבד.
+const AGENCY = { "@type": "TravelAgency", name: "RAZ TOURS", url: "https://www.raztours.co.il/", telephone: "+972505192599", image: "https://thailand.raztours.co.il/photos/logo.jpg", address: { "@type": "PostalAddress", addressLocality: "קריית אונו", addressCountry: "IL" } };
+
+module.exports = { AGENCY, PAGES, related, footer, fixHeadings, breadcrumb, heroStyle, picture };

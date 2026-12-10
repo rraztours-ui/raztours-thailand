@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb, heroStyle, picture, footer, fixHeadings } = require("./related");
+const { related, breadcrumb, heroStyle, picture, footer, fixHeadings, AGENCY } = require("./related");
 
 const TOPICS = [
   {
@@ -51,8 +51,9 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
       image: `${site}/${t.image}`,
       inLanguage: "he",
       mainEntityOfPage: url,
-      dateModified: new Date().toISOString().slice(0, 10),
-      publisher: { "@type": "TravelAgency", name: "RAZ TOURS", url: "https://www.raztours.co.il/", telephone: "+972505192599" },
+      dateModified: new Date().toISOString(),
+      author: AGENCY,
+      publisher: AGENCY,
     };
     const html = `<!doctype html>
 <html lang="he" dir="rtl">

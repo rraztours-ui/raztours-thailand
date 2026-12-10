@@ -24,7 +24,7 @@ for (const f of [
 }
 const { guideContent, GUIDE_SLUGS, GUIDES } = vm.runInContext("({ guideContent, GUIDE_SLUGS, GUIDES })", ctx);
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const { related, breadcrumb, heroStyle, footer } = require("./related");
+const { related, breadcrumb, heroStyle, footer, AGENCY } = require("./related");
 const head = fs.readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8");
 
 const urls = [`${SITE}/`];
@@ -61,18 +61,14 @@ for (const id of Object.keys(GUIDES)) {
     image: `${SITE}/${g.image}`,
     inLanguage: "he",
     mainEntityOfPage: url,
-    dateModified: new Date().toISOString().slice(0, 10),
+    dateModified: new Date().toISOString(),
+    author: AGENCY,
     about: {
       "@type": "TouristDestination",
       name: g.name,
       containedInPlace: { "@type": "Country", name: "Thailand" },
     },
-    publisher: {
-      "@type": "TravelAgency",
-      name: "RAZ TOURS",
-      url: "https://www.raztours.co.il/",
-      telephone: "+972505192599",
-    },
+    publisher: AGENCY,
   };
   const html = `<!doctype html>
 <html lang="he" dir="rtl">
