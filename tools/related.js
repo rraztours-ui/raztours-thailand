@@ -4,6 +4,8 @@ const PAGES = [
   ["thailand-first-time", "תאילנד בפעם הראשונה"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["thailand-passover", "תאילנד בפסח"],
+  ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
+  ["thailand-sukkot", "תאילנד בסוכות"],
   ["phuket-or-koh-samui", "פוקט או קוסמוי"],
   ["krabi-or-phuket", "קראבי או פוקט"],
   ["koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],

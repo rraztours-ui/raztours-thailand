@@ -303,8 +303,8 @@ ${tBlocks}
       return `<section class="g-sec" id="month-${i + 1}"><h2>תאילנד ב${m}</h2><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></section>`;
     })
     .join("");
-  const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8]], ["סוכות", [9, 10]], ["חנוכה", [12]]];
-  const holidayBlocks = HOLIDAYS.map(([n, ms, link]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${link ? `<p><a href="${link}">המדריך המלא: תאילנד ב${n}</a></p>` : ""}${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
+  const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12]]];
+  const holidayBlocks = HOLIDAYS.map(([n, ms, link]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${link ? `<p><a href="${link}">המדריך המלא: תאילנד ב${n.replace(/^ה/, "")}</a></p>` : ""}${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
   const wTable = `<table class="info-weather"><thead><tr><th scope="col">חודש</th>${W_REGIONS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>${info.months.map((m, i) => `<tr><th scope="row"><a href="#month-${i + 1}">${m}</a></th>${info.weather[i].map((v) => `<td>${W_LABELS[v]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const wToc = `<a href="#short">בקצרה</a><a href="#table">טבלה לפי חודש</a><a href="#holidays">לפי חגים</a>` + info.months.map((m, i) => `<a href="#month-${i + 1}">${m}</a>`).join("");
   const wBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
@@ -520,6 +520,70 @@ ${vsBlocks}`;
 <li>לטיול משפחתי: ראו <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
 </ul></section>`;
   urls.push(page(pesach, pBody, pToc));
+  // כתבה: תאילנד בסוכות. אוקטובר: הדירוג מגיע מ־info.weather[9].
+  const OCT = info.weather[9];
+  const sukkot = {
+    slug: "thailand-sukkot",
+    h1: "תאילנד בסוכות",
+    title: "תאילנד בסוכות 2027: לאן נוסעים ומה מזג האוויר באוקטובר | RAZ TOURS",
+    description: "טסים לתאילנד בסוכות? מזג האוויר באוקטובר בכל אזור, למה הצפון ובנגקוק מתאימים יותר בתקופה הזו, איך משלבים חוף, ומה חשוב לסגור מוקדם.",
+    tagline: "מזג האוויר באוקטובר, לאן נוסעים, ואיך משלבים חוף",
+    image: "photos/cmi.jpg",
+  };
+  const sToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#beach">ומה עם החוף?</a><a href="#plan">איך מתכננים</a>`;
+  const sBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בשנת 2027 ערב סוכות חל ביום שישי, 15 באוקטובר, וחול המועד נמשך עד 22 באוקטובר.</li>
+<li>באוקטובר הצפון מדורג "${W_LABELS[OCT[0]]}". חוף אנדמן ואיי המפרץ מדורגים "${W_LABELS[OCT[1]]}".</li>
+<li>אוקטובר הוא סוף עונת הגשמים בחוף אנדמן, ובאיי המפרץ הגשמים מתחזקים לקראת סוף השנה.</li>
+<li>בחגים הביקוש גבוה, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
+</ul><p>רוצים מסלול לסוכות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בסוכות</h2><div class="g-list">
+<div><h3>צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי</h3><p>באוקטובר הצפון מדורג "${W_LABELS[OCT[0]]}", והוא היעד המתאים ביותר בתקופה הזו. מנובמבר מתחילה בצפון העונה הקרירה והנוחה ביותר.</p><p>${regLinks("north")}</p></div>
+<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[1])}, ואוקטובר הוא סוף התקופה הזו. בנגקוק משתלבת טוב עם הצפון, בתחילת הטיול או בסופו.</p><p>${regLinks("center")}</p></div>
+</div><p><a href="/best-time-to-visit-thailand/#month-10">תאילנד באוקטובר: הדירוג המלא</a></p></section>
+<section class="g-sec" id="beach"><h2>ומה עם החוף?</h2><p class="g-lead">אפשר לשלב כמה ימי חוף, ובוחרים את היעד והפעילויות לפי התחזית.</p><div class="g-list">
+<div><h3>חוף אנדמן: פוקט, קראבי, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}. באוקטובר עדיין בעונת הגשמים: ${attr(S.and[1].split(" · ")[1] || "")}.</p><p>${regLinks("and")}</p></div>
+<div><h3>איי המפרץ: קוסמוי, קופנגן, קו טאו</h3><p>${attr(S.gulf[1])}</p><p>${regLinks("gulf")}</p></div>
+</div></section>
+<section class="g-sec" id="plan"><h2>איך מתכננים טיול לתאילנד בסוכות</h2><ul>
+<li>סוגרים טיסות ומלונות מוקדם, כי בחג הביקוש גבוה.</li>
+<li>בונים את הטיול סביב הצפון ובנגקוק, ומוסיפים ימי חוף רק אם יש זמן.</li>
+<li>בשנת 2027 ערב החג חל ביום שישי. מתאימים את מועד הטיסה לשבת ולחג.</li>
+<li>שומרי כשרות: בצ׳יאנג מאי, בפאי ובבנגקוק יש בתי חב״ד. ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</li>
+</ul></section>`;
+  urls.push(page(sukkot, sBody, sToc));
+
+  // כתבה: תאילנד בחופש הגדול (יולי–אוגוסט). הדירוג מגיע מ־info.weather[6..7].
+  const JUL = info.weather[6], AUG = info.weather[7];
+  const summer = {
+    slug: "thailand-summer-vacation",
+    h1: "תאילנד בחופש הגדול",
+    title: "תאילנד בחופש הגדול: לאן נוסעים ביולי ובאוגוסט | RAZ TOURS",
+    description: "טסים לתאילנד בחופש הגדול? מזג האוויר ביולי ובאוגוסט בכל אזור, למה איי המפרץ מתאימים במיוחד בקיץ, מה עושים עם ילדים, ומה חשוב לסגור מוקדם.",
+    tagline: "מזג האוויר ביולי ובאוגוסט, ולמה איי המפרץ מתאימים בקיץ",
+    image: "photos/destination-pha.jpg",
+  };
+  const suToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#other">ושאר האזורים</a><a href="#plan">איך מתכננים</a>`;
+  const suBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>ביולי ובאוגוסט איי המפרץ (קוסמוי, קופנגן, קו טאו) מדורגים "${W_LABELS[JUL[2]]}". חוף אנדמן והצפון מדורגים "${W_LABELS[JUL[1]]}".</li>
+<li>לכן בקיץ בונים את הטיול סביב איי המפרץ, עם כמה ימים בבנגקוק.</li>
+<li>החופש הגדול הוא עונת ביקוש של משפחות מישראל, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
+</ul><p>רוצים מסלול לקיץ? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בקיץ</h2><div class="g-list">
+<div><h3>איי המפרץ: קוסמוי, קופנגן, קו טאו</h3><p>${attr(S.gulf[0])}.</p><p>${regLinks("gulf")}</p></div>
+<div><h3>בנגקוק</h3><p>${attr(S.center[1])}, אבל העיר מתאימה גם בקיץ: מקדשים, שיט על הנהר ומרכזי קניות ממוזגים. משלבים כמה ימים בתחילת הטיול או בסופו.</p><p><a href="/bangkok/">מדריך בנגקוק</a></p></div>
+</div><p><a href="/koh-phangan-or-koh-samui/">קופנגן או קוסמוי: איך בוחרים</a> · <a href="/best-time-to-visit-thailand/#month-7">תאילנד ביולי</a> · <a href="/best-time-to-visit-thailand/#month-8">תאילנד באוגוסט</a></p></section>
+<section class="g-sec" id="other"><h2>ושאר האזורים?</h2><div class="g-list">
+<div><h3>חוף אנדמן: פוקט, קראבי, קו פי פי</h3><p>ביולי ובאוגוסט זו עונת הגשמים: ${attr(S.and[1].split(" · ")[1] || "")}. יש גם ימים יפים, ובוחרים פעילויות לפי התחזית.</p><p>${regLinks("and")}</p></div>
+<div><h3>צפון תאילנד</h3><p>${attr(S.north[1])} היער ירוק, ומתכננים את הטיולים לפי מזג האוויר.</p><p>${regLinks("north")}</p></div>
+</div></section>
+<section class="g-sec" id="plan"><h2>איך מתכננים טיול לתאילנד בחופש הגדול</h2><ul>
+<li>סוגרים טיסות ומלונות מוקדם. בחופש הגדול נוסעות הרבה משפחות.</li>
+<li>בוחרים צד אחד של החוף: בקיץ זה איי המפרץ.</li>
+<li>בין קוסמוי, קופנגן וקו טאו עוברים במעבורת. את המעבורות מזמינים במקום, בשעה שנוחה לכם.</li>
+<li>למשפחות: ראו <a href="/thailand-with-kids/">תאילנד עם ילדים</a> ו<a href="/where-to-stay/#koh-samui">איפה לישון בקוסמוי</a>.</li>
+</ul></section>`;
+  urls.push(page(summer, suBody, suToc));
   const first = {
     slug: "thailand-first-time",
     h1: "תאילנד בפעם הראשונה",
