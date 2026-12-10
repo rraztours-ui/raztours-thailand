@@ -129,7 +129,7 @@ function guideContent(id) {
     tagline: g.tagline,
     image: img(id),
     credit: c ? `${c.caption} · ${c.artist} · ${c.license}` : "",
-    toc: sections.map(([sid, t]) => `<a href="#${sid}">${esc(t)}</a>`).join(""),
+    toc: [...sections.filter(([sid]) => sid === "overview"), ...sections.filter(([sid]) => sid === "food" || sid === "kosher"), ...sections.filter(([sid]) => !["overview", "food", "kosher"].includes(sid))].map(([sid, t]) => `<a href="#${sid}">${esc(t)}</a>`).join(""),
     body:
       sections
         .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(H2[sid] || t)}</h2>${b}</section>`)
