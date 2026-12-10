@@ -528,7 +528,7 @@ ${vsBlocks}`;
     title: "תאילנד בסוכות 2027: לאן נוסעים ומה מזג האוויר באוקטובר | RAZ TOURS",
     description: "טסים לתאילנד בסוכות? מזג האוויר באוקטובר בכל אזור, למה הצפון ובנגקוק מתאימים יותר בתקופה הזו, איך משלבים חוף, ומה חשוב לסגור מוקדם.",
     tagline: "מזג האוויר באוקטובר, לאן נוסעים, ואיך משלבים חוף",
-    image: "photos/cmi.jpg",
+    image: "photos/destination-cmi.jpg",
   };
   const sToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#beach">ומה עם החוף?</a><a href="#plan">איך מתכננים</a>`;
   const sBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>

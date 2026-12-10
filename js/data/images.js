@@ -3,7 +3,7 @@
 const IMG = {
   bkk: "photos/bkk.jpg",
   cha: "photos/destination-cha.jpg",
-  cmi: "photos/chiang-mai-chedi.jpg",
+  cmi: "photos/destination-cmi.jpg",
   cri: "photos/cri.jpg",
   hkt: "photos/hkt.jpg",
   hua: "photos/destination-hua.jpg",
