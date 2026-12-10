@@ -64,6 +64,7 @@ function guideContent(id) {
     trips: `טיולי יום מ${nm}`,
     tickets: `אטרקציות ב${nm}`,
     food: `אוכל ב${nm}`,
+    shop: `קניות ושווקים ב${nm}`,
     kosher: d.chabad ? `כשר וחב״ד ב${nm}` : `אוכל כשר ב${nm}`,
     plan: `מסלול מומלץ ב${nm}`,
     tips: `טיפים ל${nm}`,
@@ -100,6 +101,7 @@ function guideContent(id) {
         : "",
     ],
     ["food", "אוכל", bullets(g.food)],
+    ["shop", "קניות", g.shop ? bullets(g.shop) : ""],
     [
       "kosher",
       d.chabad ? "כשר וחב״ד" : "כשר",
