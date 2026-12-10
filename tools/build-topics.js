@@ -303,8 +303,8 @@ ${tBlocks}
       return `<section class="g-sec" id="month-${i + 1}"><h2>תאילנד ב${m}</h2><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></section>`;
     })
     .join("");
-  const HOLIDAYS = [["פסח", [3, 4]], ["החופש הגדול", [7, 8]], ["סוכות", [9, 10]], ["חנוכה", [12]]];
-  const holidayBlocks = HOLIDAYS.map(([n, ms]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
+  const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8]], ["סוכות", [9, 10]], ["חנוכה", [12]]];
+  const holidayBlocks = HOLIDAYS.map(([n, ms, link]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${link ? `<p><a href="${link}">המדריך המלא: תאילנד ב${n}</a></p>` : ""}${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
   const wTable = `<table class="info-weather"><thead><tr><th scope="col">חודש</th>${W_REGIONS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>${info.months.map((m, i) => `<tr><th scope="row"><a href="#month-${i + 1}">${m}</a></th>${info.weather[i].map((v) => `<td>${W_LABELS[v]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const wToc = `<a href="#short">בקצרה</a><a href="#table">טבלה לפי חודש</a><a href="#holidays">לפי חגים</a>` + info.months.map((m, i) => `<a href="#month-${i + 1}">${m}</a>`).join("");
   const wBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
@@ -490,6 +490,36 @@ ${vsBlocks}`;
   }
 
   // כתבה: תאילנד בפעם הראשונה. מרכזת את מה שכבר במדריך: מסלולים לדוגמה, עונות, והשאלות הנפוצות מדף הבית.
+  // כתבה: תאילנד בפסח. הדירוג מגיע מטבלת מזג האוויר (info.weather, אפריל), והתאריכים לפי הלוח העברי.
+  const pesach = {
+    slug: "thailand-passover",
+    h1: "תאילנד בפסח",
+    title: "תאילנד בפסח 2027: לאן נוסעים, מזג האוויר וליל הסדר | RAZ TOURS",
+    description: "טסים לתאילנד בפסח? מזג האוויר באפריל בכל אזור, לאיזה צד של החוף כדאי לנסוע, ליל הסדר בבתי חב״ד בתאילנד, ומה חשוב לסגור מוקדם.",
+    tagline: "לאן נוסעים באפריל, ליל הסדר בבתי חב״ד, ומה סוגרים מוקדם",
+    image: "photos/destination-sam.jpg",
+  };
+  const APR = info.weather[3];
+  const pToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#seder">ליל הסדר</a><a href="#plan">איך מתכננים</a>`;
+  const pBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בשנת 2027 ערב פסח חל ביום רביעי, 21 באפריל, והחג מסתיים ביום רביעי, 28 באפריל.</li>
+<li>באפריל איי המפרץ (קוסמוי, קופנגן, קו טאו) מדורגים "${W_LABELS[APR[2]]}". חוף אנדמן (פוקט, קראבי) והצפון מדורגים "${W_LABELS[APR[1]]}".</li>
+<li>בתי חב״ד בתאילנד עורכים אירועי ליל סדר בכמה מוקדים ברחבי המדינה. נרשמים מראש.</li>
+<li>בחגים הביקוש גבוה, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
+</ul><p>רוצים מסלול לפסח? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בפסח</h2><div class="g-list">
+<div><h3>איי המפרץ: קוסמוי, קופנגן, קו טאו</h3><p>${attr(S.gulf[0])}. לכן אפריל הוא אחד החודשים הטובים לאיים האלה.</p><p>${regLinks("gulf")}</p></div>
+<div><h3>חוף אנדמן: פוקט, קראבי, קו פי פי, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}. אפריל הוא סוף העונה, ועדיין מתאים לימי חוף ושיט.</p><p>${regLinks("and")}</p></div>
+<div><h3>בנגקוק והצפון</h3><p>אפריל הוא מהחודשים החמים בשנה. מתכננים את הסיורים לשעות הבוקר ואחר הצהריים המאוחרות.</p><p>${regLinks("center")} · ${regLinks("north")}</p></div>
+</div><p><a href="/best-time-to-visit-thailand/#month-4">תאילנד באפריל: הדירוג המלא</a></p></section>
+<section class="g-sec" id="seder"><h2>ליל הסדר בתאילנד</h2><p class="g-lead">בתי חב״ד בתאילנד עורכים אירועי ליל סדר גדולים, בכמה מוקדים ברחבי המדינה. מגיעים אליהם אלפי ישראלים, ולכן נרשמים מראש.</p><p><a href="https://chabadthailand.co.il/shabbat/">להרשמה לשבתות וחגים באתר חב״ד תאילנד</a> · <a href="/kosher/">רשימת הכשר ובתי חב״ד לפי יעד</a></p><p>מי ששומר כשרות לאורך החג בונה את המסלול סביב היעדים שיש בהם בית חב״ד. ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</p></section>
+<section class="g-sec" id="plan"><h2>איך מתכננים טיול לתאילנד בפסח</h2><ul>
+<li>סוגרים טיסות ומלונות מוקדם, כי בחג הביקוש גבוה.</li>
+<li>בוחרים צד אחד של החוף. באפריל שני הצדדים מתאימים, ואיי המפרץ בשיא העונה שלהם.</li>
+<li>מחליטים איפה עושים את ליל הסדר, ובונים את המסלול כך שבערב החג תהיו ביעד שיש בו אירוע של חב״ד.</li>
+<li>לטיול משפחתי: ראו <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
+</ul></section>`;
+  urls.push(page(pesach, pBody, pToc));
   const first = {
     slug: "thailand-first-time",
     h1: "תאילנד בפעם הראשונה",
