@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb, heroStyle, picture, footer } = require("./related");
+const { related, breadcrumb, heroStyle, picture, footer, fixHeadings } = require("./related");
 
 const TOPICS = [
   {
@@ -86,7 +86,7 @@ ${head
 </html>
 `;
     fs.mkdirSync(path.join(root, t.slug), { recursive: true });
-    fs.writeFileSync(path.join(root, t.slug, "index.html"), html);
+    fs.writeFileSync(path.join(root, t.slug, "index.html"), fixHeadings(html));
     console.log("built", `/${t.slug}/`);
     return url;
   };

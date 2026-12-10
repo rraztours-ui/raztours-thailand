@@ -51,4 +51,16 @@ const heroStyle = (img) => `--hero: url('/${img}');${mobile(img) ? ` --hero-m: u
 const picture = (img, alt) =>
   img ? `<picture>${mobile(img) ? `<source media="(max-width: 760px)" srcset="/${mobile(img)}">` : ""}<img class="art-img" src="/${img}" alt="${String(alt).replace(/"/g, "&quot;")}" loading="lazy"></picture>` : "";
 
-module.exports = { PAGES, related, footer, breadcrumb, heroStyle, picture };
+// נגישות: כותרת h4 שבאה ישר אחרי h2 הופכת ל־h3, כדי שלא ידלגו על רמה (העיצוב של שתיהן זהה)
+const fixHeadings = (html) => {
+  let last = 1;
+  return html.replace(/<(\/?)h([1-6])\b/g, (m, close, n) => {
+    n = +n;
+    if (close) return n === 4 && last === 3.5 ? "</h3" : m;
+    if (n === 4 && (last === 2 || last === 3.5)) { last = 3.5; return "<h3"; }
+    last = n;
+    return m;
+  });
+};
+
+module.exports = { PAGES, related, footer, fixHeadings, breadcrumb, heroStyle, picture };
