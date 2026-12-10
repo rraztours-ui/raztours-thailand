@@ -20,9 +20,9 @@ function suggestHotel(destination, target) {
 }
 function ratingBadge(h) {
   if (!h.stars) return "";
-  return h.ratingSource
-    ? `<a class="hotel-rating" href="${esc(h.ratingSource)}" aria-label="מקור לדירוג ${esc(h.n)}">${hotelRating(h)}</a>`
-    : `<span class="hotel-rating pending">${hotelRating(h)}</span>`;
+  // הדירוג מוצג בלי קישור לאתר המלון או הרשת, כדי לא להוציא גולשים לאתרי הזמנה אחרים.
+  // מקור הדירוג נשמר בנתונים (ratingSource) לצורך בדיקה.
+  return `<span class="hotel-rating${h.ratingSource ? "" : " pending"}">${hotelRating(h)}</span>`;
 }
 function renderPlan() {
   const el = $("plan");
