@@ -51,11 +51,11 @@
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=lak#quiz">תכננו מסלול עם קאו לאק</a><a class="btn wa" href="https://wa.me/972505192599?text=%D7%A9%D7%9C%D7%95%D7%9D%20RAZ%20TOURS!%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%9B%D7%A0%D7%9F%20%D7%98%D7%99%D7%95%D7%9C%20%D7%9C%D7%A7%D7%90%D7%95%20%D7%9C%D7%90%D7%A7" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
     <script>
       /* הסרגל התחתון מוסתר כל עוד רואים את ההזמנה לבניית מסלול שבראש העמוד, כדי שלא יופיעו שני כפתורים זהים */
-      {
+      addEventListener("DOMContentLoaded", () => {
         const plan = document.querySelector(".g-plan"), dock = document.querySelector(".g-dock");
         if (plan && dock && "IntersectionObserver" in window)
           new IntersectionObserver(([e]) => dock.classList.toggle("is-hidden", e.isIntersecting)).observe(plan);
-      }
+      });
     </script>
     <footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />© 2026 RAZ TOURS. כל הזכויות שמורות. התמונות שייכות לבעליהן ומשמשות לפי הרישיון המצוין בכל תמונה. תמונות המלונות באדיבות המלונות, דרך מערכת SKY 360.<br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><a href="/">לעמוד הראשי של מדריך תאילנד</a><br /><b>מדריכי יעדים:</b> <a href="/bangkok/">בנגקוק</a> · <a href="/phuket/">פוקט</a> · <a href="/krabi/">קראבי</a> · <a href="/koh-phi-phi/">קו פי פי</a> · <a href="/koh-lanta/">קו לנטה</a> · <a href="/koh-samui/">קוסמוי</a> · <a href="/koh-phangan/">קופנגן</a> · <a href="/koh-tao/">קו טאו</a> · <a href="/koh-chang/">קו צ׳אנג</a> · <a href="/chiang-mai/">צ׳יאנג מאי</a> · <a href="/chiang-rai/">צ׳יאנג ראי</a> · <a href="/pattaya/">פטאיה</a> · <a href="/hua-hin/">הואה הין</a> · <a href="/koh-larn/">קו לאן</a> · <a href="/kanchanaburi/">קנצ׳נבורי</a> · <a href="/pai/">פאי</a> · <a href="/ubon-ratchathani/">אובון רצ׳תאני · איסן</a> · <a href="/udon-thani/">אודון תאני · איסן</a> · <a href="/ayutthaya/">איותאיה</a> · <a href="/khao-sok/">קאו סוק</a> · <a href="/khao-lak/">קאו לאק</a><br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>
   </body>

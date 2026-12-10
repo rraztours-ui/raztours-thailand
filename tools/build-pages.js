@@ -105,11 +105,11 @@ ${head
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">תכננו מסלול עם ${attr(g.name)}</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
     <script>
       /* הסרגל התחתון מוסתר כל עוד רואים את ההזמנה לבניית מסלול שבראש העמוד, כדי שלא יופיעו שני כפתורים זהים */
-      {
+      addEventListener("DOMContentLoaded", () => {
         const plan = document.querySelector(".g-plan"), dock = document.querySelector(".g-dock");
         if (plan && dock && "IntersectionObserver" in window)
           new IntersectionObserver(([e]) => dock.classList.toggle("is-hidden", e.isIntersecting)).observe(plan);
-      }
+      });
     </script>
     ${footer(GUIDE_LIST)}
   </body>
