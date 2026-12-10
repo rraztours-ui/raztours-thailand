@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb, footer } = require("./related");
+const { related, breadcrumb, footer, heroStyle } = require("./related");
 
 // משתמש באותה תבנית מטא ובאותם סגנונות כמו מדריכי היעד.
 module.exports = function buildInfo(root, site, head, escape, guideList) {
@@ -21,7 +21,7 @@ module.exports = function buildInfo(root, site, head, escape, guideList) {
   <link rel="stylesheet" href="/css/info.css?v=202612100900">
   <script type="application/ld+json">${JSON.stringify([{"@context":"https://schema.org","@type":"Article",headline:info.title,description:info.description,image:site+"/photos/hkt.jpg",inLanguage:"he",mainEntityOfPage:url,dateModified:new Date().toISOString().slice(0,10),publisher:{"@type":"TravelAgency",name:"RAZ TOURS",url:"https://www.raztours.co.il/",telephone:"+972505192599"}}, breadcrumb(site, url, "מידע שימושי לתאילנד")])}</script>
   </head><body><a class="skip-link" href="#guide">דלגו לתוכן</a>
-  <header class="g-hero" style="background-image:url('/photos/hkt.jpg')"><div class="g-top"><a class="g-back" href="/#info">למידע וטיפים במדריך</a></div><div class="g-hero-text"><h1>מידע שימושי לתאילנד</h1><p>${escape(info.description)}</p><span class="credit">חוף פאטונג, פוקט · Dvanderven · CC BY-SA 3.0</span></div></header>
+  <header class="g-hero" style="${heroStyle("photos/hkt.jpg")}"><div class="g-top"><a class="g-back" href="/#info">למידע וטיפים במדריך</a></div><div class="g-hero-text"><h1>מידע שימושי לתאילנד</h1><p>${escape(info.description)}</p><span class="credit">חוף פאטונג, פוקט · Dvanderven · CC BY-SA 3.0</span></div></header>
   <nav class="g-toc" aria-label="תוכן העמוד"><a href="#weather">מזג אוויר</a>${info.sections.map(([id,title])=>`<a href="#${id}">${escape(title)}</a>`).join("")}</nav>
   <main class="g-main" id="guide"><section class="g-sec" id="weather"><h2>מזג אוויר לפי חודש</h2><p>הדירוג הוא הערכה עונתית לתכנון. בדקו תחזית מקומית ותנאי ים לפני יציאה.</p><table class="info-weather"><thead><tr><th scope="col">חודש</th>${columns.map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>${table}</tbody></table><p><a href="https://tmd.go.th/en/climate/summarymonthly">נתוני השירות המטאורולוגי התאילנדי</a></p></section>${sections}${related("info")}</main>
   ${footer(guideList)}</body></html>`;
