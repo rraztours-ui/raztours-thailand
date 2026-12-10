@@ -1563,6 +1563,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Wyspa_Ko_Lan_L1Q-9A.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
+    },
+    "families": {
+      "Art in Paradise": {
+        "path": "images/guides/pattaya/art-in-paradise.jpg",
+        "height": 695,
+        "artist": "Art in Paradise Pattaya",
+        "license": "באישור המוזיאון",
+        "source": "",
+        "licenseUrl": ""
+      }
     }
   },
   "lak": {
