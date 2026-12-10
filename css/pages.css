@@ -2231,6 +2231,27 @@ body:has(.g-dock){padding-bottom:84px}
 body:has(.g-dock) .cookie-bar{bottom:92px}
 .g-dock{transition:opacity .2s,transform .2s}
 .g-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
+.g-food-photos {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+gap: 12px;
+margin-top: 14px;
+}
+.g-food-photos figure {
+margin: 0;
+}
+.g-food-photos img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 10;
+object-fit: cover;
+border-radius: var(--radius);
+}
+.g-food-photos figcaption {
+font-size: 0.85rem;
+opacity: 0.75;
+margin-top: 4px;
+}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);

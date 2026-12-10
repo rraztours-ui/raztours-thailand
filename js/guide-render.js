@@ -100,7 +100,7 @@ function guideContent(id) {
           })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div>${tourFigure(n)}<h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
         : "",
     ],
-    ["food", "מסעדות", bullets(g.food)],
+    ["food", "מסעדות", bullets(g.food) + (g.foodPhotos ? `<div class="g-food-photos">${g.foodPhotos.map((f) => `<figure><img src="/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" width="828" height="488"><figcaption>${esc(f.alt)}</figcaption></figure>`).join("")}</div>` : "")],
     ["shop", "קניות", g.shop ? bullets(g.shop) : ""],
     [
       "kosher",
