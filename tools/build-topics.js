@@ -6,6 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
 const { related, breadcrumb, heroStyle, picture, footer, fixHeadings, AGENCY } = require("./related");
+const topicFaq = require("./topic-faq");
 
 const TOPICS = [
   {
@@ -41,8 +42,14 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const { D, AREAS, GUIDE_SLUGS, IMG } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
+  const FAQ = topicFaq({ D, S: D.seasons, byId: Object.fromEntries(D.dest.map((d) => [d.id, d])) });
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
+    const faq = FAQ[t.slug];
+    if (faq) {
+      body += `<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${faq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+      if (toc) toc += `<a href="#faq">שאלות נפוצות</a>`;
+    }
     const jsonld = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -64,7 +71,7 @@ ${head
   .replaceAll("{{URL}}", url)
   .replace("{{IMAGE}}", `${site}/${t.image}`)
   .replace("{{OGTITLE}}", attr(t.title))}
-    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)])}</script>
+    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)].concat(faq ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []))}</script>
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
