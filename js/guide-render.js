@@ -63,7 +63,7 @@ function guideContent(id) {
     couples: `${nm} לזוגות`,
     trips: `טיולי יום מ${nm}`,
     tickets: `אטרקציות ב${nm}`,
-    food: `אוכל ב${nm}`,
+    food: `מסעדות ואוכל ב${nm}`,
     shop: `קניות ושווקים ב${nm}`,
     kosher: d.chabad ? `כשר וחב״ד ב${nm}` : `אוכל כשר ב${nm}`,
     plan: `מסלול מומלץ ב${nm}`,
@@ -100,7 +100,7 @@ function guideContent(id) {
           })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div>${tourFigure(n)}<h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
         : "",
     ],
-    ["food", "אוכל", bullets(g.food)],
+    ["food", "מסעדות", bullets(g.food)],
     ["shop", "קניות", g.shop ? bullets(g.shop) : ""],
     [
       "kosher",
