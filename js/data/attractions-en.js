@@ -55,7 +55,7 @@ const ATTR_EN = {
   "קופנגן": "Koh Phangan",
   "ריילי וחוף פרה נאנג": "Railay & Phra Nang Beach",
   "שייט ארבעת האיים": "4 Islands Tour",
-  "אאו נאנג": "Ao Nang",
+  "או נאנג": "Ao Nang",
   "מקדש מערת הנמר": "Tiger Cave Temple (Wat Tham Suea)",
   "הבריכה הירוקה והמעיינות החמים": "Emerald Pool & Hot Springs",
   "שייט שבעת האיים בשקיעה": "7 Islands Sunset Tour",
