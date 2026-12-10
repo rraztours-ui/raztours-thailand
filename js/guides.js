@@ -31,7 +31,7 @@ for (const destination of D.dest) {
             : destination.id === "bkk" && hotel.n === "Centara Grand"
               ? `<img src="photos/centara.jpg" alt="Centara Grand Bangkok" loading="lazy" width="180"><a href="https://commons.wikimedia.org/wiki/File:Centara_Grand_Hotel.jpg">צילום: Tee Meng, נחלת הכלל</a>`
               : "";
-          return `<article class="activity-card hotel-tile">${image}<h4 dir="auto">${esc(hotel.n)}</h4>${hotel.t && hotel.t !== "מלון" ? `<p>${esc(hotel.t)}</p>` : ""}${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">לחיפוש ולהזמנה ב־RAZ TOURS</a></article>`;
+          return `<article class="activity-card hotel-tile">${image}<h4 dir="auto">${esc(hotel.n)}</h4>${hotel.t && hotel.t !== "מלון" ? `<p>${esc(hotel.t)}</p>` : ""}${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">${hotelLinkText(hotel)}</a></article>`;
         })
         .join("") || "<p>עדיין אין מלונות ברשימה ליעד הזה.</p>"
     }</div></details>`,

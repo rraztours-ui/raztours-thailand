@@ -202,3 +202,8 @@ function hotelBookingUrl(hotel) {
     ? link
     : "https://www.raztours.co.il/hotels";
 }
+function hotelLinkText(hotel) {
+  return hotelBookingUrl(hotel) === "https://www.raztours.co.il/hotels"
+    ? "לחיפוש ולהזמנה ב־RAZ TOURS"
+    : "בחרו תאריכים לבדיקת מחיר והזמנה ב־RAZ TOURS";
+}
