@@ -98,7 +98,7 @@ ${head
     if (start < 0 || end < 0) throw new Error("section not found: " + t.section);
     let inner = index.slice(index.indexOf(">", start) + 1, end);
     inner = inner
-      .replace(/<h2>[\s\S]*?<\/h2\s*>/, "") // הכותרת עוברת ל־h1 של העמוד
+      .replace(/<h2>([\s\S]*?)<\/h2\s*>/, '<h2 class="sr-only">$1</h2>') // הכותרת מוצגת כ־h1 של העמוד, ונשארת מוסתרת לקוראי מסך כדי לשמור על סדר הכותרות
       .replace(/<div id="transfer-filter"><\/div><div id="transfer-destinations"><\/div\s*>/, "")
       .replace(homeAnchors, 'href="/#$1"');
     urls.push(page(t, `<section class="g-sec topic-body">${inner}</section>`));
@@ -359,8 +359,8 @@ ${monthBlocks}`;
     image: "photos/destination-pha.jpg",
   };
   const kSec = index.slice(index.indexOf('<section class="band" id="kosher"'));
-  const kCounts = [...kSec.matchAll(/<summary>([^<·]+?) · (\d+ מקומות|מקום אחד)<\/summary/g)].map((m) => [m[1].trim(), m[2]]);
-  const chabadList = (kSec.match(/<summary>בתי חב״ד בתאילנד<\/summary>[\s\S]*?(<ul>[\s\S]*?<\/ul>)/) || [])[1] || "";
+  const kCounts = [...kSec.matchAll(/<summary>(?:<h3[^>]*>)?([^<·]+?) · (\d+ מקומות|מקום אחד)(?:<\/h3>)?<\/summary/g)].map((m) => [m[1].trim(), m[2]]);
+  const chabadList = (kSec.match(/<summary>(?:<h3[^>]*>)?בתי חב״ד בתאילנד(?:<\/h3>)?<\/summary>[\s\S]*?(<ul>[\s\S]*?<\/ul>)/) || [])[1] || "";
   const byName = Object.fromEntries(D.dest.map((d) => [d.name, d]));
   const withKosher = kCounts.map(([n, c]) => ({ d: byName[n], c })).filter((x) => x.d && GUIDES[x.d.id]);
   const withIds = new Set(withKosher.map((x) => x.d.id));

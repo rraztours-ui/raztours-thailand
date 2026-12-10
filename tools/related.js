@@ -53,15 +53,17 @@ const heroStyle = (img) => `--hero: url('/${img}');${mobile(img) ? ` --hero-m: u
 const picture = (img, alt) =>
   img ? `<picture>${mobile(img) ? `<source media="(max-width: 760px)" srcset="/${mobile(img)}">` : ""}<img class="art-img" src="/${img}" alt="${String(alt).replace(/"/g, "&quot;")}" loading="lazy"></picture>` : "";
 
-// נגישות: כותרת h4 שבאה ישר אחרי h2 הופכת ל־h3, כדי שלא ידלגו על רמה (העיצוב של שתיהן זהה)
+// נגישות: כותרת לא מדלגת על רמה (למשל h4 ישר אחרי h1 הופכת ל־h2). העיצוב נשאר, כי ה־CSS מבוסס על מחלקות והקשר.
 const fixHeadings = (html) => {
-  let last = 1;
+  let last = 0;
+  const open = [];
   return html.replace(/<(\/?)h([1-6])\b/g, (m, close, n) => {
     n = +n;
-    if (close) return n === 4 && last === 3.5 ? "</h3" : m;
-    if (n === 4 && (last === 2 || last === 3.5)) { last = 3.5; return "<h3"; }
-    last = n;
-    return m;
+    if (close) return `</h${open.pop() || n}`;
+    const level = last && n > last + 1 ? last + 1 : n;
+    open.push(level);
+    last = level;
+    return `<h${level}`;
   });
 };
 

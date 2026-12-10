@@ -1545,3 +1545,7 @@ body {
 #activity-list:not(.filtering) details:not(.show-all) .tour-extra{display:none}
 .more-tours{display:flex;margin:14px auto 4px;min-height:44px;align-items:center;padding:10px 22px;border-radius:999px;border:2px solid #0d6151;background:#fff;color:#0d6151;font:700 15px Heebo,Arial,sans-serif;cursor:pointer}
 #activity-list.filtering .more-tours{display:none}
+
+/* כותרת בתוך summary (שם היעד ברשימת הכשר): נראית כמו טקסט ה־summary, משמשת רק לסדר הכותרות */
+summary .sum-h{display:inline;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0}
+summary .sum-h::before,summary .sum-h::after{content:none}
