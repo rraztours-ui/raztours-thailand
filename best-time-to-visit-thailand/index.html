@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.co.il https://www.facebook.com; frame-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.co.il https://www.facebook.com; frame-src 'self'; connect-src 'self' https://*.g.doubleclick.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <script src="/js/analytics.js?v=202612092130" async></script>
     <script src="/js/page.js?v=202612100930" defer></script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -23,9 +23,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0d6151" />
     <meta property="og:image" content="https://thailand.raztours.co.il/photos/phi.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/frank-ruhl-libre-hebrew.woff2" crossorigin />
+    <link rel="stylesheet" href="/css/fonts.css?v=202612101430" />
     <link rel="stylesheet" href="/css/guide.css?v=202612100010" />
     <link rel="stylesheet" href="/css/premium.css?v=202612100900" />
     <link rel="stylesheet" href="/css/destination.css?v=202612100915" />

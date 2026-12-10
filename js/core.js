@@ -34,8 +34,9 @@ function destinationImage(id, alt, sizes) {
   const src = img(id);
   if (!src) return "";
   const [width, height] = destinationImageSizes[id];
-  const mobile = src.replace(/\.jpg$/, "-m.jpg");
-  return `<picture class="destination-picture"><source media="(max-width: 760px)" srcset="${mobile} 640w" sizes="${sizes}"><img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy"></picture>`;
+  const mobile = src.replace(/\.jpg$/, "-m.jpg"), small = src.replace(/\.jpg$/, "-s.jpg");
+  // בטלפון: גרסה של 360 פיקסלים לכרטיסים קטנים, ו־640 לתמונות ברוחב מלא
+  return `<picture class="destination-picture"><source media="(max-width: 760px)" srcset="${small} 360w, ${mobile} 640w" sizes="${sizes}"><img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy"></picture>`;
 }
 const MONTHS = [
   "ינואר",

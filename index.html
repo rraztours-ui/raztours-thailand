@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.co.il https://www.facebook.com; frame-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.co.il https://www.facebook.com; frame-src 'self'; connect-src 'self' https://*.g.doubleclick.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <script src="/js/analytics.js?v=202612092130" async></script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -29,11 +29,9 @@
     <meta property="og:image" content="https://thailand.raztours.co.il/photos/hero-krabi.jpg" />
     <link rel="preload" as="image" href="photos/hero-krabi-m.jpg" media="(max-width: 760px)" fetchpriority="high" />
     <link rel="preload" as="image" href="photos/hero-krabi.jpg" media="(min-width: 761px)" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Secular+One&family=Heebo:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/frank-ruhl-libre-hebrew.woff2" crossorigin />
+    <link rel="stylesheet" href="/css/fonts.css?v=202612101430" />
     <link rel="stylesheet" href="css/guide.css?v=202612100010" />
     <link rel="stylesheet" href="css/premium.css?v=202612100900" />
     <link rel="stylesheet" href="css/route-card.css?v=202612082028" />
@@ -1040,7 +1038,7 @@
     <script src="js/data/attractions-en.js?v=202612101410"></script>
     <script src="js/data/tours.js?v=202612100050"></script>
     <script src="js/data/route-map.js?v=202612092320"></script>
-    <script src="js/core.js?v=202612092350"></script>
+    <script src="js/core.js?v=202612101440"></script>
     <script src="js/guide-render.js?v=202612100320"></script>
     <script src="js/quiz.js?v=202612091625"></script>
     <script src="js/picks.js?v=202612082028"></script>
@@ -1049,7 +1047,7 @@
     <script src="js/guides.js?v=202612100110"></script>
     <script src="js/route-card.js?v=202612090930"></script>
     <script src="js/areas.js?v=202612082028"></script>
-    <script src="js/guide-links.js?v=202612091903"></script>
+    <script src="js/guide-links.js?v=202612101440"></script>
     <script src="js/main.js?v=202612091605"></script>
     <script src="js/navigation.js?v=202612100900"></script>
     <script src="js/hero-logo.js?v=202612091610"></script>
