@@ -4,3 +4,14 @@
 .info-weather thead { background: #e6f4ed; color: #14352e; }
 
 .vs-table td, .vs-table th { vertical-align: top; text-align: start; padding: 8px 6px; }
+
+/* טבלת ההשוואה בטלפון: כל נושא הוא בלוק, ושני היעדים זה לצד זה עם שם היעד מעל כל תא */
+@media (max-width: 640px) {
+  .vs-table, .vs-table tbody { display: block; }
+  .vs-table thead { display: none; }
+  .vs-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; padding: 12px 0; border-bottom: 1px solid #dde7e3; }
+  .vs-table tr:last-child { border-bottom: 0; }
+  .vs-table th[scope="row"] { grid-column: 1 / -1; padding: 0 0 6px; font-size: 16px; font-weight: 800; background: none; border: 0; }
+  .vs-table td { padding: 0; border: 0; font-size: 15px; line-height: 1.5; background: none; }
+  .vs-table td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 700; color: #0d6151; margin-bottom: 2px; }
+}

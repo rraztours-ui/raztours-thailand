@@ -299,7 +299,7 @@ ${tBlocks}
   const holidayBlocks = HOLIDAYS.map(([n, ms]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
   const wTable = `<table class="info-weather"><thead><tr><th scope="col">חודש</th>${W_REGIONS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>${info.months.map((m, i) => `<tr><th scope="row"><a href="#month-${i + 1}">${m}</a></th>${info.weather[i].map((v) => `<td>${W_LABELS[v]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const wToc = `<a href="#short">בקצרה</a><a href="#table">טבלה לפי חודש</a><a href="#holidays">לפי חגים</a>` + info.months.map((m, i) => `<a href="#month-${i + 1}">${m}</a>`).join("");
-  const wBody = `<link rel="stylesheet" href="/css/info.css" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+  const wBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>בתאילנד העונה משתנה בין האזורים, ולכן כמעט בכל חודש יש אזור שמתאים לטיול.</li>
 <li>בוחרים את צד החוף לפי העונה: חוף אנדמן (פוקט, קראבי, קאו לאק) או איי המפרץ (קוסמוי, קופנגן, קו טאו).</li>
 <li>הדירוג כאן הוא הערכה עונתית לתכנון. לפני שסוגרים תאריכים בודקים תחזית עדכנית.</li>
@@ -405,12 +405,12 @@ ${monthBlocks}`;
     ["האזורים המרכזיים", (d) => ((AREAS[d.id] || {}).areas || []).map((x) => x.n).join(", ")],
     ["אוכל כשר", (d, g) => g.kosher],
   ];
-  const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${vsIds.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${vsIds.map((id) => `<td>${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${vsIds.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${vsIds.map((id) => `<td data-label="${attr(byId[id].name)}">${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const vsBlocks = vsIds.map((id) => {
     const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
     return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
   }).join("");
-  const vsBody = `<link rel="stylesheet" href="/css/info.css" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+  const vsBody = `<link rel="stylesheet" href="/css/info.css?v=202612100900" /><section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>שני האיים נמצאים בשני צידי החוף, ולכן העונה שלהם שונה. זה השיקול הראשון בבחירה.</li>
 <li>פוקט (חוף אנדמן): ${attr(S.and[0])}.</li>
 <li>קוסמוי (איי המפרץ): ${attr(S.gulf[0])}.</li>
