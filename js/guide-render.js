@@ -53,6 +53,21 @@ function guideContent(id) {
   const areas = AREAS[id];
   const paid = paidActivities[id] || [];
   const warning = `<p class="travel-warning">לפני הנסיעה בדקו את <a href="https://www.gov.il/he/pages/thailand1" target="_blank" rel="noopener noreferrer">אזהרת המסע העדכנית לתאילנד באתר המטה לביטחון לאומי</a>.</p>`;
+  const nm = d.name.split(" · ")[0];
+  // כותרות h2 עם שם היעד (לחיפוש בגוגל: "אטרקציות בקוסמוי", "טיולי יום מפוקט"). בתפריט העמוד נשארת הכותרת הקצרה.
+  const H2 = {
+    overview: `${nm} בקצרה`,
+    getting: `איך מגיעים ל${nm} ואיך מתניידים`,
+    see: `מה חובה לראות ב${nm}`,
+    families: `${nm} עם ילדים`,
+    couples: `${nm} לזוגות`,
+    trips: `טיולי יום מ${nm}`,
+    tickets: `אטרקציות ב${nm}`,
+    food: `אוכל ב${nm}`,
+    kosher: `כשר וחב״ד ב${nm}`,
+    plan: `מסלול מומלץ ב${nm}`,
+    tips: `טיפים ל${nm}`,
+  };
   const sections = [
     [
       "overview",
@@ -115,7 +130,7 @@ function guideContent(id) {
     toc: sections.map(([sid, t]) => `<a href="#${sid}">${esc(t)}</a>`).join(""),
     body:
       sections
-        .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(t)}</h2>${b}</section>`)
+        .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(H2[sid] || t)}</h2>${b}</section>`)
         .join("") +
       `<section class="g-sec g-cta"><h2>רוצים את ${esc(d.name)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
       <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,

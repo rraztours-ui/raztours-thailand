@@ -39,8 +39,22 @@ const guideFaq = (id) => {
   const qa = [];
   if (g.when && g.when.length) qa.push([`מתי כדאי לנסוע ל${n}?`, g.when.map(dot).join(" ")]);
   if (g.getting && g.getting.length) qa.push([`איך מגיעים ל${n} ואיך מתניידים?`, g.getting.map(([k, v]) => dot(`${k}: ${v}`)).join(" ")]);
-  qa.push([`כמה לילות מומלץ להישאר ב${n}?`, d.lo === d.hi ? `ההמלצה שלנו: ${d.lo} לילות.` : `ההמלצה שלנו: ${d.lo}–${d.hi} לילות, לפי קצב הטיול.`]);
+  if (d.hi > 0) qa.push([`כמה לילות מומלץ להישאר ב${n}?`, d.lo === d.hi ? `ההמלצה שלנו: ${d.lo} לילות.` : `ההמלצה שלנו: ${d.lo}–${d.hi} לילות, לפי קצב הטיול.`]);
   if (a && a.areas && a.areas.length) qa.push([`איפה כדאי לישון ב${n}?`, `${dot(a.intro)} האזורים המרכזיים: ${a.areas.map((x) => x.n).join(", ")}.`]);
+  const names = (arr) => (arr || []).map(([k]) => k).slice(0, 6).join(", ");
+  if (g.mustSee && g.mustSee.length) qa.push([`מה חובה לראות ב${n}?`, `${names(g.mustSee)}. הפירוט בפרק "מה חובה לראות" במדריך.`]);
+  const destNames = new Set(DATA.dest.map((o) => o.name.split(" · ")[0]));
+  const trips = (g.dayTrips || []).filter(([k]) => !destNames.has(k)); // בלי פריטים שהם בעצם "ליעד שכן"
+  if (trips.length) qa.push([`אילו טיולי יום אפשר לעשות מ${n}?`, `${names(trips)}.`]);
+  if (g.families && g.families.length) qa.push([`מה עושים ב${n} עם ילדים?`, `${names(g.families)}.`]);
+  // יעד שמופיע כטיול יום במדריך של יעד אחר: "אפשר להגיע ל־X בטיול יום?"
+  // רק יעדים שבאמת מגיעים אליהם בטיול יום מבסיס קבוע (ולא פריט "חזרה ליעד השכן")
+  const DAY_FROM = { ayu: ["bkk"], kan: ["bkk"], sok: ["lak"], kol: ["pty"], cri: ["cmi"] };
+  const from = (DAY_FROM[id] || []).map((o) => DATA.dest.find((x) => x.id === o)).filter((o) => o && GUIDES[o.id] && (GUIDES[o.id].dayTrips || []).some(([k]) => k.includes(n)));
+  if (from.length) {
+    const det = from.map((o) => { const t = GUIDES[o.id].dayTrips.find(([k]) => k.includes(n)); return `מ${o.name.split(" · ")[0]}: ${t[1]}`; });
+    qa.push([`אפשר להגיע ל${n} בטיול יום?`, `כן. ${det.map(dot).join(" ")}`]);
+  }
   if (g.kosher) qa.push([`יש אוכל כשר ב${n}?`, dot(g.kosher)]);
   return qa;
 };
