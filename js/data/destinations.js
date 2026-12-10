@@ -1665,7 +1665,7 @@ const D = {
       page: "https://commons.wikimedia.org/wiki/File:Pai_river%2C_north_of_Pai%2C_Mae_Hong_Son%2C_Thailand.jpg",
     },
     sok: {
-      caption: "אגם צ׳יו לאן, קאו סוק",
+      caption: "אגם צ׳או לאן, קאו סוק",
       artist: "Vyacheslav Argenberg",
       license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0",
