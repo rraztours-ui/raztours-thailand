@@ -1549,3 +1549,6 @@ body {
 /* כותרת בתוך summary (שם היעד ברשימת הכשר): נראית כמו טקסט ה־summary, משמשת רק לסדר הכותרות */
 summary .sum-h{display:inline;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0}
 summary .sum-h::before,summary .sum-h::after{content:none}
+
+/* חדשות תאילנד: תאריך ותגית מעל כל ידיעה */
+.news-meta { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; color: #0b7a75; }

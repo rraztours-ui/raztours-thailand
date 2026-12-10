@@ -1536,6 +1536,7 @@ line-height: 1.6;
 #activity-list.filtering .more-tours{display:none}
 summary .sum-h{display:inline;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0}
 summary .sum-h::before,summary .sum-h::after{content:none}
+.news-meta { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; color: #0b7a75; }
 :root {
 --gold: #d9b26f;
 --gold-2: #f3d9a4;
@@ -2131,7 +2132,8 @@ display: grid;
 grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 gap: 14px;
 }
-.g-list > div {
+.g-list > div,
+.g-list > article {
 padding: 16px 18px;
 border: 1px solid var(--line);
 border-radius: var(--radius);

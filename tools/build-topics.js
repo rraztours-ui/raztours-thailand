@@ -490,6 +490,21 @@ ${vsBlocks}`;
   }
 
   // כתבה: תאילנד בפעם הראשונה. מרכזת את מה שכבר במדריך: מסלולים לדוגמה, עונות, והשאלות הנפוצות מדף הבית.
+  // חדשות תאילנד למטיילים: הידיעות נמצאות ב־tools/news.js
+  const NEWS = require("./news");
+  const fmt = (d) => { const [y, m, dd] = d.split("-"); return `${+dd}.${+m}.${y}`; };
+  const news = {
+    slug: "thailand-news",
+    h1: "חדשות תאילנד למטיילים",
+    title: "חדשות תאילנד למטיילים: טיסות, מלונות חדשים וכניסה לתאילנד | RAZ TOURS",
+    description: "חדשות תאילנד למי שמתכנן טיול: טיסות חדשות מישראל, מלונות ומקומות שנפתחו, שינויים בכניסה לתאילנד ועדכונים מהיעדים. כל ידיעה עם תאריך ומקור.",
+    tagline: "טיסות, מלונות ומקומות חדשים, וכל מה שהשתנה בכניסה לתאילנד",
+    image: "photos/bkk.jpg",
+  };
+  const nBody = `<section class="g-sec" id="news"><h2 class="sr-only">הידיעות האחרונות</h2><p class="g-lead">ידיעות קצרות ומאומתות למי שמתכנן טיול לתאילנד. כל ידיעה עם תאריך ומקור, ועם קישור למדריך המתאים באתר.</p><div class="g-list">
+${NEWS.map((n) => `<article><p class="news-meta"><time datetime="${n.date}">${fmt(n.date)}</time> · ${attr(n.tag)}</p><h3>${attr(n.title)}</h3><p>${attr(n.text)}</p><p>${n.links.map(([t, h]) => `<a href="${h}">${attr(t)}</a>`).join(" · ")} · מקור: <a href="${n.source[1]}" target="_blank" rel="noopener">${attr(n.source[0])}</a></p></article>`).join("\n")}
+</div><p>רוצים לתכנן טיול? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  urls.push(page(news, nBody));
   // כתבה: תאילנד בפסח. הדירוג מגיע מטבלת מזג האוויר (info.weather, אפריל), והתאריכים לפי הלוח העברי.
   const pesach = {
     slug: "thailand-passover",
