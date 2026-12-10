@@ -2151,6 +2151,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Kanchanaburi,_death_railway_-_panoramio.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "שיט ברפסודה על הנהר": {
+      "path": "images/guides/kanchanaburi/bamboo-rafting.jpg",
+      "height": 667,
+      "artist": "Nagyman",
+      "license": "CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/nagy/2812747/",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
     }
   },
   "lan": {
@@ -2267,6 +2275,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Kayaking_in_Ao_Thalane_04.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "מקלט פילים": {
+      "path": "images/guides/krabi/elephant-sanctuary.jpg",
+      "height": 667,
+      "artist": "Capt' Gorgeous",
+      "license": "CC BY 2.0",
+      "source": "https://www.flickr.com/photos/ben_salter/49096710382/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     }
   },
   "udo": {
@@ -2277,6 +2293,16 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Rock_formation_in_Phu_Phra_Bat.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "phi": {
+    "צלילה ושנורקל": {
+      "path": "images/guides/koh-phi-phi/snorkeling.jpg",
+      "height": 667,
+      "artist": "eliduke",
+      "license": "CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/elisfanclub/2696469052/",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
     }
   }
 };
