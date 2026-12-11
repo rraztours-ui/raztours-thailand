@@ -143,7 +143,7 @@ ${head
     tagline: "היעדים, האזורים והאטרקציות שמתאימים למשפחות, ומתי כדאי לטוס",
     image: "photos/hkt.jpg",
   };
-  const kidIds = ["bkk", "hkt", "sam", "kbi", "cmi", "lak", "pha", "phi", "pty"].filter((id) => GUIDES[id] && GUIDE_SLUGS[id]);
+  const kidIds = ["bkk", "hkt", "sam", "kbi", "cmi", "lak", "pha", "phi", "pty", "hua"].filter((id) => GUIDES[id] && GUIDE_SLUGS[id]);
   const byId = Object.fromEntries(D.dest.map((d) => [d.id, d]));
   const isFam = (t) => /משפח/.test(t || "");
   const kidsToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#when">מתי לטוס</a><a href="#tips">טיפים</a>` + kidIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("");
