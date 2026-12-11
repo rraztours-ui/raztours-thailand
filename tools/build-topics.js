@@ -266,7 +266,8 @@ ${cBlocks}`;
           const from = night, to = night + x.n - 1;
           night += x.n;
           const how = k === 0 ? "טיסה מישראל לבנגקוק" : conn(r.ids[k - 1], x.id);
-          const ideas = (g.itinerary || []).slice(0, Math.min(3, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
+          const nextNames = r.ids.slice(k + 1).map((o) => ((byId[o] || {}).name || "").split(" · ")[0]).filter(Boolean); // לא להציע שייט ליעד שהמסלול ממילא ממשיך אליו
+          const ideas = (g.itinerary || []).filter(([, t]) => !nextNames.some((nm) => t.includes(nm.replace(/^קו /, "")) && /שייט/.test(t))).slice(0, Math.min(3, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
           return `<div><h4>${attr(d.name)} · ${x.n} לילות (לילות ${from}–${to})</h4>${how ? `<p><b>איך מגיעים:</b> ${attr(how)}</p>` : ""}${ideas ? `<ul>${ideas}</ul>` : ""}<p><a href="/${GUIDE_SLUGS[x.id]}/">למדריך ${attr(d.name)}</a></p></div>`;
         })
         .join("");
