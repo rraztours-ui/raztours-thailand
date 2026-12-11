@@ -76,16 +76,16 @@ function guideContent(id) {
       g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
         `<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`,
     ],
-    ["when", `מתי לטוס ל${d.name}`, bullets(g.when)],
+    ["when", `מתי לטוס ל${nm}`, bullets(g.when)],
     ["getting", "איך מגיעים ואיך מתניידים", list(g.getting)],
     [
       "areas",
-      `איפה לישון ב${d.name}`,
+      `איפה לישון ב${nm}`,
       areas
         ? `<p class="g-lead">${esc(areas.intro)}</p><div class="area-grid">${areas.areas.map((a) => `<article class="area-card"><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`).join("")}</div>`
         : "",
     ],
-    ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${d.name}`)],
+    ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`)],
     ["families", "למשפחות עם ילדים", list(g.families, photos.families)],
     ["couples", "לזוגות", list(g.couples, photos.couples)],
     ["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips)],
@@ -96,8 +96,8 @@ function guideContent(id) {
         ? ((rows) => {
             const top = typeof toursTop === "function" ? toursTop(id) : 4;
             if (rows.length <= top + 1) return `<div class="g-list">${rows.join("")}</div>`;
-            return `<div class="g-list">${rows.slice(0, top).join("")}</div><details class="g-more"><summary>כל האטרקציות ב${esc(d.name)} (${rows.length - top} נוספות)</summary><div class="g-list">${rows.slice(top).join("")}</div></details>`;
-          })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div>${tourFigure(n)}<h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${d.name}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(d.name)}: דברו עם הצוות שלנו</a></p>`
+            return `<div class="g-list">${rows.slice(0, top).join("")}</div><details class="g-more"><summary>כל האטרקציות ב${esc(nm)} (${rows.length - top} נוספות)</summary><div class="g-list">${rows.slice(top).join("")}</div></details>`;
+          })(((typeof TOURS !== "undefined" && TOURS[id]) || paid).map(([n, en, x]) => (TOURS[id] ? [n, en, x] : [n, attrEn(n), en])).map(([n, en, x]) => `<div>${tourFigure(n)}<h3>${esc(n)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(x)}</p></div>`)) + `<p><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח להזמין אטרקציות ב${nm}`)}" target="_blank" rel="noopener">להזמנת אטרקציות ב${esc(nm)}: דברו עם הצוות שלנו</a></p>`
         : "",
     ],
     ["food", "מסעדות", bullets(g.food) + (g.foodPhotos ? `<div class="g-food-photos">${g.foodPhotos.map((f) => `<figure><img src="/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" width="828" height="488"><figcaption>${esc(f.alt)}</figcaption></figure>`).join("")}</div>` : "") + (g.foodNav ? `<p class="g-food-nav"><b>${esc(g.foodNav.n)}: ניווט</b> <a class="btn ghost-dark" href="https://waze.com/ul?q=${encodeURIComponent(g.foodNav.q)}&navigate=yes" target="_blank" rel="noopener">Waze</a> <a class="btn ghost-dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.foodNav.q)}" target="_blank" rel="noopener">Google Maps</a>${g.foodNav.site ? ` <a class="btn ghost-dark" href="${esc(g.foodNav.site)}" target="_blank" rel="noopener">לאתר המסעדה</a>` : ""}</p>` : "")],
@@ -109,9 +109,9 @@ function guideContent(id) {
     ],
     [
       "hotels",
-      `מלונות מומלצים ב${d.name}`,
+      `מלונות מומלצים ב${nm}`,
       d.hotels.length
-        ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(d.name)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}<a href="${esc(hotelBookingUrl(h))}">${hotelLinkText(h)}</a></article>`).join("")}</div>`
+        ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(nm)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}<a href="${esc(hotelBookingUrl(h))}">${hotelLinkText(h)}</a></article>`).join("")}</div>`
         : "",
     ],
     ["plan", "מסלול מומלץ", list(g.itinerary)],
@@ -134,7 +134,7 @@ function guideContent(id) {
       sections
         .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(H2[sid] || t)}</h2>${b}</section>`)
         .join("") +
-      `<section class="g-sec g-cta"><h2>רוצים את ${esc(d.name)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
+      `<section class="g-sec g-cta"><h2>רוצים את ${esc(nm)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
       <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
   };
 }

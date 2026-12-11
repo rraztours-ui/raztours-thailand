@@ -80,7 +80,7 @@ for (const id of Object.keys(GUIDES)) {
   const url = `${SITE}/${slug}/`;
   urls.push(url);
   const faq = guideFaq(id);
-  const faqHtml = `<section class="g-sec" id="faq"><h2>שאלות נפוצות על ${attr(g.name)}</h2><div class="g-list">${faq.map(([q, t]) => `<div><h3>${attr(q)}</h3><p>${attr(t)}</p></div>`).join("")}</div></section>`;
+  const faqHtml = `<section class="g-sec" id="faq"><h2>שאלות נפוצות על ${attr(g.name.split(" · ")[0])}</h2><div class="g-list">${faq.map(([q, t]) => `<div><h3>${attr(q)}</h3><p>${attr(t)}</p></div>`).join("")}</div></section>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, t]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: t } })) };
   const jsonld = {
     "@context": "https://schema.org",
