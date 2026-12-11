@@ -78,7 +78,7 @@ const ATTR_EN = {
   "תצפית פי פי": "Phi Phi Viewpoint",
   "פילה לגון": "Pileh Lagoon",
   "אי במבו": "Bamboo Island",
-  "חוף לו דלום": "Loh Dalum Beach",
+  "חוף לו דאלום": "Loh Dalum Beach",
   "חוף לונג ביץ׳": "Long Beach",
   "חוף הקופים": "Monkey Beach",
   "ואט פרה טאט דוי סוטפ": "Wat Phra That Doi Suthep",

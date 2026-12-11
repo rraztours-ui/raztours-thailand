@@ -406,7 +406,7 @@ const GUIDES = {
       ["תצפית פי פי", "טיפוס קצר לנוף על שני המפרצים. מומלץ בשקיעה."],
       ["פילה לגון", "לגונה סגורה בין צוקים, עם מים טורקיזיים."],
       ["אי במבו", "חוף לבן ושנורקל."],
-      ["חוף לו דלום", "חוף המסיבות של טונסאי, עם מופעי אש בלילה."],
+      ["חוף לו דאלום", "חוף המסיבות של טונסאי, עם מופעי אש בלילה."],
     ],
     families: [
       ["חוף לונג ביץ׳", "מים רגועים יחסית."],
@@ -1469,7 +1469,7 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Ko_Mai_Phai_and_Koh_Yung.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "חוף לו דלום": {
+      "חוף לו דאלום": {
         "path": "images/guides/koh-phi-phi/loh-dalum.jpg",
         "height": 750,
         "artist": "Christophe95",
