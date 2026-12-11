@@ -166,7 +166,7 @@ const ATTR_EN = {
   "חוף טיין": "Tien Beach",
   "חוף נואל": "Nual Beach",
   "פטאיה": "Pattaya",
-  "גשר נהר הקוואי": "Bridge on the River Kwai",
+  "הגשר על נהר הקוואי": "Bridge on the River Kwai",
   "מפלי אראוואן": "Erawan Falls",
   "נהר הקוואי": "River Kwai",
   "בית הקברות של בעלות הברית": "Kanchanaburi War Cemetery",
