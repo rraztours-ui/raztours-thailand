@@ -67,6 +67,9 @@ const guideFaq = (id) => {
     const det = from.map((o) => { const t = GUIDES[o.id].dayTrips.find(([k]) => k.includes(n)); return `מ${o.name.split(" · ")[0]}: ${t[1]}`; });
     qa.push([`אפשר להגיע ל${n} בטיול יום?`, `כן. ${det.map(dot).join(" ")}`]);
   }
+  const rest = (g.food || []).filter((t) => /מסעד/.test(t) && /[A-Za-z]/.test(t));
+  if (rest.length) qa.push([`אילו מסעדות מומלצות ב${n}?`, rest.map((t) => dot(t.replace(/^⭐\s*/, ""))).join(" ")]);
+  if (g.shop && g.shop.length) qa.push([`איפה עושים קניות ב${n}?`, g.shop.map(dot).join(" ")]);
   if (g.kosher) qa.push([`יש אוכל כשר ב${n}?`, dot(g.kosher)]);
   return qa;
 };
