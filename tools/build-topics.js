@@ -400,7 +400,7 @@ ${monthBlocks}`;
     ["עונה מומלצת", (d, g) => fact(g, "עונה מומלצת")],
     ["עונת גשמים", (d, g) => fact(g, "עונת גשמים")],
     ["כמה לילות", (d) => `${d.lo}–${d.hi} לילות`],
-    ["איך מגיעים", (d) => D.conn[d.id] || (d.id === "pha" ? "מעבורת מקוסמוי" : "")],
+    ["איך מגיעים", (d) => (d.id === "hkt" ? "טיסה ישירה מישראל, או טיסת פנים מבנגקוק" : D.conn[d.id]) || (d.id === "pha" ? "מעבורת מקוסמוי" : "")],
     ["לאן ממשיכים משם", (d) => Object.keys(D.conn).filter((k) => k.split("-").includes(d.id) && k.includes("-")).map((k) => byId[k.split("-").find((x) => x !== d.id)]).concat(d.id === "sam" ? [byId.tao] : []).filter(Boolean).map((x) => x.name).join(", ")],
     ["למי מתאים", (d) => d.aud],
     ["האזורים המרכזיים", (d) => ((AREAS[d.id] || {}).areas || []).map((x) => x.n).join(", ")],
