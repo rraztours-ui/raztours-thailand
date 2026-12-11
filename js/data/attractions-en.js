@@ -66,7 +66,7 @@ const ATTR_EN = {
   "מסיבת הירח המלא בהאד רין": "Full Moon Party, Haad Rin",
   "מסיבת חצי הירח": "Half Moon Party",
   "מסיבת הג׳ונגל": "Jungle Experience Party",
-  "חוף בוטל ביץ׳": "Bottle Beach",
+  "בוטל ביץ׳ (האד קואט)": "Bottle Beach",
   "קו מה": "Koh Ma",
   "שוק הלילה בתונג סאלה": "Thong Sala Night Market",
   "תצפית דומסילה": "Domesila Viewpoint",
