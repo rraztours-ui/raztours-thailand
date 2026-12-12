@@ -20,6 +20,12 @@
     if (typeof renderPicksBar === "function") setTimeout(renderPicksBar);
     base();
     saveState();
+    /* כפתורי הוואטסאפ הכלליים בעמוד: כשיש מסלול הם שולחים אותו, וכשאין חוזרים להודעה הרגילה */
+    const generalWa = [...document.querySelectorAll('a.btn.wa[href^="https://wa.me/"]:not(#rc-send):not(#plan-wa)')];
+    generalWa.forEach((a) => {
+      a.dataset.plainHref ||= a.href;
+      a.href = a.dataset.plainHref;
+    });
     if (!plan.length) return;
     if (!options.length && once("rt_start")) track("route_start", { route_type: "custom" });
     const el = $("plan");
@@ -46,6 +52,7 @@
     const syncSend = () => {
       send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`;
       if ($("plan-wa")) $("plan-wa").href = send.href;
+      generalWa.forEach((a) => (a.href = send.href));
     };
     renderTripDetails(syncSend);
     syncSend();
