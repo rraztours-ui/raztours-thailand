@@ -1997,6 +1997,13 @@ background-position: center calc(50% + var(--py, 0px));
 background-position: left calc(50% + var(--py, 0px));
 }
 }
+.home-news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.home-news article { padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid #d4e8df; }
+.home-news h3 { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.35; color: #0b4f3c; }
+.home-news p { margin: 0 0 8px; }
+.home-news .news-links { margin: 0; font-size: 0.9rem; }
+.home-news-all { margin: 20px 0 0; }
+@media (max-width: 760px) { .home-news { grid-template-columns: 1fr; } }
 .guide-articles-title { margin: 26px 0 10px; }
 .guide-articles { display: flex; flex-wrap: wrap; gap: 8px; }
 .guide-articles a { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid #d4e8df; color: #0b4f3c; font-weight: 600; text-decoration: none; }
@@ -2312,6 +2319,9 @@ background-image: var(--cover);
 #guides {
 --cover: url("../photos/destination-sam.jpg");
 }
+#news {
+--cover: url("../photos/bkk.jpg");
+}
 #dest {
 --cover: url("../photos/hkt.jpg");
 }
@@ -2491,6 +2501,7 @@ background-image: url("../photos/hero-krabi-m.jpg");
 .destination-picture { display: contents; }
 @media (max-width: 760px) {
 #guides { --cover: url("../photos/destination-sam-m.jpg"); }
+#news { --cover: url("../photos/bkk-m.jpg"); }
 #dest { --cover: url("../photos/hkt-m.jpg"); }
 #transfers { --cover: url("../photos/destination-kbi-m.jpg"); }
 #info { --cover: url("../photos/destination-cmi-m.jpg"); }

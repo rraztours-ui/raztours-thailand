@@ -66,7 +66,20 @@ const homeJs = HOME_JS.map((f) => `/* ${f} */\n${fs.readFileSync(path.join(ROOT,
 fs.writeFileSync(path.join(ROOT, "js", "home.bundle.js"), homeJs);
 const homeVer = require("crypto").createHash("md5").update(homeJs).digest("hex").slice(0, 10);
 const indexFile = path.join(ROOT, "index.html");
-fs.writeFileSync(indexFile, fs.readFileSync(indexFile, "utf8").replace(/\/js\/home\.bundle\.js\?v=\w+/, `/js/home.bundle.js?v=${homeVer}`));
+// לשונית "חדשות" בעמוד הראשי: הידיעות האחרונות מתוך tools/news.js. העמוד המלא נבנה ב־build-topics.js
+const HOME_NEWS = 4;
+const newsDate = (d) => { const [y, m, dd] = d.split("-"); return `${+dd}.${+m}.${y}`; };
+const homeNews = require("./news")
+  .slice(0, HOME_NEWS)
+  .map((n) => `<article><p class="news-meta"><time datetime="${n.date}">${newsDate(n.date)}</time> · ${attr(n.tag)}</p><h3>${attr(n.title)}</h3><p>${attr(n.text)}</p><p class="news-links">${n.links.map(([t, h]) => `<a href="${h}">${attr(t)}</a>`).join(" · ")} · מקור: <a href="${n.source[1]}" target="_blank" rel="noopener">${attr(n.source[0])}</a></p></article>`)
+  .join("\n");
+fs.writeFileSync(
+  indexFile,
+  fs
+    .readFileSync(indexFile, "utf8")
+    .replace(/\/js\/home\.bundle\.js\?v=\w+/, `/js/home.bundle.js?v=${homeVer}`)
+    .replace(/<!--news:start-->[\s\S]*?<!--news:end-->/, () => `<!--news:start-->\n${homeNews}\n<!--news:end-->`),
+);
 const head = fs
   .readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8")
   .replace(/(\s*<link rel="stylesheet" href="\/css\/(?:fonts|guide|premium|destination|vivid)\.css[^"]*" \/>)+/, `\n    <link rel="stylesheet" href="/css/pages.css?v=${bundleVer}" />`);
