@@ -86,6 +86,7 @@ ${head
         <p>${attr(t.tagline)}</p>
       </div>
     </header>
+    ${t.plan ? `<aside class="g-plan" aria-label="תכנון מסלול"><p><b>${attr(t.plan)}</b> עונים על 7 שאלות קצרות ומקבלים מסלול מותאם.</p><a class="btn hot" href="/#quiz">בנו מסלול לתאילנד</a></aside>` : ""}
     ${toc ? `<nav class="g-toc" aria-label="תוכן העמוד">${toc}</nav>` : ""}
     <main class="g-main" id="guide" tabindex="-1">${body}${related(t.slug)}</main>
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">תכננו מסלול לתאילנד</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
@@ -120,6 +121,7 @@ ${head
     description: "איפה כדאי לישון בבנגקוק, בפוקט, בקוסמוי, בקראבי ובשאר היעדים בתאילנד: מה יש בכל אזור ולמי הוא מתאים, עם קישור למדריך המלא של כל יעד.",
     tagline: "האזורים המומלצים בכל יעד, ולמי כל אחד מתאים",
     image: "photos/hkt.jpg",
+    plan: "בוחרים איפה לישון? נבנה לכם את כל המסלול.",
   };
   const withAreas = D.dest.filter((d) => AREAS[d.id] && GUIDE_SLUGS[d.id]);
   const toc = withAreas.map((d) => `<a href="#${GUIDE_SLUGS[d.id]}">${attr(d.name)}</a>`).join("");
