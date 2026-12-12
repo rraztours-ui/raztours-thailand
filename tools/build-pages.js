@@ -68,10 +68,11 @@ const homeVer = require("crypto").createHash("md5").update(homeJs).digest("hex")
 const indexFile = path.join(ROOT, "index.html");
 // לשונית "חדשות" בעמוד הראשי: הידיעות האחרונות מתוך tools/news.js. העמוד המלא נבנה ב־build-topics.js
 const HOME_NEWS = 4;
-const newsDate = (d) => { const [y, m, dd] = d.split("-"); return `${+dd}.${+m}.${y}`; };
+const newsCard = require("./news-card");
+const { IMG: NEWS_IMG } = vm.runInContext("({ IMG })", ctx);
 const homeNews = require("./news")
   .slice(0, HOME_NEWS)
-  .map((n) => `<article><p class="news-meta"><time datetime="${n.date}">${newsDate(n.date)}</time> · ${attr(n.tag)}</p><h3>${attr(n.title)}</h3><p>${attr(n.text)}</p><p class="news-links">${n.links.map(([t, h]) => `<a href="${h}">${attr(t)}</a>`).join(" · ")} · מקור: <a href="${n.source[1]}" target="_blank" rel="noopener">${attr(n.source[0])}</a></p></article>`)
+  .map((n) => newsCard(n, attr, NEWS_IMG, GUIDE_SLUGS))
   .join("\n");
 fs.writeFileSync(
   indexFile,
