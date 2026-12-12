@@ -5256,7 +5256,7 @@ const Q = [
   { q: "מה הכי חשוב לכם?", o: ["חופים", "טבע", "חיי לילה", "שופינג", "שקט", "תרבות"], multi: true },
   { q: "איך תרצו לטייל?", o: ["עיר ובסיס חוף אחד", "כמה יעדים, לגלות כמה שיותר"] },
   { q: "חשוב לכם להיות ליד בית חב״ד?", o: ["כן, בכל יעד", "לפחות ביעד אחד", "לא צריך"] },
-  { q: "מה התקציב המשוער לכל הנוסעים?", budget: true },
+  { q: "מה התקציב המשוער לאדם, כולל טיסות?", budget: true },
 ];
 const NIGHTS = [9, 12, 17, 23];
 const GOOD = {
@@ -5287,11 +5287,12 @@ let step = 0,
 
 /* טווחי תקציב: התווית נשלחת בהודעה, והמספר משמש רק להתאמת רמת המלון */
 const BUDGETS = [
-  ["עד 15,000 ₪", 12000],
-  ["15,000 עד 30,000 ₪", 22000],
-  ["30,000 עד 45,000 ₪", 37000],
-  ["45,000 עד 60,000 ₪", 52000],
-  ["מעל 60,000 ₪", 75000],
+  ["עד 5,000 ₪", 4500],
+  ["5,000 עד 7,000 ₪", 6000],
+  ["7,000 עד 9,000 ₪", 8000],
+  ["9,000 עד 12,000 ₪", 10500],
+  ["12,000 עד 15,000 ₪", 13500],
+  ["מעל 15,000 ₪", 18000],
   ["עוד לא יודעים", -1],
 ];
 let budgetPick = null;
@@ -5336,7 +5337,7 @@ const routeCode = (() => {
 })();
 
 /* שמירת התשובות והמסלול עד סגירת הלשונית, כדי שחזרה מוואטסאפ לא תמחק אותם */
-const STATE_KEY = "rt_state_v1";
+const STATE_KEY = "rt_state_v2";
 let savedHotels = [];
 function saveState() {
   try {
@@ -5938,7 +5939,9 @@ function connLabel(a, b) {
 }
 const chosenHotels = new Map(savedHotels);
 const hotelRating = (h) => `${h.stars} כוכבים`;
-const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
+// התקציב נבחר לאדם: מכפילים במספר הנוסעים כדי לקבל תקציב לכל הקבוצה
+const budgetPax = () => Math.max(1, (travelers?.adults || 2) + (travelers?.children || 0));
+const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * budgetPax() * 0.35) / total) : null);
 function suggestHotel(destination, target) {
   const tier = target < 300 ? 3 : target < 650 ? 4 : 5;
   const level = (h) => h.stars || h.tier;
@@ -6123,7 +6126,7 @@ function tripDetailLines() {
   if (A[2] != null) L.push(`חודש: ${MONTHS[A[2]]}`);
   if (A[3]?.length) L.push(`חשוב לנו: ${A[3].map((i) => Q[3].o[i]).join(", ")}`);
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
-  if (budgetPick != null) L.push(`תקציב לכל הנוסעים: ${BUDGETS[budgetPick][0]}`);
+  if (budgetPick != null) L.push(`תקציב לאדם (כולל טיסות): ${BUDGETS[budgetPick][0]}`);
   if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
   return L;
 }
@@ -6487,7 +6490,7 @@ function renderTripDetails(onChange) {
     <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
-    <p class="rc-d-q">תקציב משוער לכל הנוסעים</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
     travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };

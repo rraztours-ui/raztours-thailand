@@ -122,7 +122,7 @@ function renderTripDetails(onChange) {
     <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
-    <p class="rc-d-q">תקציב משוער לכל הנוסעים</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
     travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };

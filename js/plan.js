@@ -10,7 +10,9 @@ function connLabel(a, b) {
 }
 const chosenHotels = new Map(savedHotels);
 const hotelRating = (h) => `${h.stars} כוכבים`;
-const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * 0.35) / total) : null);
+// התקציב נבחר לאדם: מכפילים במספר הנוסעים כדי לקבל תקציב לכל הקבוצה
+const budgetPax = () => Math.max(1, (travelers?.adults || 2) + (travelers?.children || 0));
+const lodgingTarget = (total) => (A[6] > 0 && total > 0 ? Math.floor((A[6] * budgetPax() * 0.35) / total) : null);
 function suggestHotel(destination, target) {
   const tier = target < 300 ? 3 : target < 650 ? 4 : 5;
   const level = (h) => h.stars || h.tier;
@@ -195,7 +197,7 @@ function tripDetailLines() {
   if (A[2] != null) L.push(`חודש: ${MONTHS[A[2]]}`);
   if (A[3]?.length) L.push(`חשוב לנו: ${A[3].map((i) => Q[3].o[i]).join(", ")}`);
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
-  if (budgetPick != null) L.push(`תקציב לכל הנוסעים: ${BUDGETS[budgetPick][0]}`);
+  if (budgetPick != null) L.push(`תקציב לאדם (כולל טיסות): ${BUDGETS[budgetPick][0]}`);
   if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
   return L;
 }
