@@ -53,7 +53,7 @@ const MONTHS = [
   "דצמבר",
 ];
 const Q = [
-  { q: "מי נוסע?", o: ["זוג", "משפחה", "חברים", "לבד"] },
+  { q: "מי נוסע?", o: ["זוג", "משפחה", "חברים", "לבד", "כמה משפחות יחד"] },
   { q: "כמה לילות יש לכם?", o: ["7–10", "11–14", "15–21", "22 ומעלה"] },
   { q: "באיזה חודש יוצאים?", o: MONTHS },
   { q: "מה הכי חשוב לכם?", o: ["חופים", "טבע", "חיי לילה", "שופינג", "שקט", "תרבות"], multi: true },
@@ -79,6 +79,7 @@ const BAD = {
 const A = Array(Q.length).fill(null);
 const SCOPES = ["חבילה מלאה: טיסות ובתי מלון", "רק בתי מלון"];
 let tripScope = null;
+let tripNotes = "";
 let travelers = null,
   tripDates = null;
 const tripNights = () => tripDates?.nights ?? NIGHTS[A[1] ?? 1];
@@ -152,6 +153,7 @@ function saveState() {
         travelers,
         tripDates,
         tripScope,
+        tripNotes,
         budgetPick,
         plan,
         options,
@@ -170,6 +172,7 @@ try {
     travelers = s.travelers || null;
     tripDates = s.tripDates || null;
     tripScope = s.tripScope ?? null;
+    tripNotes = typeof s.tripNotes === "string" ? s.tripNotes : "";
     budgetPick = s.budgetPick ?? null;
     plan = (Array.isArray(s.plan) ? s.plan : []).filter((x) => x && byId[x.id]);
     options = plan.length && Array.isArray(s.options) ? s.options.filter((o) => o && Array.isArray(o.ids) && o.ids.every((id) => byId[id])) : [];

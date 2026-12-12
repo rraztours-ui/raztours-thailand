@@ -188,8 +188,9 @@ function tripDetailLines() {
   if (A[0] != null) L.push(`מי נוסע: ${Q[0].o[A[0]]}`);
   if (travelers)
     L.push(
-      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? `, ${travelers.children} ילדים` : ""}`,
+      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? (travelers.children === 1 ? ", ילד אחד עד גיל 12" : `, ${travelers.children} ילדים עד גיל 12`) : ""}`,
     );
+  if (travelers?.rooms) L.push(`חדרים: ${travelers.rooms}`);
   if (tripDates)
     L.push(
       `תאריכים בתאילנד: ${tripDates.arrival.split("-").reverse().join("/")} עד ${tripDates.departure.split("-").reverse().join("/")}`,
@@ -199,6 +200,7 @@ function tripDetailLines() {
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
   if (budgetPick != null) L.push(`תקציב לאדם (כולל טיסות): ${BUDGETS[budgetPick][0]}`);
   if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
+  if (tripNotes) L.push(`חשוב לנו לדעת: ${tripNotes}`);
   return L;
 }
 

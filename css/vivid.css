@@ -329,3 +329,8 @@ a.phone::before,
     border: 1px solid var(--line);
   }
 }
+
+/* שאלון: שדה הערות חופשי */
+.trip-notes{display:block;margin-top:14px;font-weight:700}
+.trip-notes span{display:block;font-weight:400;font-size:13px;opacity:.8;margin:2px 0 6px}
+.trip-notes textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgb(11 58 74 / 25%);padding:10px;font:inherit;font-weight:400;resize:vertical}

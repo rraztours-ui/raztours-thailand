@@ -5250,7 +5250,7 @@ const MONTHS = [
   "דצמבר",
 ];
 const Q = [
-  { q: "מי נוסע?", o: ["זוג", "משפחה", "חברים", "לבד"] },
+  { q: "מי נוסע?", o: ["זוג", "משפחה", "חברים", "לבד", "כמה משפחות יחד"] },
   { q: "כמה לילות יש לכם?", o: ["7–10", "11–14", "15–21", "22 ומעלה"] },
   { q: "באיזה חודש יוצאים?", o: MONTHS },
   { q: "מה הכי חשוב לכם?", o: ["חופים", "טבע", "חיי לילה", "שופינג", "שקט", "תרבות"], multi: true },
@@ -5276,6 +5276,7 @@ const BAD = {
 const A = Array(Q.length).fill(null);
 const SCOPES = ["חבילה מלאה: טיסות ובתי מלון", "רק בתי מלון"];
 let tripScope = null;
+let tripNotes = "";
 let travelers = null,
   tripDates = null;
 const tripNights = () => tripDates?.nights ?? NIGHTS[A[1] ?? 1];
@@ -5349,6 +5350,7 @@ function saveState() {
         travelers,
         tripDates,
         tripScope,
+        tripNotes,
         budgetPick,
         plan,
         options,
@@ -5367,6 +5369,7 @@ try {
     travelers = s.travelers || null;
     tripDates = s.tripDates || null;
     tripScope = s.tripScope ?? null;
+    tripNotes = typeof s.tripNotes === "string" ? s.tripNotes : "";
     budgetPick = s.budgetPick ?? null;
     plan = (Array.isArray(s.plan) ? s.plan : []).filter((x) => x && byId[x.id]);
     options = plan.length && Array.isArray(s.options) ? s.options.filter((o) => o && Array.isArray(o.ids) && o.ids.every((id) => byId[id])) : [];
@@ -5563,16 +5566,16 @@ function renderQ() {
     a = A[step];
   let body;
   if (q.budget) {
-    body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div>`;
+    body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div><label class="trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="trip-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>`;
   } else {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
-    const group = travelers ?? { adults: "", children: "0" };
-    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים <input type="number" id="children" min="0" max="30" required value="${group.children}"></label></div>`;
+    const group = travelers ?? { adults: "", children: "0", rooms: "" };
+    body += `<div class="trip-fields"><label>מבוגרים (מגיל 12) <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים (עד גיל 12) <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><label>כמה חדרים? <input type="number" id="rooms" min="1" max="40" placeholder="לא חובה" value="${group.rooms ?? ""}"></label></div>`;
   }
   if (step === 1)
-    body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
+    body += `<details class="trip-date-choice" open><summary>כבר יש לכם תאריכים? הזינו אותם כאן</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
   const last = step === Q.length - 1;
   $("qbox").innerHTML =
     `<div class="prog">${Q.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
@@ -5642,9 +5645,11 @@ $("qbox").addEventListener("click", (e) => {
         return;
       }
       if (![$("adults"), $("children")].every((field) => field.reportValidity())) return;
+      const rooms = $("rooms").valueAsNumber;
       travelers = {
         adults: $("adults").valueAsNumber,
         children: $("children").valueAsNumber,
+        rooms: rooms >= 1 ? rooms : null,
       };
     }
     if (step === 1) {
@@ -5670,6 +5675,7 @@ $("qbox").addEventListener("click", (e) => {
       }
     }
     if (q.budget) {
+      tripNotes = ($("trip-notes")?.value || "").trim();
       if (budgetPick === null) {
         quizError("בחרו טווח תקציב.");
         return;
@@ -5716,9 +5722,9 @@ function score(ids) {
     if (d.id !== "bkk") {
       s += d.tags.filter((t) => want.includes(t)).length * 3 + season(d, m) * 2;
     }
-    if (party === 1 && ["phi", "tao", "pha"].includes(d.id)) s -= 4;
+    if ((party === 1 || party === 4) && ["phi", "tao", "pha"].includes(d.id)) s -= 4;
     if ((party === 0 || party === 2 || party === 3) && ["phi", "pha", "tao"].includes(d.id)) s += 1;
-    if (party === 1 && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
+    if ((party === 1 || party === 4) && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
   }
   if (ch === 0 && stops.some((d) => !d.chabad)) s -= 100;
   const minN = stops.reduce((t, d) => t + d.lo, 0);
@@ -5785,6 +5791,7 @@ $("qbox").addEventListener("click", (e) => {
     travelers = null;
     tripDates = null;
     tripScope = null;
+    tripNotes = "";
     setBudget(null);
     renderQ();
   }
@@ -5807,6 +5814,12 @@ $("qbox").addEventListener("click", (e) => {
   b.parentElement
     .querySelectorAll("[data-bud]")
     .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  saveState();
+});
+
+$("qbox").addEventListener("input", (e) => {
+  if (e.target.id !== "trip-notes") return;
+  tripNotes = e.target.value.trim();
   saveState();
 });
 ;
@@ -6117,8 +6130,9 @@ function tripDetailLines() {
   if (A[0] != null) L.push(`מי נוסע: ${Q[0].o[A[0]]}`);
   if (travelers)
     L.push(
-      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? `, ${travelers.children} ילדים` : ""}`,
+      `הרכב: ${travelers.adults} מבוגרים${travelers.children ? (travelers.children === 1 ? ", ילד אחד עד גיל 12" : `, ${travelers.children} ילדים עד גיל 12`) : ""}`,
     );
+  if (travelers?.rooms) L.push(`חדרים: ${travelers.rooms}`);
   if (tripDates)
     L.push(
       `תאריכים בתאילנד: ${tripDates.arrival.split("-").reverse().join("/")} עד ${tripDates.departure.split("-").reverse().join("/")}`,
@@ -6128,6 +6142,7 @@ function tripDetailLines() {
   if (A[5] != null) L.push(`חב״ד: ${Q[5].o[A[5]]}`);
   if (budgetPick != null) L.push(`תקציב לאדם (כולל טיסות): ${BUDGETS[budgetPick][0]}`);
   if (tripScope !== null) L.push(`מה להכין: ${SCOPES[tripScope]}`);
+  if (tripNotes) L.push(`חשוב לנו לדעת: ${tripNotes}`);
   return L;
 }
 
@@ -6486,14 +6501,18 @@ function renderTripDetails(onChange) {
     `<div class="opts">${opts.map((o, i) => `<button type="button" class="chip" data-d="${name}" data-v="${i}" aria-pressed="${cur === i}">${esc(o)}</button>`).join("")}</div>`;
   box.innerHTML = `<div class="rc-d"><p class="rc-d-title">כמה פרטים כדי שנכין לכם הצעה מדויקת</p>
     <p class="rc-d-q">מי נוסע?</p>${chips("party", Q[0].o, A[0])}
-    <div class="rc-d-row"><label>מבוגרים <input type="number" min="1" max="20" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
-    <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
+    <div class="rc-d-row"><label>מבוגרים (מגיל 12) <input type="number" min="1" max="40" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
+    <label>ילדים (עד גיל 12) <input type="number" min="0" max="30" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label>
+    <label>כמה חדרים? <input type="number" min="1" max="40" id="rc-rooms" value="${t.rooms || ""}" placeholder="לא חובה" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
     <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <label class="rc-d-q trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="rc-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
-    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };
+    const rooms = +$("rc-rooms").value;
+    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0), rooms: rooms >= 1 ? rooms : null };
+    tripNotes = ($("rc-notes").value || "").trim();
     const mv = $("rc-month").value;
     A[2] = mv === "" ? null : +mv;
     box.querySelector(".rc-d-err").textContent = "";

@@ -11,16 +11,16 @@ function renderQ() {
     a = A[step];
   let body;
   if (q.budget) {
-    body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div>`;
+    body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div><label class="trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="trip-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>`;
   } else {
     body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
-    const group = travelers ?? { adults: "", children: "0" };
-    body += `<div class="trip-fields"><label>מבוגרים <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים <input type="number" id="children" min="0" max="30" required value="${group.children}"></label></div>`;
+    const group = travelers ?? { adults: "", children: "0", rooms: "" };
+    body += `<div class="trip-fields"><label>מבוגרים (מגיל 12) <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים (עד גיל 12) <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><label>כמה חדרים? <input type="number" id="rooms" min="1" max="40" placeholder="לא חובה" value="${group.rooms ?? ""}"></label></div>`;
   }
   if (step === 1)
-    body += `<details class="trip-date-choice" ${tripDates ? "open" : ""}><summary>יש לכם תאריכים מדויקים?</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
+    body += `<details class="trip-date-choice" open><summary>כבר יש לכם תאריכים? הזינו אותם כאן</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
   const last = step === Q.length - 1;
   $("qbox").innerHTML =
     `<div class="prog">${Q.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
@@ -90,9 +90,11 @@ $("qbox").addEventListener("click", (e) => {
         return;
       }
       if (![$("adults"), $("children")].every((field) => field.reportValidity())) return;
+      const rooms = $("rooms").valueAsNumber;
       travelers = {
         adults: $("adults").valueAsNumber,
         children: $("children").valueAsNumber,
+        rooms: rooms >= 1 ? rooms : null,
       };
     }
     if (step === 1) {
@@ -118,6 +120,7 @@ $("qbox").addEventListener("click", (e) => {
       }
     }
     if (q.budget) {
+      tripNotes = ($("trip-notes")?.value || "").trim();
       if (budgetPick === null) {
         quizError("בחרו טווח תקציב.");
         return;
@@ -164,9 +167,9 @@ function score(ids) {
     if (d.id !== "bkk") {
       s += d.tags.filter((t) => want.includes(t)).length * 3 + season(d, m) * 2;
     }
-    if (party === 1 && ["phi", "tao", "pha"].includes(d.id)) s -= 4;
+    if ((party === 1 || party === 4) && ["phi", "tao", "pha"].includes(d.id)) s -= 4;
     if ((party === 0 || party === 2 || party === 3) && ["phi", "pha", "tao"].includes(d.id)) s += 1;
-    if (party === 1 && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
+    if ((party === 1 || party === 4) && ["hkt", "sam", "hua", "kbi", "lan"].includes(d.id)) s += 1;
   }
   if (ch === 0 && stops.some((d) => !d.chabad)) s -= 100;
   const minN = stops.reduce((t, d) => t + d.lo, 0);
@@ -233,6 +236,7 @@ $("qbox").addEventListener("click", (e) => {
     travelers = null;
     tripDates = null;
     tripScope = null;
+    tripNotes = "";
     setBudget(null);
     renderQ();
   }
@@ -255,5 +259,11 @@ $("qbox").addEventListener("click", (e) => {
   b.parentElement
     .querySelectorAll("[data-bud]")
     .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  saveState();
+});
+
+$("qbox").addEventListener("input", (e) => {
+  if (e.target.id !== "trip-notes") return;
+  tripNotes = e.target.value.trim();
   saveState();
 });

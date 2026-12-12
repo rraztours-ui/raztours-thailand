@@ -118,14 +118,18 @@ function renderTripDetails(onChange) {
     `<div class="opts">${opts.map((o, i) => `<button type="button" class="chip" data-d="${name}" data-v="${i}" aria-pressed="${cur === i}">${esc(o)}</button>`).join("")}</div>`;
   box.innerHTML = `<div class="rc-d"><p class="rc-d-title">כמה פרטים כדי שנכין לכם הצעה מדויקת</p>
     <p class="rc-d-q">מי נוסע?</p>${chips("party", Q[0].o, A[0])}
-    <div class="rc-d-row"><label>מבוגרים <input type="number" min="1" max="20" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
-    <label>ילדים <input type="number" min="0" max="20" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label></div>
+    <div class="rc-d-row"><label>מבוגרים (מגיל 12) <input type="number" min="1" max="40" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
+    <label>ילדים (עד גיל 12) <input type="number" min="0" max="30" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label>
+    <label>כמה חדרים? <input type="number" min="1" max="40" id="rc-rooms" value="${t.rooms || ""}" placeholder="לא חובה" inputmode="numeric"></label></div>
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
     <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <label class="rc-d-q trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="rc-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
-    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0) };
+    const rooms = +$("rc-rooms").value;
+    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0), rooms: rooms >= 1 ? rooms : null };
+    tripNotes = ($("rc-notes").value || "").trim();
     const mv = $("rc-month").value;
     A[2] = mv === "" ? null : +mv;
     box.querySelector(".rc-d-err").textContent = "";
