@@ -1,7 +1,11 @@
 /* חדשות תאילנד למטיילים: ידיעות קצרות ומאומתות, מהחדשה לישנה.
  * כל ידיעה: תאריך (YYYY-MM-DD), תגית, כותרת, טקסט (טקסט רגיל), מקור [שם, קישור], וקישורים למדריכים באתר [טקסט, נתיב].
  * בלי מחירים ובלי קישורי הזמנה. ידיעה שכבר לא רלוונטית מורידים. */
-module.exports = [
+/* מחזור כמו DVR: ידיעה שעברו עליה יותר מ־NEWS_DAYS ימים יורדת מהאתר בבנייה הבאה,
+ * ובעדכון היומי מוחקים אותה גם מהקובץ. */
+const NEWS_DAYS = 30;
+const cutoff = new Date(Date.now() - NEWS_DAYS * 864e5).toISOString().slice(0, 10);
+const ITEMS = [
   {
     date: "2026-12-12",
     tag: "אירועים",
@@ -34,44 +38,7 @@ module.exports = [
     source: ["Ynet News", "https://www.ynetnews.com/travel/article/rjex9tdazl"],
     links: [["איך מגיעים לפוקט", "/phuket/#getting"]],
   },
-  {
-    date: "2026-11-03",
-    tag: "אוכל",
-    title: "רשימת ה־Bib Gourmand של מדריך מישלן תאילנד 2027",
-    text: "מדריך מישלן פרסם את רשימת ה־Bib Gourmand לשנת 2027 בתאילנד: 151 מקומות שמגישים אוכל טוב במחיר נוח, מהם 26 חדשים ברשימה. במדריכי היעדים באתר יש המלצות מהמדריך לבנגקוק, לצ׳יאנג מאי, לפוקט, לקוסמוי ועוד.",
-    source: ["Nation Thailand", "https://www.nationthailand.com/life/food/40073055"],
-    links: [["מדריך בנגקוק", "/bangkok/#food"], ["מדריך צ׳יאנג מאי", "/chiang-mai/#food"]],
-  },
-  {
-    date: "2026-10-26",
-    tag: "טיסות",
-    title: "אל על מוסיפה 3 טיסות שבועיות לבנגקוק ולפוקט בחורף",
-    text: "אל על הודיעה על תוספת של שלוש טיסות ישירות שבועיות לבנגקוק ולפוקט, בין נובמבר לפברואר.",
-    source: ["PassportNews", "https://passportnews.co.il/article/211351"],
-    links: [["מתי הכי כדאי לטוס לתאילנד", "/best-time-to-visit-thailand/"]],
-  },
-  {
-    date: "2026-10-12",
-    tag: "כניסה לתאילנד",
-    title: "תאילנד מקדמת אגרת כניסה לתיירים, שעדיין לא נגבית",
-    text: "תאילנד מקדמת אגרת כניסה של 450 באט לתייר זר, ובמקביל נבחן גם מס יציאה חדש. האגרה עדיין לא נכנסה לתוקף, וכרגע לא משלמים אותה בכניסה למדינה.",
-    source: ["למטייל", "https://www.lametayel.co.il/articles/mpwv7w"],
-    links: [["כל מה שצריך לדעת לפני הכניסה", "/entry/"]],
-  },
-  {
-    date: "2026-09-15",
-    tag: "כניסה לתאילנד",
-    title: "כניסה ללא אשרה לשהייה של עד 30 יום",
-    text: "מ־15 בספטמבר 2026 מחזיקי דרכון ישראלי נכנסים לתאילנד ללא אשרה לשהייה של עד 30 יום, ואפשר לבקש הארכה של עד 30 יום נוספים במשרד ההגירה בתאילנד. לפני הטיסה ממלאים את כרטיס ההגעה הדיגיטלי TDAC.",
-    source: ["שגרירות תאילנד בישראל", "https://telaviv.thaiembassy.org/en/page/visa"],
-    links: [["כל מה שצריך לדעת לפני הכניסה", "/entry/"]],
-  },
-  {
-    date: "2026-08-24",
-    tag: "מלונות",
-    title: "נפתח מלון Fairmont Bangkok Sukhumvit",
-    text: "רשת Accor פתחה את מלון Fairmont Bangkok Sukhumvit באזור סוקומוויט, אחד האזורים הנוחים ללינה בבנגקוק.",
-    source: ["Travel Market Report", "https://www.travelmarketreport.com/canada/hotels-resorts/articles/new-opening-fairmont-bangkok-sukhumvit"],
-    links: [["איפה לישון בבנגקוק", "/where-to-stay/#bangkok"]],
-  },
 ];
+
+module.exports = ITEMS.filter((n) => n.date >= cutoff).sort((a, b) => b.date.localeCompare(a.date));
+module.exports.NEWS_DAYS = NEWS_DAYS;
