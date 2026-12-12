@@ -35,6 +35,38 @@ const bundleCss = BUNDLE.map((n) => fs.readFileSync(path.join(ROOT, "css", `${n}
   .replace(/\n+/g, "\n");
 fs.writeFileSync(path.join(ROOT, "css", "pages.css"), bundleCss);
 const bundleVer = require("crypto").createHash("md5").update(bundleCss).digest("hex").slice(0, 10);
+// כל הקוד של העמוד הראשי מאוחד לקובץ אחד (js/home.bundle.js), כדי שהדפדפן יטען קובץ אחד במקום 23.
+// עורכים את הקבצים המקוריים ב־js/, וה־build מאחד אותם מחדש לפי הסדר שכאן ומעדכן את הגרסה ב־index.html.
+const HOME_JS = [
+  "data/destinations.js",
+  "data/images.js",
+  "data/activities.js",
+  "data/areas.js",
+  "data/guides.js",
+  "data/paid.js",
+  "data/attractions-en.js",
+  "data/tours.js",
+  "data/route-map.js",
+  "core.js",
+  "guide-render.js",
+  "quiz.js",
+  "picks.js",
+  "plan.js",
+  "destinations.js",
+  "guides.js",
+  "route-card.js",
+  "areas.js",
+  "guide-links.js",
+  "main.js",
+  "navigation.js",
+  "hero-logo.js",
+  "effects.js",
+];
+const homeJs = HOME_JS.map((f) => `/* ${f} */\n${fs.readFileSync(path.join(ROOT, "js", f), "utf8").trim()}\n`).join(";\n");
+fs.writeFileSync(path.join(ROOT, "js", "home.bundle.js"), homeJs);
+const homeVer = require("crypto").createHash("md5").update(homeJs).digest("hex").slice(0, 10);
+const indexFile = path.join(ROOT, "index.html");
+fs.writeFileSync(indexFile, fs.readFileSync(indexFile, "utf8").replace(/\/js\/home\.bundle\.js\?v=\w+/, `/js/home.bundle.js?v=${homeVer}`));
 const head = fs
   .readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8")
   .replace(/(\s*<link rel="stylesheet" href="\/css\/(?:fonts|guide|premium|destination|vivid)\.css[^"]*" \/>)+/, `\n    <link rel="stylesheet" href="/css/pages.css?v=${bundleVer}" />`);
