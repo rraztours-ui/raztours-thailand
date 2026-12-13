@@ -7,6 +7,14 @@ const NEWS_DAYS = 14;
 const cutoff = new Date(Date.now() - NEWS_DAYS * 864e5).toISOString().slice(0, 10);
 const ITEMS = [
   {
+    date: "2026-12-11",
+    tag: "אירועים",
+    title: "ספירה לאחור לשנה החדשה על נהר צ׳או פראיה בבנגקוק",
+    text: "בין 27 ל־31 בדצמבר מתקיים בריבר פארק של ICONSIAM אירוע Amazing Thailand Countdown 2027: חמישה ערבים של הופעות עם יותר מ־200 אמנים, ובליל השנה החדשה מופע זיקוקים לאורך 1,400 מטר על הנהר. הכניסה חופשית, אבל צריך להוציא מראש כרטיס עמידה דרך האפליקציה של ICONSIAM, והמקומות מוגבלים. מי שנמצא בבנגקוק בסוף דצמבר, כדאי לסגור את זה מוקדם.",
+    source: ["Time Out Bangkok", "https://www.timeout.com/bangkok/things-to-do/watch-a-1-400-metre-fireworks-display-stretch-across-the-chao-phraya-for-free"],
+    links: [["מדריך בנגקוק", "/bangkok/"]],
+  },
+  {
     date: "2026-12-12",
     tag: "אירועים",
     title: "פסטיבל Tomorrowland נערך לראשונה בתאילנד, בפטאיה",
