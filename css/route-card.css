@@ -183,3 +183,12 @@
 .rc-d-row label{flex:1;font-weight:700}
 .rc-d input,.rc-d select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #9fc3be;border-radius:10px;font:inherit;background:#fff}
 .rc-d-err{margin:8px 0 0;color:#a3261b;font-weight:700}
+
+.rc-call{margin:6px 0 14px;padding:12px;border-radius:14px;background:rgb(255 255 255 / 8%);text-align:center}
+.rc-call-title{margin:0 0 8px;font-weight:800}
+.rc-call-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rc-call-row input{flex:1 1 130px;min-width:0;padding:11px 12px;border:1px solid rgb(0 0 0 / 15%);border-radius:10px;font:inherit;background:#fff;color:#16323a}
+.rc-call-btn{flex:0 0 auto;padding:11px 20px;border:0;border-radius:10px;background:#f3d9a4;color:#16323a;font:inherit;font-weight:800;cursor:pointer}
+.rc-call-btn:disabled{opacity:.6;cursor:wait}
+.rc-call-msg{margin:8px 0 0;font-size:.95rem;min-height:1.2em}
+@media print{.rc-call{display:none!important}}

@@ -46,7 +46,7 @@
           })
           .join("");
       })()}</ol>
-      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
+      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p>${callbackForm()}<div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
     const send = $("rc-send");
     const syncSend = () => {
@@ -73,6 +73,7 @@
     };
     send.addEventListener("click", guardSend);
     $("plan-wa")?.addEventListener("click", guardSend);
+    wireCallback(() => message(total));
     checkComplete();
     $("rc-pdf").onclick = () => print();
     $("rc-share").onclick = async () => {
@@ -148,4 +149,54 @@ function renderTripDetails(onChange) {
   });
   box.addEventListener("input", sync);
   if (travelers) sync();
+}
+
+/* "חזרו אליי": שם וטלפון נשלחים למייל של הסוכנות (Web3Forms), בלי שהגולש צריך ללחוץ "שלח" בוואטסאפ */
+const LEAD_FORM_KEY = "";
+function callbackForm() {
+  if (!LEAD_FORM_KEY) return "";
+  return `<div class="rc-call"><p class="rc-call-title">מעדיפים שנחזור אליכם בטלפון?</p>
+    <div class="rc-call-row"><input id="rc-name" type="text" placeholder="שם" autocomplete="name" maxlength="60" aria-label="שם">
+    <input id="rc-phone" type="tel" placeholder="טלפון" autocomplete="tel" inputmode="tel" maxlength="20" aria-label="טלפון">
+    <button type="button" class="rc-call-btn" id="rc-call-btn">חזרו אליי</button></div>
+    <p class="rc-call-msg" role="status"></p></div>`;
+}
+function wireCallback(getText) {
+  const btn = $("rc-call-btn");
+  if (!btn) return;
+  const msg = document.querySelector(".rc-call-msg");
+  btn.addEventListener("click", async () => {
+    const name = $("rc-name").value.trim();
+    const phone = $("rc-phone").value.replace(/[\s-]/g, "");
+    if (!/^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test(phone)) {
+      msg.textContent = "נא להזין מספר טלפון תקין";
+      $("rc-phone").focus();
+      return;
+    }
+    btn.disabled = true;
+    msg.textContent = "שולחים...";
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: LEAD_FORM_KEY,
+          subject: `ליד חדש ממדריך תאילנד: ${name || phone}`,
+          from_name: "מדריך תאילנד RAZ TOURS",
+          name: name || "(לא מולא)",
+          phone,
+          page: location.pathname,
+          message: getText(),
+        }),
+      });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      msg.textContent = "תודה! נחזור אליכם בהקדם.";
+      document.querySelector(".rc-call-row").remove();
+      track("generate_lead", { method: "callback_form", lead_type: "route" });
+    } catch (e) {
+      btn.disabled = false;
+      msg.textContent = "משהו השתבש. אפשר לשלוח בוואטסאפ או להתקשר 050-519-2599";
+    }
+  });
 }
