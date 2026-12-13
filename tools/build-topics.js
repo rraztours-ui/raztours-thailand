@@ -86,7 +86,7 @@ ${head
         <p>${attr(t.tagline)}</p>
       </div>
     </header>
-    ${t.plan ? `<aside class="g-plan" aria-label="תכנון מסלול"><p><b>${attr(t.plan)}</b> עונים על 7 שאלות קצרות ומקבלים מסלול מותאם.</p><a class="btn hot" href="/#quiz">בנו מסלול לתאילנד</a></aside>` : ""}
+    ${t.plan ? `<aside class="g-plan" aria-label="תכנון מסלול"><p><b>${attr(t.plan)}</b> בונים מסלול בכמה קליקים ומקבלים הצעה מותאמת: לילות, מעברים ומלונות.</p><a class="btn hot" href="/#quiz">בנו מסלול לתאילנד</a></aside>` : ""}
     ${toc ? `<nav class="g-toc" aria-label="תוכן העמוד">${toc}</nav>` : ""}
     <main class="g-main" id="guide" tabindex="-1">${body}${related(t.slug)}</main>
     <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">תכננו מסלול לתאילנד</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
@@ -182,7 +182,7 @@ ${tours.length ? `<p><b>אטרקציות למשפחות שאפשר להזמין 
 <li>בעונת הגשמים שוחים רק באזור שיש בו מציל, ולא כשמונף דגל אדום.</li>
 <li>במקלט פילים מומלץ לבחור מקום אתי שלא מציע רכיבה.</li>
 <li>לפני הטיסה עברו על <a href="/entry/">דרישות הכניסה לתאילנד</a> ועל <a href="/transfers/">המעברים בין היעדים</a>.</li>
-</ul><p>רוצים שנבנה לכם מסלול לפי גילי הילדים והתאריכים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</ul><p>רוצים שנבנה לכם מסלול לפי גילי הילדים והתאריכים? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${destBlocks}`;
   urls.push(page(kids, kidsBody, kidsToc));
 
@@ -221,7 +221,7 @@ ${tours.length ? `<p><b>חוויות לזוגות שאפשר להזמין דרכ
 <li>בוחרים את צד החוף לפי העונה: חוף אנדמן או איי המפרץ.</li>
 <li>בכל יעד יש אזורים שקטים שמתאימים לזוגות, ואזורים ערניים יותר. הפירוט בהמשך העמוד.</li>
 <li>השייטים מתמלאים בעונה, וכדאי להזמין יום או יומיים מראש.</li>
-</ul><p>רוצים מסלול זוגי לפי התאריכים והתקציב שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</ul><p>רוצים מסלול זוגי לפי התאריכים והתקציב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 <section class="g-sec" id="when"><h2>מתי לטוס</h2><p class="g-lead">העונה משתנה בין שני צידי החוף.</p>${seasonsBlock}</section>
 ${cBlocks}`;
   urls.push(page(couples, cBody, cToc));
@@ -285,7 +285,7 @@ ${cBlocks}`;
 <li>קחו בחשבון את הדרך חזרה מהיעד האחרון לטיסה הביתה. את הטיסות נתאים לכם לפי המסלול.</li>
 </ul><div class="g-list">${routes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${attr(r.txt)}</p></div>`).join("")}</div></section>
 ${tBlocks}
-<section class="g-sec" id="north"><h2>ומה עם צפון תאילנד?</h2><p>בשבועיים וחצי ומעלה אפשר לשלב גם צפון וגם איים בקצב נוח. בשבועיים בדיוק, מי שרוצה את הצפון יכול לשלב את <a href="/chiang-mai/">צ׳יאנג מאי</a> (מומלץ ${byId.cmi.lo}–${byId.cmi.hi} לילות, ${attr(D.conn.cmi)}) עם יעד חוף אחד במקום שניים.</p><p>רוצים מסלול שמותאם לתאריכים, להרכב ולתקציב שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+<section class="g-sec" id="north"><h2>ומה עם צפון תאילנד?</h2><p>בשבועיים וחצי ומעלה אפשר לשלב גם צפון וגם איים בקצב נוח. בשבועיים בדיוק, מי שרוצה את הצפון יכול לשלב את <a href="/chiang-mai/">צ׳יאנג מאי</a> (מומלץ ${byId.cmi.lo}–${byId.cmi.hi} לילות, ${attr(D.conn.cmi)}) עם יעד חוף אחד במקום שניים.</p><p>רוצים מסלול שמותאם לתאריכים, להרכב ולתקציב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(two, tBody, tToc));
   // כתבה: מתי לטוס לתאילנד. נבנית מטבלת מזג האוויר שבעמוד המידע (js/data/info.js) ומתיאורי העונות (D.seasons).
   const when = {
@@ -316,7 +316,7 @@ ${tBlocks}
 <li>הדירוג כאן הוא הערכה עונתית לתכנון. לפני שסוגרים תאריכים בודקים תחזית עדכנית.</li>
 </ul><p class="g-lead">העונות בכל אזור:</p>${seasonsBlock.replace(/<p><a href="\/info\/#weather">[\s\S]*$/, "")}</section>
 <section class="g-sec" id="table"><h2>מזג האוויר בתאילנד לפי חודש</h2>${wTable}</section>
-<section class="g-sec" id="holidays"><h2>לאן נוסעים בכל חג</h2><p class="g-lead">הדירוג של כל אזור בחודשים שבהם חלים החגים והחופשות.</p><div class="g-list">${holidayBlocks}</div><p>רוצים מסלול לפי התאריכים שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="holidays"><h2>לאן נוסעים בכל חג</h2><p class="g-lead">הדירוג של כל אזור בחודשים שבהם חלים החגים והחופשות.</p><div class="g-list">${holidayBlocks}</div><p>רוצים מסלול לפי התאריכים שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${monthBlocks}`;
   urls.push(page(when, wBody, wToc));
   // כתבה: כמה עולה טיול לתאילנד. בלי מחירים: מסבירה ממה המחיר מורכב ומה משפיע עליו, ומפנה להצעה אישית.
@@ -328,7 +328,7 @@ ${monthBlocks}`;
     tagline: "ממה המחיר מורכב, מה משפיע עליו ואיך מקבלים הצעה אישית",
     image: "photos/bkk.jpg",
   };
-  const quote = `<p>רוצים מחיר לטיול שלכם? <a href="/#quiz">ענו על 7 שאלות קצרות</a> ונחזור אליכם עם הצעה, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p>`;
+  const quote = `<p>רוצים מחיר לטיול שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> ונחזור אליכם עם הצעה, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p>`;
   const costToc = `<a href="#short">בקצרה</a><a href="#parts">ממה המחיר מורכב</a><a href="#factors">מה משפיע על המחיר</a><a href="#plan">איך מתכננים לפי תקציב</a><a href="#quote">הצעת מחיר אישית</a>`;
   const costBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>אין מחיר אחד לטיול לתאילנד. שתי משפחות באותו מלון יכולות לשלם מחירים שונים מאוד, לפי התאריכים והטיסות.</li>
@@ -393,7 +393,7 @@ ${monthBlocks}`;
 <li>בוחרים את צד החוף לפי העונה. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
 <li>לא מזמינים טיסות ומעברים שחלים בשבת.</li>
 <li>למשפחות: ראו גם <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
-</ul><p>רוצים מסלול שמתחשב בשבת ובכשרות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+</ul><p>רוצים מסלול שמתחשב בשבת ובכשרות? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(kosherTrip, kBody, kToc));
   // כתבות השוואה בין שני יעדים. הטבלה והסיכום של כל יעד נבנים מנתוני המדריכים (עונות, לילות, אזורים, כשר, אטרקציות).
   // להוספת השוואה: מוסיפים פריט ל־versusPages, ושורה ב־PAGES שב־tools/related.js.
@@ -487,7 +487,7 @@ ${v.short.map((x) => `<li>${x}</li>`).join("\n")}
 <section class="g-sec" id="compare"><h2>${n1} מול ${n2}: טבלת השוואה</h2>${vsTable}</section>
 <section class="g-sec" id="choose"><h2>איך בוחרים</h2><div class="g-list">
 ${v.choose.map(([h, x]) => `<div><h4>${h}</h4><p>${x}</p></div>`).join("\n")}
-</div><p>מתלבטים? <a href="/#quiz">ענו על 7 שאלות קצרות</a> ונבנה לכם מסלול, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</div><p>מתלבטים? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> ונבנה לכם מסלול, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${vsBlocks}`;
     urls.push(page(v, vsBody, `<a href="#short">בקצרה</a><a href="#compare">טבלת השוואה</a><a href="#choose">איך בוחרים</a>${v.ids.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("")}`));
   }
@@ -506,7 +506,7 @@ ${vsBlocks}`;
   };
   const nBody = `<section class="g-sec" id="news"><h2 class="sr-only">הידיעות האחרונות</h2><p class="g-lead">ידיעות קצרות ומאומתות למי שמתכנן טיול לתאילנד. כל ידיעה עם תאריך ומקור, ועם קישור למדריך המתאים באתר.</p><div class="g-list news-list">
 ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
-</div><p>רוצים לתכנן טיול? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+</div><p>רוצים לתכנן טיול? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(news, nBody));
   // כתבה: תאילנד בפסח. הדירוג מגיע מטבלת מזג האוויר (info.weather, אפריל), והתאריכים לפי הלוח העברי.
   const pesach = {
@@ -524,7 +524,7 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <li>באפריל איי המפרץ (קוסמוי, קופנגן, קו טאו) מדורגים "${W_LABELS[APR[2]]}". חוף אנדמן (פוקט, קראבי) והצפון מדורגים "${W_LABELS[APR[1]]}".</li>
 <li>בתי חב״ד בתאילנד עורכים אירועי ליל סדר בכמה מוקדים ברחבי המדינה. נרשמים מראש.</li>
 <li>בחגים הביקוש גבוה, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
-</ul><p>רוצים מסלול לפסח? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</ul><p>רוצים מסלול לפסח? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בפסח</h2><div class="g-list">
 <div><h3>איי המפרץ: קוסמוי, קופנגן, קו טאו</h3><p>${attr(S.gulf[0])}. לכן אפריל הוא אחד החודשים הטובים לאיים האלה.</p><p>${regLinks("gulf")}</p></div>
 <div><h3>חוף אנדמן: פוקט, קראבי, קו פי פי, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}. אפריל הוא סוף העונה, ועדיין מתאים לימי חוף ושיט.</p><p>${regLinks("and")}</p></div>
@@ -554,7 +554,7 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <li>באוקטובר הצפון מדורג "${W_LABELS[OCT[0]]}". חוף אנדמן ואיי המפרץ מדורגים "${W_LABELS[OCT[1]]}".</li>
 <li>אוקטובר הוא סוף עונת הגשמים בחוף אנדמן, ובאיי המפרץ הגשמים מתחזקים לקראת סוף השנה.</li>
 <li>בחגים הביקוש גבוה, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
-</ul><p>רוצים מסלול לסוכות? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</ul><p>רוצים מסלול לסוכות? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בסוכות</h2><div class="g-list">
 <div><h3>צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי</h3><p>באוקטובר הצפון מדורג "${W_LABELS[OCT[0]]}", והוא היעד המתאים ביותר בתקופה הזו. מנובמבר מתחילה בצפון העונה הקרירה והנוחה ביותר.</p><p>${regLinks("north")}</p></div>
 <div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[1])}, ואוקטובר הוא סוף התקופה הזו. בנגקוק משתלבת טוב עם הצפון, בתחילת הטיול או בסופו.</p><p>${regLinks("center")}</p></div>
@@ -586,7 +586,7 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <li>ביולי ובאוגוסט איי המפרץ (קוסמוי, קופנגן, קו טאו) מדורגים "${W_LABELS[JUL[2]]}". חוף אנדמן והצפון מדורגים "${W_LABELS[JUL[1]]}".</li>
 <li>לכן בקיץ בונים את הטיול סביב איי המפרץ, עם כמה ימים בבנגקוק.</li>
 <li>החופש הגדול הוא עונת ביקוש של משפחות מישראל, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
-</ul><p>רוצים מסלול לקיץ? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+</ul><p>רוצים מסלול לקיץ? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בקיץ</h2><div class="g-list">
 <div><h3>איי המפרץ: קוסמוי, קופנגן, קו טאו</h3><p>${attr(S.gulf[0])}.</p><p>${regLinks("gulf")}</p></div>
 <div><h3>בנגקוק</h3><p>${attr(S.center[1])}, אבל העיר מתאימה גם בקיץ: מקדשים, שיט על הנהר ומרכזי קניות ממוזגים. משלבים כמה ימים בתחילת הטיול או בסופו.</p><p><a href="/bangkok/">מדריך בנגקוק</a></p></div>
@@ -628,7 +628,7 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <div><h4>בודקים תקציב</h4><p>ראו <a href="/thailand-trip-cost/">ממה מורכב המחיר של טיול לתאילנד</a>.</p></div>
 <div><h4>שומרי כשרות</h4><p>ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</p></div>
 </div></section>
-<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${homeFaq.map(([q, t]) => `<div><h3>${q}</h3><p>${t}</p></div>`).join("")}</div><p>רוצים שנבנה לכם מסלול ראשון? <a href="/#quiz">ענו על 7 שאלות קצרות</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${homeFaq.map(([q, t]) => `<div><h3>${q}</h3><p>${t}</p></div>`).join("")}</div><p>רוצים שנבנה לכם מסלול ראשון? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(first, fBody, `<a href="#short">בקצרה</a><a href="#routes">מסלולים לדוגמה</a><a href="#when">מתי לטוס</a><a href="#plan">איך בונים מסלול</a><a href="#faq">שאלות נפוצות</a>`));
   return urls;
 };

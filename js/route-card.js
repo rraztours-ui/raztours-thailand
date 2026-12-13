@@ -46,9 +46,9 @@
           })
           .join("");
       })()}</ol>
-      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><a class="btn wa rc-send" id="rc-send" target="_blank" rel="noopener" href="#">שלחו את המסלול לצוות שלנו בוואטסאפ</a><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p>${callbackForm()}<div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
+      ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><button type="button" class="btn hot rc-send" id="rc-send">שלחו לנו את המסלול</button><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><p class="rc-consent">בשליחה אתם מאשרים ל־RAZ TOURS ליצור איתכם קשר בנוגע לטיול. <a href="https://www.raztours.co.il/privacy-info" target="_blank" rel="noopener">מדיניות פרטיות</a></p><a class="rc-wa-alt" id="rc-wa" target="_blank" rel="noopener" href="#">מעדיפים וואטסאפ? שלחו לנו את המסלול שם</a><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
-    const send = $("rc-send");
+    const send = $("rc-wa");
     const syncSend = () => {
       send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`;
       if ($("plan-wa")) $("plan-wa").href = send.href;
@@ -57,14 +57,17 @@
     renderTripDetails(syncSend);
     syncSend();
     /* אותה בדיקת פרטים לשני כפתורי השליחה. route_sent נספר רק כשהוואטסאפ באמת נפתח */
+    const showMissing = (missing) => {
+      const box = $("rc-details");
+      box.querySelector(".rc-d-err").textContent = `חסר: ${missing.join(", ")}`;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      box.querySelector("button,input,select")?.focus({ preventScroll: true });
+    };
     const guardSend = (e) => {
       const missing = missingTripDetails();
       if (missing.length) {
         e.preventDefault();
-        const box = $("rc-details");
-        box.querySelector(".rc-d-err").textContent = `חסר: ${missing.join(", ")}`;
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-        box.querySelector("button,input,select")?.focus({ preventScroll: true });
+        showMissing(missing);
         return;
       }
       syncSend();
@@ -72,8 +75,8 @@
       track("generate_lead", { method: "whatsapp", lead_type: "route" });
     };
     send.addEventListener("click", guardSend);
+    $("rc-send").addEventListener("click", () => submitLead(total, showMissing));
     $("plan-wa")?.addEventListener("click", guardSend);
-    wireCallback(() => message(total));
     checkComplete();
     $("rc-pdf").onclick = () => print();
     $("rc-share").onclick = async () => {
@@ -107,6 +110,8 @@ function missingTripDetails() {
   if (A[2] == null && !tripDates) m.push("חודש");
   if (tripScope === null) m.push("מה להכין");
   if (budgetPick === null) m.push("תקציב");
+  if (!leadName) m.push("שם");
+  if (!validPhone(leadPhone)) m.push("טלפון");
   return m;
 }
 function renderTripDetails(onChange) {
@@ -125,12 +130,16 @@ function renderTripDetails(onChange) {
     <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
     <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
     <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <div class="rc-d-row rc-contact"><label>שם <input type="text" id="rc-name" value="${esc(leadName)}" autocomplete="name" maxlength="60"></label>
+    <label>טלפון <input type="tel" id="rc-phone" value="${esc(leadPhone)}" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000"></label></div>
     <label class="rc-d-q trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="rc-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
     const rooms = +$("rc-rooms").value;
     travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0), rooms: rooms >= 1 ? rooms : null };
     tripNotes = ($("rc-notes").value || "").trim();
+    leadName = $("rc-name").value.trim();
+    leadPhone = $("rc-phone").value.trim();
     const mv = $("rc-month").value;
     A[2] = mv === "" ? null : +mv;
     box.querySelector(".rc-d-err").textContent = "";
@@ -151,52 +160,48 @@ function renderTripDetails(onChange) {
   if (travelers) sync();
 }
 
-/* "חזרו אליי": שם וטלפון נשלחים למייל של הסוכנות (Web3Forms), בלי שהגולש צריך ללחוץ "שלח" בוואטסאפ */
+
+/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול למייל של הסוכנות (Web3Forms) */
 const LEAD_FORM_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
-function callbackForm() {
-  if (!LEAD_FORM_KEY) return "";
-  return `<div class="rc-call"><p class="rc-call-title">מעדיפים שנחזור אליכם בטלפון?</p>
-    <div class="rc-call-row"><input id="rc-name" type="text" placeholder="שם" autocomplete="name" maxlength="60" aria-label="שם">
-    <input id="rc-phone" type="tel" placeholder="טלפון" autocomplete="tel" inputmode="tel" maxlength="20" aria-label="טלפון">
-    <button type="button" class="rc-call-btn" id="rc-call-btn">חזרו אליי</button></div>
-    <p class="rc-call-msg" role="status"></p></div>`;
+let leadName = "";
+let leadPhone = "";
+function validPhone(p) {
+  return /^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test((p || "").replace(/[\s-]/g, ""));
 }
-function wireCallback(getText) {
-  const btn = $("rc-call-btn");
-  if (!btn) return;
-  const msg = document.querySelector(".rc-call-msg");
-  btn.addEventListener("click", async () => {
-    const name = $("rc-name").value.trim();
-    const phone = $("rc-phone").value.replace(/[\s-]/g, "");
-    if (!/^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test(phone)) {
-      msg.textContent = "נא להזין מספר טלפון תקין";
-      $("rc-phone").focus();
-      return;
-    }
-    btn.disabled = true;
-    msg.textContent = "שולחים...";
-    try {
-      const r = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: LEAD_FORM_KEY,
-          subject: `ליד חדש ממדריך תאילנד: ${name || phone}`,
-          from_name: "מדריך תאילנד RAZ TOURS",
-          name: name || "(לא מולא)",
-          phone,
-          page: location.pathname,
-          message: getText(),
-        }),
-      });
-      const j = await r.json();
-      if (!j.success) throw new Error(j.message);
-      msg.textContent = "תודה! נחזור אליכם בהקדם.";
-      document.querySelector(".rc-call-row").remove();
-      track("generate_lead", { method: "callback_form", lead_type: "route" });
-    } catch (e) {
-      btn.disabled = false;
-      msg.textContent = "משהו השתבש. אפשר לשלוח בוואטסאפ או להתקשר 050-519-2599";
-    }
-  });
+let leadSending = false;
+async function submitLead(total, showMissing) {
+  if (leadSending) return;
+  const missing = missingTripDetails();
+  if (missing.length) return showMissing(missing);
+  const btn = $("rc-send");
+  const note = btn.nextElementSibling;
+  leadSending = true;
+  btn.disabled = true;
+  btn.textContent = "שולחים...";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: LEAD_FORM_KEY,
+        subject: `מסלול חדש לתאילנד: ${leadName}`,
+        from_name: "מדריך תאילנד RAZ TOURS",
+        name: leadName,
+        phone: leadPhone.replace(/[\s-]/g, ""),
+        page: location.pathname,
+        message: message(total),
+      }),
+    });
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message);
+    btn.textContent = "המסלול נשלח ✓";
+    note.textContent = `תודה ${leadName}! הצוות של RAZ TOURS יחזור אליכם בהקדם עם טיסות, מלונות ומחיר.`;
+    track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "form" });
+    track("generate_lead", { method: "form", lead_type: "route" });
+  } catch (e) {
+    leadSending = false;
+    btn.disabled = false;
+    btn.textContent = "שלחו לנו את המסלול";
+    note.textContent = "משהו השתבש בשליחה. אפשר לשלוח בוואטסאפ למטה או להתקשר 050-519-2599";
+  }
 }
