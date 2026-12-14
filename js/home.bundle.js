@@ -6544,8 +6544,10 @@ function renderTripDetails(onChange) {
 }
 
 
-/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול למייל של הסוכנות (Web3Forms) */
-const LEAD_FORM_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
+/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. FormSubmit שולח מייל ל־rraztours@gmail.com,
+   ו־Web3Forms שומר עותק גיבוי (app.web3forms.com, לשונית Submissions) */
+const LEAD_MAIL_URL = "https://formsubmit.co/ajax/rraztours@gmail.com";
+const LEAD_BACKUP_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
 let leadName = "";
 let leadPhone = "";
 function validPhone(p) {
@@ -6562,21 +6564,27 @@ async function submitLead(total, showMissing) {
   btn.disabled = true;
   btn.textContent = "שולחים...";
   try {
-    const r = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: LEAD_FORM_KEY,
-        subject: `מסלול חדש לתאילנד: ${leadName}`,
-        from_name: "מדריך תאילנד RAZ TOURS",
-        name: leadName,
-        phone: leadPhone.replace(/[\s-]/g, ""),
-        page: location.pathname,
-        message: message(total),
-      }),
-    });
-    const j = await r.json();
-    if (!j.success) throw new Error(j.message);
+    const data = {
+      name: leadName,
+      phone: leadPhone.replace(/[\s-]/g, ""),
+      page: location.pathname,
+      message: message(total),
+    };
+    const post = (url, extra) =>
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...extra, ...data }),
+      })
+        .then((r) => r.json())
+        .then((j) => j.success === true || j.success === "true")
+        .catch(() => false);
+    /* שני ערוצים במקביל: FormSubmit שולח מייל, ו־Web3Forms שומר גיבוי. מספיק שאחד הצליח */
+    const results = await Promise.all([
+      post(LEAD_MAIL_URL, { _subject: `מסלול חדש לתאילנד: ${leadName}`, _template: "box", _captcha: "false" }),
+      post("https://api.web3forms.com/submit", { access_key: LEAD_BACKUP_KEY, subject: `מסלול חדש לתאילנד: ${leadName}`, from_name: "מדריך תאילנד RAZ TOURS" }),
+    ]);
+    if (!results.some(Boolean)) throw new Error("send failed");
     btn.textContent = "המסלול נשלח ✓";
     note.textContent = `תודה ${leadName}! הצוות של RAZ TOURS יחזור אליכם בהקדם עם טיסות, מלונות ומחיר.`;
     track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "form" });
