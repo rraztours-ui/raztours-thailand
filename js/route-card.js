@@ -189,6 +189,7 @@ async function submitLead(total, showMissing) {
     };
     const post = (url, extra) =>
       fetch(url, {
+        signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...extra, ...data }),
