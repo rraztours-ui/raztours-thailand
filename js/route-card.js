@@ -63,15 +63,16 @@
       box.scrollIntoView({ behavior: "smooth", block: "center" });
       box.querySelector("button,input,select")?.focus({ preventScroll: true });
     };
+    /* בוואטסאפ אין צורך בשם וטלפון: הם מגיעים עם ההודעה עצמה */
     const guardSend = (e) => {
-      const missing = missingTripDetails();
+      const missing = missingTripDetails(false);
       if (missing.length) {
         e.preventDefault();
         showMissing(missing);
         return;
       }
       syncSend();
-      track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname });
+      track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "whatsapp" });
       track("generate_lead", { method: "whatsapp", lead_type: "route" });
     };
     send.addEventListener("click", guardSend);
@@ -102,7 +103,7 @@ function checkComplete() {
     track("route_complete", { route_code: routeCode, route_type: routeType() });
 }
 /* פרטי נסיעה חובה לפני שליחה, גם במסלול שנבנה ידנית בלי השאלון */
-function missingTripDetails() {
+function missingTripDetails(withContact = true) {
   const m = [];
   if (A[0] == null) m.push("מי נוסע");
   if (!travelers || !travelers.adults) m.push("כמה נוסעים");
@@ -110,6 +111,7 @@ function missingTripDetails() {
   if (A[2] == null && !tripDates) m.push("חודש");
   if (tripScope === null) m.push("מה להכין");
   if (budgetPick === null) m.push("תקציב");
+  if (!withContact) return m;
   if (!leadName) m.push("שם");
   if (!validPhone(leadPhone)) m.push("טלפון");
   return m;
@@ -122,26 +124,36 @@ function renderTripDetails(onChange) {
   const t = travelers || { adults: 2, children: 0 };
   const chips = (name, opts, cur) =>
     `<div class="opts">${opts.map((o, i) => `<button type="button" class="chip" data-d="${name}" data-v="${i}" aria-pressed="${cur === i}">${esc(o)}</button>`).join("")}</div>`;
-  box.innerHTML = `<div class="rc-d"><p class="rc-d-title">כמה פרטים כדי שנכין לכם הצעה מדויקת</p>
-    <p class="rc-d-q">מי נוסע?</p>${chips("party", Q[0].o, A[0])}
+  /* מציגים רק את מה שעוד לא נענה בשאלון, כדי לא לשאול את הלקוח פעמיים. שם וטלפון תמיד מוצגים */
+  const showParty = A[0] == null || !travelers || !travelers.adults || (A[0] === 1 && !travelers.children);
+  const showMonth = A[2] == null && !tripDates;
+  const showScope = tripScope === null;
+  const showBudget = budgetPick === null;
+  const onlyContact = !showParty && !showMonth && !showScope && !showBudget;
+  box.innerHTML = `<div class="rc-d"><p class="rc-d-title">${onlyContact ? "לאן לשלוח לכם את ההצעה?" : "עוד כמה פרטים כדי שנכין לכם הצעה מדויקת"}</p>
+    ${showParty ? `<p class="rc-d-q">מי נוסע?</p>${chips("party", Q[0].o, A[0])}
     <div class="rc-d-row"><label>מבוגרים (מגיל 12) <input type="number" min="1" max="40" id="rc-ad" value="${t.adults || 2}" inputmode="numeric"></label>
     <label>ילדים (עד גיל 12) <input type="number" min="0" max="30" id="rc-ch" value="${t.children || 0}" inputmode="numeric"></label>
-    <label>כמה חדרים? <input type="number" min="1" max="40" id="rc-rooms" value="${t.rooms || ""}" placeholder="לא חובה" inputmode="numeric"></label></div>
-    <label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>
-    <p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}
-    <p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}
+    <label>כמה חדרים? <input type="number" min="1" max="40" id="rc-rooms" value="${t.rooms || ""}" placeholder="לא חובה" inputmode="numeric"></label></div>` : ""}
+    ${showMonth ? `<label class="rc-d-q">באיזה חודש יוצאים? <select id="rc-month"><option value="">בחרו חודש</option>${MONTHS.map((m, i) => `<option value="${i}" ${A[2] === i ? "selected" : ""}>${m}</option>`).join("")}</select></label>` : ""}
+    ${showScope ? `<p class="rc-d-q">מה להכין לכם?</p>${chips("scope", SCOPES, tripScope)}` : ""}
+    ${showBudget ? `<p class="rc-d-q">תקציב משוער לאדם, כולל טיסות</p>${chips("budget", BUDGETS.map((b) => b[0]), budgetPick)}` : ""}
     <div class="rc-d-row rc-contact"><label>שם <input type="text" id="rc-name" value="${esc(leadName)}" autocomplete="name" maxlength="60"></label>
     <label>טלפון <input type="tel" id="rc-phone" value="${esc(leadPhone)}" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000"></label></div>
     <label class="rc-d-q trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="rc-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>
     <p class="rc-d-err" role="alert"></p></div>`;
   const sync = () => {
-    const rooms = +$("rc-rooms").value;
-    travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0), rooms: rooms >= 1 ? rooms : null };
+    if ($("rc-ad")) {
+      const rooms = +$("rc-rooms").value;
+      travelers = { adults: Math.max(1, +$("rc-ad").value || 1), children: Math.max(0, +$("rc-ch").value || 0), rooms: rooms >= 1 ? rooms : null };
+    }
     tripNotes = ($("rc-notes").value || "").trim();
     leadName = $("rc-name").value.trim();
     leadPhone = $("rc-phone").value.trim();
-    const mv = $("rc-month").value;
-    A[2] = mv === "" ? null : +mv;
+    if ($("rc-month")) {
+      const mv = $("rc-month").value;
+      A[2] = mv === "" ? null : +mv;
+    }
     box.querySelector(".rc-d-err").textContent = "";
     onChange();
     saveState();
