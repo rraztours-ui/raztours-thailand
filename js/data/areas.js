@@ -323,11 +323,12 @@ const AREAS = {
     intro: "קו צ׳אנג ירוק והררי. החופים נמצאים לאורך החוף המערבי.",
     areas: [
       { n: "ווייט סנד ביץ׳", d: "החוף הכי מפותח: מסעדות, חנויות וחיי ערב.", f: "זוגות, חברים", c: "" },
-      { n: "קלונג פראו", d: "חוף רחב ורגוע עם ריזורטים, קרוב למפל קלונג פלו.", f: "משפחות", c: "" },
+      { n: "קלונג פראו", photo: { path: "images/areas/koh-chang/klong-prao.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "חוף רחב ורגוע עם ריזורטים, קרוב למפל קלונג פלו.", f: "משפחות", c: "" },
       { n: "קאי באה", d: "חוף יפה ונינוח עם נוף לאיים הקטנים.", f: "זוגות, משפחות", c: "" },
       { n: "לונלי ביץ׳", d: "אווירה צעירה וזולה.", f: "צעירים ותרמילאים", c: "" },
       {
         n: "באנג באו",
+        photo: { path: "images/areas/koh-chang/bang-bao.jpg", height: 528, artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Bang_Bao_pier_5.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "כפר דייגים על כלונסאות בדרום האי.",
         f: "מי שמחפש אופי ושקט",
         c: "רחוק מהחופים המרכזיים.",
@@ -339,6 +340,7 @@ const AREAS = {
     areas: [
       {
         n: "העיר העתיקה",
+        photo: { path: "images/areas/chiang-mai/old-city.jpg", height: 424, artist: "Jakub Hałun", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "בתוך החומה: מקדשים, שוק הרחוב של יום ראשון, הכול בהליכה.",
         f: "ביקור ראשון, משפחות, זוגות",
         c: "",
@@ -352,6 +354,7 @@ const AREAS = {
       },
       {
         n: "מאה רים והכפרים",
+        photo: { path: "images/areas/chiang-mai/mae-rim.jpg", height: 600, artist: "VN.NguyenDucDuy", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:View_of_Mae_Sa_Valley%2C_Chiang_Mai%2C_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "טבע, ריזורטים בין שדות אורז, קרוב לאטרקציות ופארקי הטבע.",
         f: "משפחות, זוגות שרוצים טבע",
         c: "צריך רכב או נהג.",
@@ -364,12 +367,14 @@ const AREAS = {
       { n: "מרכז העיר ומגדל השעון", d: "שוק הלילה, מסעדות ומיקום נוח לסיורים.", f: "כולם", c: "" },
       {
         n: "גדת נהר הקוק",
+        photo: { path: "images/areas/chiang-rai/kok-river.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Kok_river_near_Chiang_Rai_%282007-02-381%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
         d: "ריזורטים שקטים עם גינות ובריכות.",
         f: "משפחות, זוגות",
         c: "צריך מונית למרכז.",
       },
       {
         n: "משולש הזהב (צ׳יאנג סאן)",
+        photo: { path: "images/areas/chiang-rai/golden-triangle.jpg", height: 533, artist: "Gerd Eichmann", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Golden_Triangle-Phra_Chiang_Saen_Si_Phaendin-06-gje.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "ריזורטים מבודדים מעל המקום שבו נפגשים תאילנד, לאוס ומיאנמר.",
         f: "ירח דבש, חובבי טבע",
         c: "כשעה נסיעה מהעיר.",
