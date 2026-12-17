@@ -698,5 +698,30 @@
   "url": "https://cdn.worldota.net/t/1024x768/ostrovok/40/16/4016b8c5c001902236c599306772745e108e6684.jpeg",
   "path": "photos/tao-lotus-resort.jpg",
   "width": 640
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_flotante%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_10.jpg?width=1600",
+  "path": "images/guides/ayutthaya/floating-market.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg?width=1600",
+  "path": "images/guides/koh-lanta/phra-ae.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg?width=1600",
+  "path": "images/guides/koh-lanta/phra-ae.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Lak-Lam_Ru_National_Park%2C_Rainforest%2C_Thailand.jpg?width=1600",
+  "path": "images/guides/khao-lak/lam-ru-park.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg?width=1280",
+  "path": "images/areas/koh-lanta/phra-ae.jpg",
+  "width": 800
  }
 ]
