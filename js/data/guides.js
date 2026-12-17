@@ -2416,14 +2416,6 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-      },
-      "כפר קאו סוק": {
-        "path": "images/areas/khao-sok/park-entrance.jpg",
-        "height": 750,
-        "artist": "Christophe95",
-        "license": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_National_Park_entrance.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
