@@ -2102,6 +2102,24 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Singha_Park_International_Balloon_Fiesta_%28179502839%29.jpeg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "שוק הלילה": {
+        "path": "images/guides/chiang-rai/night-bazaar.jpg",
+        "height": 667,
+        "artist": "Stefan Fussan",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Night_Bazaar_-_0001.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "couples": {
+      "מטעי התה בהרים": {
+        "path": "images/guides/chiang-rai/tea-plantations.jpg",
+        "height": 1333,
+        "artist": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2014_0601_Mae_Salong_tea_plantations.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
@@ -2286,6 +2304,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_Waterfall_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "גשר הבמבוק בון קו סו": {
+        "path": "images/guides/pai/bamboo-bridge.jpg",
+        "height": 781,
+        "artist": "Eerin25",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     },
     "dayTrips": {
@@ -2296,6 +2322,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tham_Lot_(cave),_Nam_Lod,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "מאה הונג סון": {
+        "path": "images/guides/pai/mae-hong-son.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chong_Kham_Lake_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "families": {
@@ -2547,6 +2581,26 @@ const GUIDE_PHOTOS = {
         "artist": "Oatz",
         "license": "Public domain",
         "source": "https://commons.wikimedia.org/wiki/File:Mekong_River_in_Khong_Chiam.jpg"
+      }
+    },
+    "families": {
+      "פסטיבל הנרות": {
+        "path": "images/guides/ubon-ratchathani/candle-festival.jpg",
+        "height": 750,
+        "artist": "PhiPhiUbon",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Buntharik_District_in_Ubon_Ratchathani_Candle_Festival_-_July_2026.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "couples": {
+      "שקיעה על נהר המון": {
+        "path": "images/guides/ubon-ratchathani/mun-river.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mun_River_in_Ubon_Ratchathani.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   }

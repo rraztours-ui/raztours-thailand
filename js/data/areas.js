@@ -453,6 +453,7 @@ const AREAS = {
       { n: "מרכז פאי", photo: { path: "images/guides/pai/walking-street.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pai_Walking_Street_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "רחוב השוק, מסעדות וברים, הכול בהליכה.", f: "צעירים, זוגות", c: "" },
       {
         n: "העמק",
+        photo: { path: "images/guides/pai/bamboo-bridge.jpg", height: 625, artist: "Eerin25", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
         d: "בונגלוס וריזורטים קטנים בין שדות, שקט ונוף הרים.",
         f: "זוגות, משפחות",
         c: "צריך קטנוע או הסעה.",
