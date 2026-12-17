@@ -3431,6 +3431,22 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Siam_Paragon_06.23.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "שוק פראטונם ופלטינום": {
+        "path": "images/guides/bangkok/platinum.jpg",
+        "height": 750,
+        "artist": "coolinsights",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Platinum_Fashion_Mall_Pratunam.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "טרמינל 21": {
+        "path": "images/guides/bangkok/terminal-21.jpg",
+        "height": 750,
+        "artist": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Terminal_21_Asok_Bangkok_20202021.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -3553,6 +3569,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Sunset_on_Promthep_Cape,_Phuket_island,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "קניון ג׳אנגסילון": {
+        "path": "images/guides/phuket/jungceylon.jpg",
+        "height": 667,
+        "artist": "Karelj",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jungceylon_Patong_Thajsko_2018_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -3651,6 +3675,14 @@ const GUIDE_PHOTOS = {
         "license": "Public domain",
         "source": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach_on_Ko_Samui.JPG",
         "licenseUrl": ""
+      },
+      "הגן הסודי של בודהה": {
+        "path": "images/guides/koh-samui/secret-buddha-garden.jpg",
+        "height": 750,
+        "artist": "אברהם שוורץ",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Secret_Buddha_Garden.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -3739,6 +3771,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_5.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "שוק הלילה בעיר קראבי": {
+        "path": "images/guides/krabi/walking-street.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Krabi_Walking_Street.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -3892,6 +3932,14 @@ const GUIDE_PHOTOS = {
         "artist": "Christophe95",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay,_Ko_Phi_Phi_Don.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "פילה לגון": {
+        "path": "images/guides/koh-phi-phi/pileh-lagoon.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pileh_Lagoon.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
