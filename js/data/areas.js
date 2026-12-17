@@ -402,7 +402,7 @@ const AREAS = {
   hua: {
     intro: "הואה הין היא עיר חוף משפחתית ונינוחה, לא רחוקה מבנגקוק.",
     areas: [
-      { n: "מרכז העיר ושוק הלילה", d: "מסעדות, שוק לילה ומלונות במרחק הליכה.", f: "זוגות, משפחות", c: "" },
+      { n: "מרכז העיר ושוק הלילה", photo: { path: "images/guides/hua-hin/night-market.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "מסעדות, שוק לילה ומלונות במרחק הליכה.", f: "זוגות, משפחות", c: "" },
       { n: "ריזורטים על החוף", photo: { path: "images/areas/hua-hin/beach.jpg", height: 602, artist: "Elmschrat", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:02_Hua_Hin_Beach.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "ריזורטים גדולים לאורך החוף, חלקם עם פארק מים.", f: "משפחות", c: "" },
       { n: "קאו טאקיאב (דרום)", d: "שקט, עם תצפית ומקדש על הגבעה.", f: "זוגות, מי שרוצה שקט", c: "" },
       {
@@ -435,9 +435,10 @@ const AREAS = {
   kan: {
     intro: "קנצ׳נבורי משלבת היסטוריה וטבע. רבים ישנים על הנהר.",
     areas: [
-      { n: "על נהר הקוואי", d: "מלונות ובתים צפים על הנהר, קרוב לגשר המפורסם.", f: "זוגות, משפחות", c: "" },
+      { n: "על נהר הקוואי", photo: { path: "images/guides/kanchanaburi/river-kwai.jpg", height: 450, artist: "David McKelvey from Brisbane, Australia", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }, d: "מלונות ובתים צפים על הנהר, קרוב לגשר המפורסם.", f: "זוגות, משפחות", c: "" },
       {
         n: "סאי יוק ואראוואן",
+        photo: { path: "images/guides/kanchanaburi/erawan.jpg", height: 535, artist: "FearOfMusic", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Erawan_Falls_4.JPG", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "ריזורטים בטבע, קרוב לפארק אראוואן ולמפלים.",
         f: "חובבי טבע, משפחות",
         c: "רחוק מהעיר.",
@@ -447,7 +448,7 @@ const AREAS = {
   pai: {
     intro: "פאי היא עיירה הררית קטנה. בוחרים בין המרכז לעמק.",
     areas: [
-      { n: "מרכז פאי", d: "רחוב השוק, מסעדות וברים, הכול בהליכה.", f: "צעירים, זוגות", c: "" },
+      { n: "מרכז פאי", photo: { path: "images/guides/pai/walking-street.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pai_Walking_Street_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "רחוב השוק, מסעדות וברים, הכול בהליכה.", f: "צעירים, זוגות", c: "" },
       {
         n: "העמק",
         d: "בונגלוס וריזורטים קטנים בין שדות, שקט ונוף הרים.",
@@ -460,7 +461,7 @@ const AREAS = {
     intro: "אובון ראצ׳תאני היא עיר בדרך לפארקים של איסאן.",
     areas: [
       { n: "מרכז העיר", d: "מלונות נוחים, מסעדות ושוק לילה.", f: "כולם", c: "" },
-      { n: "קונג צ׳יאם", d: "עיירה על נהר המקונג, קרוב לפארק פא טאם.", f: "חובבי טבע", c: "מספר מצומצם של בתי הארחה קטנים וריזורטים על הנהר." },
+      { n: "קונג צ׳יאם", photo: { path: "images/guides/ubon-ratchathani/khong-chiam.jpg", height: 480, artist: "Oatz", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Mekong_River_in_Khong_Chiam.jpg" }, d: "עיירה על נהר המקונג, קרוב לפארק פא טאם.", f: "חובבי טבע", c: "מספר מצומצם של בתי הארחה קטנים וריזורטים על הנהר." },
     ],
   },
   udo: {
@@ -469,6 +470,7 @@ const AREAS = {
       { n: "מרכז העיר", d: "מלונות ליד הקניונים ושוק הלילה.", f: "כולם", c: "" },
       {
         n: "בסיס לאגם הלוטוס האדום",
+        photo: { path: "images/guides/udon-thani/red-lotus-lake.jpg", height: 600, artist: "ToeHA", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Red_Lotus_Lake,_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "יוצאים מהעיר לביקור באגם, בעונת הפריחה.",
         f: "חובבי טבע וצילום",
         c: "עונת ביקור מומלצת לפריחה: דצמבר עד פברואר, בשעות הבוקר.",
@@ -478,7 +480,7 @@ const AREAS = {
   ayu: {
     intro: "רבים מגיעים לאיותאיה לביקור יומי מבנגקוק, אבל לילה אחד מאפשר לראות את החורבות מוארות.",
     areas: [
-      { n: "האי ההיסטורי", d: "בתוך העיר העתיקה, ליד החורבות.", f: "חובבי היסטוריה, זוגות", c: "" },
+      { n: "האי ההיסטורי", photo: { path: "images/guides/ayutthaya/historical-park.jpg", height: 533, artist: "Evilarry", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg" }, d: "בתוך העיר העתיקה, ליד החורבות.", f: "חובבי היסטוריה, זוגות", c: "" },
       { n: "על הנהר", d: "מלונות עם נוף לנהר ולמקדשים.", f: "זוגות, משפחות", c: "" },
     ],
   },
@@ -488,6 +490,7 @@ const AREAS = {
       { n: "ליד כניסת הפארק", d: "בונגלוס וריזורטים בתוך הג׳ונגל.", f: "משפחות, זוגות, חובבי טבע", c: "" },
       {
         n: "על אגם צ׳יאו לאן",
+        photo: { path: "images/guides/khao-sok/floating-bungalows.jpg", height: 534, artist: "Aleksandra B.", license: "Unsplash", source: "https://unsplash.com/photos/a-row-of-huts-sitting-on-top-of-a-body-of-water-MHLvBB08GkA", licenseUrl: "https://unsplash.com/license" },
         d: "בתים צפים על האגם לחוויה של לילה.",
         f: "מי שמחפש חוויה ייחודית",
         c: "תנאים בסיסיים יחסית.",
