@@ -258,5 +258,35 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg?width=1280",
   "path": "images/areas/koh-samui/choeng-mon.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Platinum_Fashion_Mall_Pratunam.jpg?width=1600",
+  "path": "images/guides/bangkok/platinum.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Terminal_21_Asok_Bangkok_20202021.jpg?width=1600",
+  "path": "images/guides/bangkok/terminal-21.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jungceylon_Patong_Thajsko_2018_1.jpg?width=1600",
+  "path": "images/guides/phuket/jungceylon.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pileh_Lagoon.jpg?width=1600",
+  "path": "images/guides/koh-phi-phi/pileh-lagoon.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Secret_Buddha_Garden.jpg?width=1600",
+  "path": "images/guides/koh-samui/secret-buddha-garden.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Krabi_Walking_Street.jpg?width=1600",
+  "path": "images/guides/krabi/walking-street.jpg",
+  "width": 1000
  }
 ]
