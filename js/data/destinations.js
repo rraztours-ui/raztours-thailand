@@ -894,6 +894,7 @@ const D = {
         {
           n: "Baan Ton Rak Boutique Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYmFhbl90b25fcmFrX2JvdXRpcXVlX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cha-baan-ton-rak-boutique-resort.jpg",
           stars: 3,
           t: "מלון בוטיק עם בריכה חיצונית וגינה",
           tier: 3,
@@ -1034,6 +1035,7 @@ const D = {
         {
           n: "Le Méridien Chiang Rai Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGVfbWVyaWRpZW5fY2hpYW5nX3JhaV9yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/cri-le-meridien-chiang-rai-resort.jpg",
           stars: 5,
           t: "על נהר קוק · לינה בסגנון ריזורט",
           tier: 5,
@@ -1041,6 +1043,7 @@ const D = {
         {
           n: "The Riverie by Katathani",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX3JpdmVyaWVfYnlfa2F0YXRoYW5pX3NoYV9leHRyYV9wbHVzIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cri-the-riverie-by-katathani.jpg",
           stars: 5,
           t: "ליד נהר קוק · ריזורט בתוך אזור העיר",
           tier: 5,
@@ -1048,6 +1051,7 @@ const D = {
         {
           n: "Wiang Inn Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoid2lhbmdfaW5uIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cri-wiang-inn-hotel.jpg",
           stars: 4,
           t: "רחוב פהוניותין במרכז העיר · בריכה חיצונית ומסעדה",
           tier: 4,
@@ -1055,6 +1059,7 @@ const D = {
         {
           n: "Mora Boutique Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibW9yYV9ib3V0aXF1ZV9ob3RlbCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cri-mora-boutique-hotel.jpg",
           stars: 5,
           t: "רחוב אוטראקיט במרכז העיר · בריכה, בריכת ילדים וספא",
           tier: 3,
@@ -1069,6 +1074,7 @@ const D = {
         {
           n: "Hi Chiangrai Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaGlfY2hpYW5ncmFpX2hvdGVsIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cri-hi-chiangrai-hotel.jpg",
           stars: 3,
           t: "רחוב פהוניותין במרכז העיר · בריכה מקורה ומסעדה",
           tier: 3,
@@ -1076,6 +1082,7 @@ const D = {
         {
           n: "Chedi Chiangrai Boutique Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia2FubGF5YV9wbGFjZSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cri-chedi-chiangrai-boutique-hotel.jpg",
           stars: 3,
           t: "אזור רחוב ג׳ט יוד במרכז העיר · בית הארחה בוטיק",
           tier: 3,
@@ -1083,6 +1090,7 @@ const D = {
         {
           n: "B2 Night Bazaar Chiang Rai",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYjJfbmlnaHRfYmF6YWFyX2NoaWFuZ19yYWlfaG90ZWwiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/cri-b2-night-bazaar-chiang-rai.jpg",
           stars: 2,
           t: "מרכז צ׳יאנג ראי · מלון פשוט במרחק הליכה משוק הלילה, עם חניה",
           tier: 2,
@@ -1090,6 +1098,7 @@ const D = {
         {
           n: "Diamond Park Inn Chiang Rai Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiZGlhbW9uZF9wYXJrX2lubl9jaGlhbmdyYWlfX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cri-diamond-park-inn-chiang-rai-resort.jpg",
           stars: 4,
           t: "בריכה חיצונית ובריכת ילדים · חניה במקום",
           tier: 4,
@@ -1206,6 +1215,7 @@ const D = {
         {
           n: "Hua Hin Marriott Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibWFycmlvdHRfaHVhX2hpbl9yZXNvcnRfc3BhIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/hua-hua-hin-marriott-resort-spa.jpg",
           stars: 5,
           t: "על החוף, באזור מרכזי · דוגמה לריזורט למשפחות",
           tier: 5,
@@ -1213,6 +1223,7 @@ const D = {
         {
           n: "Hilton Hua Hin Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaGlsdG9uX2h1YV9oaW5fcmVzb3J0X19zcGEiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/hua-hilton-hua-hin-resort-spa.jpg",
           stars: 5,
           t: "על החוף במרכז הואה הין · קרוב למסעדות העיר",
           tier: 5,
@@ -1220,6 +1231,7 @@ const D = {
         {
           n: "City Beach Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2l0eV9iZWFjaF9yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/hua-city-beach-resort.jpg",
           stars: 3,
           t: "רחוב דמנן קאסם במרכז הואה הין · בריכת גג",
           tier: 3,
@@ -1227,6 +1239,7 @@ const D = {
         {
           n: "The Standard",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX3N0YW5kYXJkX2h1YV9oaW4iLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/hua-the-standard.jpg",
           stars: 5,
           t: "מלון · ריזורט על החוף בהואה הין",
           tier: 5,
@@ -1234,6 +1247,7 @@ const D = {
         {
           n: "Laksasubha Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYmFhbl9sYWtzYXN1YmhhX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/hua-laksasubha-resort.jpg",
           stars: 4,
           t: "רחוב נרסדמרי במרכז הואה הין · על החוף, עם שתי בריכות",
           tier: 4,
@@ -1241,6 +1255,7 @@ const D = {
         {
           n: "Veranda Lodge",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidmVyYW5kYV9sb2RnZSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/hua-veranda-lodge.jpg",
           stars: 4,
           t: "על החוף · בריכה חיצונית ואזור חוף פרטי",
           tier: 4,
@@ -1248,6 +1263,7 @@ const D = {
         {
           n: "Centara Grand Beach Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2VudGFyYV9ncmFuZF9iZWFjaF9yZXNvcnRfX3ZpbGxhc19odWFfaGluIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/hua-centara-grand-beach-resort.jpg",
           stars: 5,
           t: "רחוב דמנן קאסם, על החוף · מועדון ילדים, ספא ומגרשי טניס",
           tier: 5,
@@ -1262,6 +1278,7 @@ const D = {
         {
           n: "Capenidhra Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2FwZV9uaWRocmFfaG90ZWxfaHVhX2hpbiIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/hua-capenidhra-hotel.jpg",
           stars: 5,
           t: "מלון · מלון חוף בהואה הין",
           tier: 4,
@@ -1269,6 +1286,7 @@ const D = {
         {
           n: "Hua Hin Loft",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2l0aW5fbG9mdF9odWFfaGluIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/hua-hua-hin-loft.jpg",
           stars: 3,
           t: "מלון · מלון בהואה הין",
           tier: 3,
@@ -1291,6 +1309,7 @@ const D = {
         {
           n: "Tawaen beach resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGF3YWVuX2JlYWNoX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/kol-tawaen-beach-resort.jpg",
           stars: 3,
           t: "חוף טאוואן · על החוף, עם מסעדה",
           tier: 3,
@@ -1298,6 +1317,7 @@ const D = {
         {
           n: "Koh Larn Riviera",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia29oX2xhcm5fcml2aWVyYSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/kol-koh-larn-riviera.jpg",
           stars: 3,
           t: "בין חוף טא יאי לחוף טאוואן · בריכה ובריכת ילדים, במרחק הליכה ממזח נא באן",
           tier: 3,
@@ -1305,6 +1325,7 @@ const D = {
         {
           n: "Tasana Koh Larn Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGFzYW5hX2Jhcl9hbmRfbHV4dXJ5X3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/kol-tasana-koh-larn-resort.jpg",
           stars: 3,
           t: "אתר המלון · קו לאן",
           tier: 3,
@@ -1312,6 +1333,7 @@ const D = {
         {
           n: "Lareena Resort by the Sea",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGFyZWVuYV9yZXNvcnRfYnlfdGhlX3NlYV9rb2hfbGFuIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/kol-lareena-resort-by-the-sea.jpg",
           stars: 3,
           t: "אתר המלון · קו לאן",
           tier: 3,
@@ -1326,6 +1348,7 @@ const D = {
         {
           n: "Suntosa Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoic3VudG9zYV9yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/kol-suntosa-resort.jpg",
           stars: 3,
           t: "אתר המלון · קו לאן",
           tier: 3,
@@ -1444,6 +1467,7 @@ const D = {
         {
           n: "JW Marriott Khao Lak Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiandfbWFycmlvdHRfa2hhb19sYWtfcmVzb3J0X2FuZF9zcGEiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-jw-marriott-khao-lak-resort-spa.jpg",
           stars: 5,
           t: "קוק קאק · ריזורט גדול על החוף, מתאים למשפחות",
           tier: 5,
@@ -1451,6 +1475,7 @@ const D = {
         {
           n: "Pullman Khao Lak Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoicHVsbG1hbl9raGFvX2xha19yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-pullman-khao-lak-resort.jpg",
           stars: 5,
           t: "פקרנג · ריזורט על החוף, שקט",
           tier: 5,
@@ -1458,6 +1483,7 @@ const D = {
         {
           n: "The Sarojin",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX3Nhcm9qaW4iLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-the-sarojin.jpg",
           stars: 5,
           t: "פקרנג · ריזורט בוטיק על החוף שמקבל אורחים מגיל 10",
           tier: 5,
@@ -1465,6 +1491,7 @@ const D = {
         {
           n: "Le Méridien Khao Lak Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGVfbWVyaWRpZW5fa2hhb2xha19yZXNvcnRfc3BhIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/lak-le-meridien-khao-lak-resort-spa.jpg",
           stars: 5,
           t: "באנג סאק · ריזורט גדול על החוף",
           tier: 5,
@@ -1472,6 +1499,7 @@ const D = {
         {
           n: "La Vela Khao Lak",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGFfdmVsYV9raGFvX2xhayIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lak-la-vela-khao-lak.jpg",
           stars: 5,
           t: "קאו לאק · ריזורט מודרני על החוף עם חדרי משפחה",
           tier: 5,
@@ -1479,6 +1507,7 @@ const D = {
         {
           n: "Ramada Resort by Wyndham Khao Lak",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoicmFtYWRhX2toYW9fbGFrX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lak-ramada-resort-by-wyndham-khao-lak.jpg",
           stars: 5,
           t: "באנג ניאנג · על החוף, קרוב לשוק",
           tier: 4,
@@ -1486,6 +1515,7 @@ const D = {
         {
           n: "Moracea by Khao Lak Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibW9yYWNlYV9ieV9raGFvX2xha19yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-moracea-by-khao-lak-resort.jpg",
           stars: 5,
           t: "באנג ניאנג · צעדים מהחוף",
           tier: 4,
@@ -1493,6 +1523,7 @@ const D = {
         {
           n: "The Waters Khao Lak by Katathani",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX3dhdGVyc19raGFvX2xha19ieV9rYXRhdGhhbmkiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-the-waters-khao-lak-by-katathani.jpg",
           stars: 4,
           t: "נאנג טונג · קרוב למסעדות ולחוף",
           tier: 3,
@@ -1500,6 +1531,7 @@ const D = {
         {
           n: "The Little Shore Khao Lak by Katathani",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX2xpdHRsZV9zaG9yZV9ieV9rYXRhdGhhbmlfa2hhb19sYWsiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lak-the-little-shore-khao-lak-by-katathani.jpg",
           stars: 5,
           t: "נאנג טונג · צעדים מהחוף",
           tier: 3,
