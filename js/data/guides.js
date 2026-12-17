@@ -2267,12 +2267,12 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "ארמון באנג פה אין": {
-        "path": "images/guides/ayutthaya/bang-pa-in.jpg",
-        "height": 252,
-        "artist": "Stefan Fussan",
-        "license": "CC BY-SA 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_summer_palace,_Ayutthaya_province,_Thailand.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        "path": "images/guides/ayutthaya/bang-pa-in-hall.jpg",
+        "height": 750,
+        "artist": "Chainwit.",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_-_Ishavaraya_Divya_Asna_Hall_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B9%84%E0%B8%AD%E0%B8%A8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%A2%E0%B9%8C%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B8%AD%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C_%282025%29_-_img_02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "וואט צ׳איוואטנאראם": {
         "path": "images/guides/ayutthaya/ayutthaya.jpg",

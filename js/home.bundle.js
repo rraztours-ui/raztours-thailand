@@ -2120,6 +2120,7 @@ const AREAS = {
       },
       {
         n: "צפון האי (לאם טונג ולו בגאו)",
+        photo: { path: "images/areas/koh-phi-phi/laem-tong.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Laemtong_Beach.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "ריזורטים מבודדים על חופים לבנים, מגיעים בסירה.",
         f: "ירח דבש, מי שרוצה שקט מוחלט",
         c: "יציאה לכפר רק בסירה.",
@@ -2197,6 +2198,7 @@ const AREAS = {
       },
       {
         n: "ליפה נוי (מערב)",
+        photo: { path: "images/areas/koh-samui/lipa-noi-beach.jpg", height: 600, artist: "Kim Carter", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "שקיעות, מים רגועים וחוף שקט.",
         f: "משפחות עם ילדים קטנים, זוגות",
         c: "רחוק מהמסעדות והשופינג.",
@@ -2430,7 +2432,7 @@ const AREAS = {
   sok: {
     intro: "בקאו סוק ישנים בתוך הג׳ונגל או על האגם.",
     areas: [
-      { n: "ליד כניסת הפארק", d: "בונגלוס וריזורטים בתוך הג׳ונגל.", f: "משפחות, זוגות, חובבי טבע", c: "" },
+      { n: "ליד כניסת הפארק", photo: { path: "images/areas/khao-sok/park-entrance.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Khao_Sok_National_Park_entrance.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "בונגלוס וריזורטים בתוך הג׳ונגל.", f: "משפחות, זוגות, חובבי טבע", c: "" },
       {
         n: "על אגם צ׳יאו לאן",
         photo: { path: "images/guides/khao-sok/floating-bungalows.jpg", height: 534, artist: "Aleksandra B.", license: "Unsplash", source: "https://unsplash.com/photos/a-row-of-huts-sitting-on-top-of-a-body-of-water-MHLvBB08GkA", licenseUrl: "https://unsplash.com/license" },
@@ -4732,12 +4734,12 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "ארמון באנג פה אין": {
-        "path": "images/guides/ayutthaya/bang-pa-in.jpg",
-        "height": 252,
-        "artist": "Stefan Fussan",
-        "license": "CC BY-SA 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_summer_palace,_Ayutthaya_province,_Thailand.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        "path": "images/guides/ayutthaya/bang-pa-in-hall.jpg",
+        "height": 750,
+        "artist": "Chainwit.",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bang_Pa-in_-_Ishavaraya_Divya_Asna_Hall_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B9%84%E0%B8%AD%E0%B8%A8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%A2%E0%B9%8C%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B8%AD%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C_%282025%29_-_img_02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "וואט צ׳איוואטנאראם": {
         "path": "images/guides/ayutthaya/ayutthaya.jpg",

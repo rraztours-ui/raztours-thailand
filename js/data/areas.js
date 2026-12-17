@@ -177,6 +177,7 @@ const AREAS = {
       },
       {
         n: "צפון האי (לאם טונג ולו בגאו)",
+        photo: { path: "images/areas/koh-phi-phi/laem-tong.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Laemtong_Beach.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "ריזורטים מבודדים על חופים לבנים, מגיעים בסירה.",
         f: "ירח דבש, מי שרוצה שקט מוחלט",
         c: "יציאה לכפר רק בסירה.",
@@ -254,6 +255,7 @@ const AREAS = {
       },
       {
         n: "ליפה נוי (מערב)",
+        photo: { path: "images/areas/koh-samui/lipa-noi-beach.jpg", height: 600, artist: "Kim Carter", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "שקיעות, מים רגועים וחוף שקט.",
         f: "משפחות עם ילדים קטנים, זוגות",
         c: "רחוק מהמסעדות והשופינג.",
@@ -487,7 +489,7 @@ const AREAS = {
   sok: {
     intro: "בקאו סוק ישנים בתוך הג׳ונגל או על האגם.",
     areas: [
-      { n: "ליד כניסת הפארק", d: "בונגלוס וריזורטים בתוך הג׳ונגל.", f: "משפחות, זוגות, חובבי טבע", c: "" },
+      { n: "ליד כניסת הפארק", photo: { path: "images/areas/khao-sok/park-entrance.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Khao_Sok_National_Park_entrance.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "בונגלוס וריזורטים בתוך הג׳ונגל.", f: "משפחות, זוגות, חובבי טבע", c: "" },
       {
         n: "על אגם צ׳יאו לאן",
         photo: { path: "images/guides/khao-sok/floating-bungalows.jpg", height: 534, artist: "Aleksandra B.", license: "Unsplash", source: "https://unsplash.com/photos/a-row-of-huts-sitting-on-top-of-a-body-of-water-MHLvBB08GkA", licenseUrl: "https://unsplash.com/license" },
