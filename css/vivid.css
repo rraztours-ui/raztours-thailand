@@ -356,3 +356,30 @@ a.phone::before,
   .g-toc a { min-height: 34px; padding-block: 4px; }
   .g-sec { scroll-margin-top: 140px; }
 }
+/* רשימות לפי יעד (כשר, אטרקציות, מלונות): חץ קטן שמראה שהשורה נפתחת */
+.guide-library > details:not(.trip-map) > summary,
+details[data-destination] > summary,
+#kosher details:not(.trip-map) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.guide-library > details:not(.trip-map) > summary::after,
+details[data-destination] > summary::after,
+#kosher details:not(.trip-map) > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid #0d6151;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.guide-library > details[open]:not(.trip-map) > summary::after,
+details[data-destination][open] > summary::after,
+#kosher details[open]:not(.trip-map) > summary::after {
+  transform: rotate(-135deg);
+}

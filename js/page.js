@@ -51,3 +51,9 @@
     });
   }
 }
+
+/* עמוד הכשר במובייל: רק היעד הראשון פתוח, והשאר נפתחים בלחיצה, כדי שיראו מיד את רשימת היעדים */
+if (matchMedia("(max-width: 760px)").matches)
+  document.querySelectorAll(".topic-body .guide-library > details[open]").forEach((d, i) => {
+    if (i > 0) d.open = false;
+  });

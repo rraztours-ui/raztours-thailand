@@ -7534,6 +7534,11 @@ if (location.hash === "#quiz" || step > 0 || A[0] != null) {
 }
 renderFilters();
 renderCards();
+/* לשונית הכשר במובייל: רק היעד הראשון פתוח, והשאר נפתחים בלחיצה */
+if (matchMedia("(max-width: 760px)").matches)
+  document.querySelectorAll("#kosher .guide-library > details[open]").forEach((d, i) => {
+    if (i > 0) d.open = false;
+  });
 ;
 /* navigation.js */
 /* ניווט בין נושאי המדריך בעמוד הראשי (הלשוניות שב־.guide-nav) */
