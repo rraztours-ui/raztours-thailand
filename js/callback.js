@@ -138,6 +138,13 @@
     fab.textContent = "חזרו אליי";
     fab.hidden = true;
     document.body.appendChild(fab);
-    new IntersectionObserver(([en]) => (fab.hidden = en.isIntersecting)).observe(hero);
+    /* הכפתור מוסתר כל עוד רואים את תמונת הפתיחה או כפתור "חזרו אליי" אחר, כדי שלא יופיעו שניים יחד */
+    const seen = new Set();
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+      fab.hidden = seen.size > 0;
+    });
+    watch.observe(hero);
+    document.querySelectorAll("[data-callback]").forEach((b) => b !== fab && watch.observe(b));
   }
 }

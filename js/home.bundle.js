@@ -3894,12 +3894,12 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "חוף נופארט תארה": {
-        "path": "images/guides/krabi/noppharat-thara.jpg",
-        "height": 189,
-        "artist": "kallerna",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Hat_Noppharat_Thara_beach_8.jpg"
+        "path": "images/areas/krabi/nopparat-thara.jpg",
+        "height": 564,
+        "artist": "Marcin Konsek",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi%2C_Pla%C5%BCa_Nopparat_Thara_%2802%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "couples": {
@@ -6094,7 +6094,14 @@ const areaPhoto = (a) => {
     fab.textContent = "חזרו אליי";
     fab.hidden = true;
     document.body.appendChild(fab);
-    new IntersectionObserver(([en]) => (fab.hidden = en.isIntersecting)).observe(hero);
+    /* הכפתור מוסתר כל עוד רואים את תמונת הפתיחה או כפתור "חזרו אליי" אחר, כדי שלא יופיעו שניים יחד */
+    const seen = new Set();
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+      fab.hidden = seen.size > 0;
+    });
+    watch.observe(hero);
+    document.querySelectorAll("[data-callback]").forEach((b) => b !== fab && watch.observe(b));
   }
 }
 ;
