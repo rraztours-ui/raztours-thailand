@@ -3447,6 +3447,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Terminal_21_Asok_Bangkok_20202021.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "קרב מואי תאי": {
+        "path": "images/guides/bangkok/muay-thai.jpg",
+        "height": 750,
+        "artist": "BrokenSphere",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Muay_Thai_match_at_Rajadamnern_Stadium_2007-05-20_15.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     },
     "dayTrips": {
@@ -3853,6 +3861,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "מפל טאן סדט": {
+        "path": "images/guides/koh-phangan/than-sadet.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Than_Sadet_Waterfall_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
