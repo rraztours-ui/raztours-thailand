@@ -778,5 +778,10 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya_beach_from_view_point.jpg?width=1600",
   "path": "images/guides/pattaya/viewpoint.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Enten-NongPrajak-UdonThani.jpg?width=1600",
+  "path": "images/guides/udon-thani/nong-prajak-ducks.jpg",
+  "width": 1000
  }
 ]
