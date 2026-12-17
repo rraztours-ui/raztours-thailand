@@ -454,6 +454,7 @@ const D = {
         {
           n: "Lanta Sand Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGFudGFfc2FuZF9yZXNvcnRfX3NwYSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lan-lanta-sand-resort-spa.jpg",
           stars: 4,
           t: "לונג ביץ׳ (פרא אה) · לינה על החוף במערב האי",
           tier: 4,
@@ -469,6 +470,7 @@ const D = {
         {
           n: "The Lazy Lodge",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhlX2xhenlfbG9kZ2VfMiIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lan-the-lazy-lodge.jpg",
           stars: 4,
           t: "חוף קלונג קונג · על החוף, עם בריכה חיצונית ומסעדה",
           tier: 2,
@@ -476,6 +478,7 @@ const D = {
         {
           n: "Tropicana Lanta Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2hhd19rYV9jaGVyX3Ryb3BpY2FuYV9sYW50YV9yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lan-tropicana-lanta-resort.jpg",
           stars: 3,
           t: "בריכה חיצונית ובריכת ילדים",
           tier: 3,
@@ -490,6 +493,7 @@ const D = {
         {
           n: "Lanta Riviera Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGFudGFfcml2aWVyYV9yZXNvcnQiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lan-lanta-riviera-resort.jpg",
           stars: 3,
           t: "על החוף · פארק מים ומועדון ילדים",
           tier: 3,
@@ -497,6 +501,7 @@ const D = {
         {
           n: "Lanta Emerald Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibGFudGFfZW1lcmFsZF9idW5nYWxvdyIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lan-lanta-emerald-resort.jpg",
           stars: 3,
           t: "על החוף · בריכה, בריכת ילדים ומסעדה",
           tier: 4,
@@ -504,6 +509,7 @@ const D = {
         {
           n: "Alanta Villa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYWxhbnRhX3ZpbGxhXzIiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lan-alanta-villa.jpg",
           stars: 4,
           t: "חוף קלונג קונג · וילות עם בריכה פרטית",
           tier: 3,
@@ -511,6 +517,7 @@ const D = {
         {
           n: "Banana Beach Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYmFuYW5hX2JlYWNoX3Jlc29ydF8yIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/lan-banana-beach-hotel.jpg",
           stars: 3,
           t: "חוף קלונג דאו · על החוף, עם בריכה חיצונית",
           tier: 3,
@@ -737,6 +744,7 @@ const D = {
         {
           n: "Koh Tao Cabana",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia29oX3Rhb19jYWJhbmFfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/tao-koh-tao-cabana.jpg",
           stars: 4,
           t: "חוף סאירי · בסיס לחופשת חוף",
           tier: 4,
@@ -744,6 +752,7 @@ const D = {
         {
           n: "Sairee Hut Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoic2FpcmVlX2h1dF9kaXZlX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/tao-sairee-hut-resort.jpg",
           stars: 3,
           t: "חוף סאירי · בסיס לטיול באזור החוף",
           tier: 3,
@@ -751,6 +760,7 @@ const D = {
         {
           n: "Ananda Villa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYW5hbmRhX3ZpbGxhIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/tao-ananda-villa.jpg",
           stars: 3,
           t: "מאה האד · על החוף, עם מסעדה",
           tier: 3,
@@ -758,6 +768,7 @@ const D = {
         {
           n: "Assava Dive Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYXNzYXZhX2RpdmVfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/tao-assava-dive-resort.jpg",
           stars: 3,
           t: "מפרץ צ׳אלוק באן קאו בדרום האי · על החוף, עם בריכה ומרכז צלילה",
           tier: 3,
@@ -765,6 +776,7 @@ const D = {
         {
           n: "Sairee View Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoic2FpcmVlX3ZpZXdfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/tao-sairee-view-resort.jpg",
           stars: 3,
           t: "ריזורט עם בריכה חיצונית ונוף",
           tier: 3,
@@ -772,6 +784,7 @@ const D = {
         {
           n: "Thalassa Hotel",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoidGhhbGFzc2FfNCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/tao-thalassa-hotel.jpg",
           stars: 3,
           t: "סאירי · כמה דקות הליכה מהחוף, ליד סאירי פלאזה",
           tier: 3,
@@ -786,6 +799,7 @@ const D = {
         {
           n: "Cape Shark Pool Villas",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2FwZV9zaGFya19wb29sX3ZpbGxhcyIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/tao-cape-shark-pool-villas.jpg",
           stars: 4,
           t: "מלון · וילות עם בריכות פרטיות בקו טאו",
           tier: 4,
@@ -793,6 +807,7 @@ const D = {
         {
           n: "Haadtien Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaGFhZHRpZW5fYmVhY2hfcmVzb3J0XzIiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/tao-haadtien-resort.jpg",
           stars: 5,
           t: "על החוף · חוף פרטי ובריכה עם נוף",
           tier: 4,
@@ -823,6 +838,7 @@ const D = {
         {
           n: "KC Grande Resort Koh Chang",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia2NfZ3JhbmRlX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cha-kc-grande-resort-koh-chang.jpg",
           stars: 5,
           t: "ווייט סנד ביץ׳",
           tier: 4,
@@ -830,6 +846,7 @@ const D = {
         {
           n: "Centara Koh Chang Tropicana Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiY2VudGFyYV9rb2hfY2hhbmdfdHJvcGljYW5hX3Jlc29ydF8zIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cha-centara-koh-chang-tropicana-resort.jpg",
           stars: 4,
           t: "קלונג פראו · חלופה לרצועת ווייט סנד",
           tier: 4,
@@ -837,6 +854,7 @@ const D = {
         {
           n: "White Sand Beach Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoid2hpdGVfc2FuZF9iZWFjaF9yZXNvcnRfMiIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cha-white-sand-beach-resort.jpg",
           stars: 3,
           t: "ווייט סנד ביץ׳ · בונגלוס על החוף, עם מסעדה",
           tier: 3,
@@ -844,6 +862,7 @@ const D = {
         {
           n: "Siam Bay Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoic2lhbV9iYXlfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cha-siam-bay-resort.jpg",
           stars: 3,
           t: "חוף קאי בה · על החוף, עם בריכה ובריכת ילדים",
           tier: 3,
@@ -851,6 +870,7 @@ const D = {
         {
           n: "Annika Koh Chang",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoicmFtYXlhbmFfa29oX2NoYW5nX3Jlc29ydF9fc3BhIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cha-annika-koh-chang.jpg",
           stars: 3,
           t: "מלון · ריזורט באזור קלונג פראו בקו צ׳אנג",
           tier: 4,
@@ -858,6 +878,7 @@ const D = {
         {
           n: "Barali Beach Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYmFyYWxpX2JlYWNoX3Jlc29ydCIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cha-barali-beach-resort-spa.jpg",
           stars: 4,
           t: "על החוף · ריזורט עם בריכה חיצונית ואזור חוף פרטי",
           tier: 4,
@@ -865,6 +886,7 @@ const D = {
         {
           n: "The Splash",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoia29oX2NoYW5nX2dyYW5kX2NhYmFuYSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/cha-the-splash.jpg",
           stars: 4,
           t: "חוף קלונג פראו · על החוף, עם פארק מים, מגלשות ובריכת ילדים",
           tier: 3,
