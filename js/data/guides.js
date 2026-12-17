@@ -1966,9 +1966,27 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_railway_station_2.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "שוק סיקדה": {
+        "path": "images/guides/hua-hin/cicada-market.jpg",
+        "height": 667,
+        "artist": "Wutthichai Charoenburi",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cicada_Hua_Hin_Night_Market.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {},
+    "couples": {
+      "כרם מונסון ואלי": {
+        "path": "images/guides/hua-hin/monsoon-valley.jpg",
+        "height": 664,
+        "artist": "josef knecht",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Hills_Monsoon_Valley_Vineyard_-_panoramio_-_josef_knecht.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    }
   },
   "kol": {
     "mustSee": {
@@ -2024,6 +2042,14 @@ const GUIDE_PHOTOS = {
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/",
         "height": 667
+      },
+      "מוזיאון מסילת תאילנד–בורמה": {
+        "path": "images/guides/kanchanaburi/railway-centre.jpg",
+        "height": 642,
+        "artist": "Gasson nz",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Centre.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {}
@@ -2045,6 +2071,22 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מרכז פאי": {
+        "path": "images/guides/pai/walking-street.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pai_Walking_Street_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מפל מו פאנג": {
+        "path": "images/guides/pai/mo-paeng.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_Waterfall_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -2055,6 +2097,24 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tham_Lot_(cave),_Nam_Lod,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "families": {
+      "כפר סנטיצ׳ון": {
+        "path": "images/guides/pai/santichon.jpg",
+        "height": 750,
+        "artist": "WalkOnWater93",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Santichon_Village.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "תצפית יון לאי": {
+        "path": "images/guides/pai/yun-lai.jpg",
+        "height": 563,
+        "artist": "Visions of Domino",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yun_Lai_Viewpoint%2C_Pai_%2823300304183%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   },
