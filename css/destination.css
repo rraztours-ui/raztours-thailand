@@ -268,7 +268,7 @@ body:has(.g-dock) .cookie-bar{bottom:92px}
 /* סרגל תחתון: בניית מסלול, "חזרו אליי" ווואטסאפ כאייקון */
 .g-dock .btn.call-me{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;white-space:nowrap}
 .g-dock .btn.hot{white-space:nowrap}
-.g-dock .btn.wa{flex:0 0 48px;width:48px;padding:0;font-size:0;gap:0}
+.g-dock .btn.wa{flex:0 0 48px;width:48px;padding:0;gap:0}
 .g-dock .btn.wa::before{inline-size:24px;block-size:24px;margin:0}
 .g-plan .btn.call-me{border-color:transparent}
 @media (max-width:560px){.g-plan p{flex:1 1 100%}.g-plan .btn{flex:1 1 0;padding-inline:10px;white-space:nowrap}}

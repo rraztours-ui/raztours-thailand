@@ -89,7 +89,7 @@ ${head
     ${t.plan ? `<aside class="g-plan" aria-label="תכנון מסלול"><p><b>${attr(t.plan)}</b> בונים מסלול בכמה קליקים ומקבלים הצעה מותאמת: לילות, מעברים ומלונות.</p><a class="btn hot" href="/#quiz">בנו מסלול לתאילנד</a><button type="button" class="btn call-me" data-callback="plan">חזרו אליי</button></aside>` : ""}
     ${toc ? `<nav class="g-toc" aria-label="תוכן העמוד">${toc}</nav>` : ""}
     <main class="g-main" id="guide" tabindex="-1">${body}${related(t.slug)}</main>
-    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">בנו מסלול</a><button type="button" class="btn call-me" data-callback="dock">חזרו אליי</button><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
+    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/#quiz">בנו מסלול</a><button type="button" class="btn call-me" data-callback="dock">חזרו אליי</button><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent("שלום RAZ TOURS! אשמח לתכנן טיול לתאילנד")}" target="_blank" rel="noopener" aria-label="וואטסאפ (נפתח בחלון חדש)"></a></div>
     ${footer(guideList)}
   </body>
 </html>

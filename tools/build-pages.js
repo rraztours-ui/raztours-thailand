@@ -174,7 +174,7 @@ ${head
     <nav class="g-toc" aria-label="תוכן המדריך">${g.toc}<a href="#faq">שאלות נפוצות</a></nav>
     <aside class="g-plan" aria-label="תכנון מסלול"><p><b>רוצים את ${attr(g.name)} בטיול שלכם?</b> בונים מסלול בכמה קליקים ומקבלים הצעה מותאמת: לילות, מעברים ומלונות.</p><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול ל${attr(g.name.split(" · ")[0])}</a><button type="button" class="btn call-me" data-callback="plan">חזרו אליי</button></aside>
     <main class="g-main g-fold" id="guide" tabindex="-1">${g.body}${faqHtml}${related("")}</main>
-    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול</a><button type="button" class="btn call-me" data-callback="dock">חזרו אליי</button><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
+    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול</a><button type="button" class="btn call-me" data-callback="dock">חזרו אליי</button><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener" aria-label="וואטסאפ (נפתח בחלון חדש)"></a></div>
     ${footer(GUIDE_LIST)}
   </body>
 </html>
