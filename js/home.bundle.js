@@ -3517,6 +3517,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Main_House_of_Jim_Thompson_photo_Don_Ramey_Logan.jpg"
+      },
+      "מהאנאקון סקיווק": {
+        "path": "images/guides/bangkok/mahanakhon.jpg",
+        "height": 1334,
+        "artist": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mahanakhon_2019_Novembre.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -4029,6 +4037,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Warorot_market_2.jpg"
+      },
+      "הכפר מאה קמפונג": {
+        "path": "images/guides/chiang-mai/mae-kampong.jpg",
+        "height": 667,
+        "artist": "Zeuzcloud8",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%81%E0%B8%B3%E0%B8%9B%E0%B8%AD%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     "dayTrips": {
@@ -4337,6 +4353,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mae_Sai_and_Tachilek_Border_Towns_20250118_%28III%29.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "דוי מאה סלונג": {
+        "path": "images/guides/chiang-rai/mae-salong.jpg",
+        "height": 639,
+        "artist": "Takeaway",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2019_01_Martyrs%27_Memorial_Hall_of_the_KMT_Doi_Mae_Salong_02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "families": {
@@ -4648,7 +4672,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {
+      "מקדש פו טוק": {
+        "path": "images/guides/udon-thani/wat-phu-tok.jpg",
+        "height": 750,
+        "artist": "Carly 64",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Phu_Tok.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    }
   },
   "ubo": {
     "mustSee": {
@@ -4675,9 +4708,25 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sam_Phan_Bok_20251226.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "וואט סירינדהורן": {
+        "path": "images/guides/ubon-ratchathani/wat-sirindhorn.jpg",
+        "height": 667,
+        "artist": "Supanut Arunoprayote",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Sirindhorn_Wararam_Phu_Phrao_20251227.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {
+      "קונג צ׳יאם": {
+        "path": "images/guides/ubon-ratchathani/khong-chiam.jpg",
+        "height": 600,
+        "artist": "Oatz",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mekong_River_in_Khong_Chiam.jpg"
+      }
+    }
   }
 };
 
