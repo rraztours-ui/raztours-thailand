@@ -1,0 +1,27 @@
+# מוריד תמונות חדשות לאתר בכל פעם ש־tools/photo-queue.json משתנה, ושומר אותן ב־main.
+name: photos
+on:
+  push:
+    branches: [main]
+    paths: [tools/photo-queue.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: photos
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python tools/fetch-photos.py
+        continue-on-error: true
+      - name: שמירת התמונות
+        run: |
+          git config user.name "RAZ TOURS"
+          git config user.email "rraztours-ui@users.noreply.github.com"
+          git add -A images photos
+          git diff --cached --quiet || (git commit -m "תמונות חדשות" && git pull --rebase && git push)
