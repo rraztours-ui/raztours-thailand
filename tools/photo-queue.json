@@ -828,5 +828,40 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Laemtong_Beach.jpg?width=1280",
   "path": "images/areas/koh-phi-phi/laem-tong.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg?width=1600",
+  "path": "images/guides/pai/bamboo-bridge.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chong_Kham_Lake_1.jpg?width=1600",
+  "path": "images/guides/pai/mae-hong-son.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buntharik_District_in_Ubon_Ratchathani_Candle_Festival_-_July_2026.jpg?width=1600",
+  "path": "images/guides/ubon-ratchathani/candle-festival.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mun_River_in_Ubon_Ratchathani.jpg?width=1600",
+  "path": "images/guides/ubon-ratchathani/mun-river.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Night_Bazaar_-_0001.jpg?width=1600",
+  "path": "images/guides/chiang-rai/night-bazaar.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2014_0601_Mae_Salong_tea_plantations.jpg?width=1600",
+  "path": "images/guides/chiang-rai/tea-plantations.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon_Ratchathani_market_building.jpg?width=1280",
+  "path": "images/areas/ubon-ratchathani/city-market.jpg",
+  "width": 800
  }
 ]
