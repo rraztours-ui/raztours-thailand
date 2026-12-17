@@ -1022,6 +1022,14 @@ const GUIDE_PHOTOS = {
         "source": "https://unsplash.com/photos/iconsiam-skyscrapers-on-chao-phraya-river-YzRcev5dgpY",
         "license": "Unsplash",
         "licenseUrl": "https://unsplash.com/license"
+      },
+      "קניוני סיאם": {
+        "path": "images/areas/bangkok/siam.jpg",
+        "height": 800,
+        "artist": "Supanut Arunoprayote",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Siam_Paragon_06.23.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     "dayTrips": {
@@ -1440,6 +1448,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "חוף טונג נאי פאן": {
+        "path": "images/areas/koh-phangan/thong-nai-pan.jpg",
+        "height": 562,
+        "artist": "Mmarkin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -1669,6 +1685,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
+    },
+    "families": {
+      "חופי קוק קאק ובאנג ניאנג": {
+        "path": "images/areas/khao-lak/bang-niang.jpg",
+        "height": 750,
+        "artist": "Bjoertvedt",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:KhaoLak05.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
     }
   },
   "lan": {
@@ -1767,7 +1793,17 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {},
+    "families": {
+      "חוף קלונג פראו": {
+        "path": "images/areas/koh-chang/klong-prao.jpg",
+        "height": 666,
+        "artist": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    }
   },
   "cri": {
     "mustSee": {
@@ -1804,7 +1840,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {
+      "משולש הזהב": {
+        "path": "images/areas/chiang-rai/golden-triangle.jpg",
+        "height": 666,
+        "artist": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Golden_Triangle-Phra_Chiang_Saen_Si_Phaendin-06-gje.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
   "hua": {
     "mustSee": {
