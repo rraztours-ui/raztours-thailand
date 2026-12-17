@@ -813,5 +813,25 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bang_Pa-in_-_Ishavaraya_Divya_Asna_Hall_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B9%84%E0%B8%AD%E0%B8%A8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%A2%E0%B9%8C%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B8%AD%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C_%282025%29_-_img_02.jpg?width=1600",
   "path": "images/guides/ayutthaya/bang-pa-in-hall.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Sok_National_Park_entrance.jpg?width=1280",
+  "path": "images/areas/khao-sok/park-entrance.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Chang%2C_Thailand%2C_Lonely_Beach.jpg?width=1280",
+  "path": "images/areas/koh-chang/lonely-beach.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg?width=1280",
+  "path": "images/areas/koh-samui/lipa-noi-beach.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Laemtong_Beach.jpg?width=1280",
+  "path": "images/areas/koh-phi-phi/laem-tong.jpg",
+  "width": 800
  }
 ]
