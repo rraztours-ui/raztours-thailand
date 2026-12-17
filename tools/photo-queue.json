@@ -798,5 +798,20 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%9A%E0%B8%81_-_panoramio_%284%29.jpg?width=1600",
   "path": "images/guides/ubon-ratchathani/sam-phan-bok-rocks.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Takiap_-_Hua_hin_Thailand_-_panoramio_%281%29.jpg?width=1280",
+  "path": "images/areas/hua-hin/khao-takiab-hill.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_Clock_Tower_2018-05-23.jpg?width=1280",
+  "path": "images/areas/chiang-rai/clock-tower-day.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Udon_Thani_City.jpg?width=1280",
+  "path": "images/areas/udon-thani/city.jpg",
+  "width": 800
  }
 ]
