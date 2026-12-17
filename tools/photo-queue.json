@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Patong_Beach_%281%29.jpg?width=1280",
+  "path": "images/areas/phuket/patong.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Karon_Beach%2CPhuket_%2821%29.jpg?width=1280",
+  "path": "images/areas/phuket/karon.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_-_Kata_Beach_001.jpg?width=1280",
+  "path": "images/areas/phuket/kata.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tha%C3%AFlande_2010_248.jpg?width=1280",
+  "path": "images/areas/phuket/kamala.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bang_Tao_Beach_%2853667853591%29.jpg?width=1280",
+  "path": "images/areas/phuket/bang-tao.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buildings_in_Old_Phuket_Town.jpg?width=1280",
+  "path": "images/areas/phuket/old-town.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nai_harn_beach_phuket_%2858%29.jpg?width=1280",
+  "path": "images/areas/phuket/nai-harn.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mai_Khao_Beach_-_panoramio.jpg?width=1280",
+  "path": "images/areas/phuket/mai-khao.jpg",
+  "width": 800
+ }
+]
