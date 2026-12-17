@@ -38,5 +38,50 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mai_Khao_Beach_-_panoramio.jpg?width=1280",
   "path": "images/areas/phuket/mai-khao.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_from_sukhumvit.jpg?width=1280",
+  "path": "images/areas/bangkok/sukhumvit.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_motorboat_on_the_Chao_Phraya_River_in_Bangkok.jpg?width=1280",
+  "path": "images/areas/bangkok/riverside.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Maha_Mariamman_Koyil_Bangkok_%28Wat_Khaek_Silom%29_2019_04.jpg?width=1280",
+  "path": "images/areas/bangkok/silom.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kohsan_Road_Bangkok.JPG?width=1280",
+  "path": "images/areas/bangkok/khao-san.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Bangkok%2C_Dystrykt_Samphanthawong%2C_Ulica_Yaowarat_%2805%29.jpg?width=1280",
+  "path": "images/areas/bangkok/chinatown.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng-beach_koh_Samui.jpg?width=1280",
+  "path": "images/areas/koh-samui/chaweng.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lamai_Beach_1.jpg?width=1280",
+  "path": "images/areas/koh-samui/lamai.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Maenam_Beach%2C_Koh_Samui_%2848107481886%29.jpg?width=1280",
+  "path": "images/areas/koh-samui/maenam.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lipa_Noi%2C_Ko_Samui_District%2C_Surat_Thani%2C_Thailand_-_panoramio.jpg?width=1280",
+  "path": "images/areas/koh-samui/lipa-noi.jpg",
+  "width": 800
  }
 ]
