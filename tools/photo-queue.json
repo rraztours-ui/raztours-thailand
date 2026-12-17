@@ -83,5 +83,45 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lipa_Noi%2C_Ko_Samui_District%2C_Surat_Thani%2C_Thailand_-_panoramio.jpg?width=1280",
   "path": "images/areas/koh-samui/lipa-noi.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bophut_Beach_01.jpg?width=1280",
+  "path": "images/areas/koh-samui/bophut.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_panorama_3.jpg?width=1280",
+  "path": "images/areas/krabi/ao-nang.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Railay_Beach_5.jpg?width=1280",
+  "path": "images/areas/krabi/railay.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tubkaek_Beach_SF0001.jpg?width=1280",
+  "path": "images/areas/krabi/klong-muang.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Prowincja_Krabi%2C_Pla%C5%BCa_Nopparat_Thara_%2802%29.jpg?width=1280",
+  "path": "images/areas/krabi/nopparat-thara.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Krabi_town_1.JPG?width=1280",
+  "path": "images/areas/krabi/krabi-town.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%2C_Phi-Phi%2C_Tonsai_Bay_-_panoramio.jpg?width=1280",
+  "path": "images/areas/koh-phi-phi/tonsai.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_Bay%2C_Ko_Phi_Phi_Don.jpg?width=1280",
+  "path": "images/areas/koh-phi-phi/loh-dalum.jpg",
+  "width": 800
  }
 ]
