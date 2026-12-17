@@ -213,9 +213,10 @@ function hotelLinkText(hotel) {
 }
 
 /* תמונה של אזור לינה (הנתונים ב־js/data/areas.js), עם קרדיט לצלם ולרישיון */
-const areaPhoto = (a) => {
+const areaPhoto = (a, place) => {
   const p = a.photo;
   if (!p) return "";
+  const alt = place && !a.n.includes(place) ? `${a.n}, ${place}` : a.n;
   const license = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license);
-  return `<figure class="area-photo"><img src="/${esc(p.path)}" alt="${esc(a.n)}" width="800" height="${p.height}" loading="lazy" decoding="async"><figcaption>צילום: <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.artist)}</a> · ${license}</figcaption></figure>`;
+  return `<figure class="area-photo"><img src="/${esc(p.path)}" alt="${esc(alt)}" width="800" height="${p.height}" loading="lazy" decoding="async"><figcaption>צילום: <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.artist)}</a> · ${license}</figcaption></figure>`;
 };
