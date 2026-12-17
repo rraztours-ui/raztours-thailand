@@ -4184,6 +4184,22 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_02.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "טרמינל 21 פטאיה": {
+        "path": "images/guides/pattaya/terminal-21.jpg",
+        "height": 750,
+        "artist": "西安兵马俑",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Terminal_21_Pattaya_20190825_18.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "תצפית פטאיה": {
+        "path": "images/guides/pattaya/viewpoint.jpg",
+        "height": 750,
+        "artist": "Sergey S. Dukachev",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pattaya_beach_from_view_point.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "dayTrips": {
@@ -4212,6 +4228,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D0%B5%D0%B0%D0%BD%D0%B0%D1%80%D0%B8%D1%83%D0%BC_%D0%BF%D0%BE%D0%B4%D0%B2%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B8%D1%80_%D0%A2%D0%B0%D0%B9%D0%BB%D0%B0%D0%BD%D0%B4_%D0%9F%D0%B0%D1%82%D1%82%D0%B0%D0%B9%D1%8F_%D1%84%D0%BE%D1%82%D0%BE_18.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "גן החיות הפתוח קאו קיאו": {
+        "path": "images/guides/pattaya/khao-kheow.jpg",
+        "height": 665,
+        "artist": "Dean Croshere",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:White_Tiger_%284323862577%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   },
@@ -4901,6 +4925,22 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "השוק הצף ושוק הרכבת": {
+      "path": "images/guides/bangkok/damnoen-saduak.jpg",
+      "height": 667,
+      "artist": "No(0)GoodNamesLeft",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%2802g%29_Damnoen_Saduak_Floating_Market_%28NgnL%29-07580.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "מופע הקברט קליפסו": {
+      "path": "images/guides/bangkok/calypso.jpg",
+      "height": 562,
+      "artist": "Azreey",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Calypso_Cabaret_show.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   },
   "hkt": {
@@ -4989,6 +5029,30 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:RWP-Overview.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "ריפליס": {
+      "path": "images/guides/pattaya/ripleys.jpg",
+      "height": 665,
+      "artist": "PattayaPatrol",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DZ6_1741_A_bright_red_vintage_airplane_appears_to_have_crash-landed_into_the_rooftop_of_a_bustling_nighttime_shopping_complex_drawing_visitors_toward_the_illuminated_Ripleys_Believe_It_or_Not_museum_entrance.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "מיני סיאם": {
+      "path": "images/guides/pattaya/mini-siam.jpg",
+      "height": 750,
+      "artist": "Ruslik0",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mini_Siam_%28Pattaya%29_42.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "גן החיות הפתוח קאו קיאו": {
+      "path": "images/guides/pattaya/khao-kheow.jpg",
+      "height": 665,
+      "artist": "Dean Croshere",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:White_Tiger_%284323862577%29.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   },
   "lak": {
@@ -5165,6 +5229,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "טיפוס צוקים בריילי": {
+      "path": "images/guides/krabi/railay-climbing.jpg",
+      "height": 650,
+      "artist": "Thitigul Kaewchingdoung",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Extreme_At_Railay_%2863650921%29.jpeg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     }
   },
   "udo": {
