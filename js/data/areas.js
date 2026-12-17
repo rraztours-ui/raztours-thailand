@@ -386,23 +386,25 @@ const AREAS = {
     areas: [
       {
         n: "מרכז פטאיה ווקינג סטריט",
+        photo: { path: "images/areas/pattaya/pattaya-beach.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pattaya_beach_03.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "חיי לילה, קניונים ושוקי ערב.",
         f: "חברים, מי שרוצה חיי לילה",
         c: "לא מתאים למשפחות עם ילדים.",
       },
-      { n: "ג׳ומטיין", d: "חוף ארוך ורגוע יותר, מלונות משפחתיים ושוק לילה.", f: "משפחות, זוגות", c: "" },
-      { n: "נאקלואה ווונג אמט (צפון)", d: "שקט ומשפחתי, ליד מקדש האמת.", f: "משפחות, זוגות", c: "" },
-      { n: "פראטמנק", d: "בין המרכז לג׳ומטיין, עם תצפית ומלונות על הגבעה.", f: "זוגות, משפחות", c: "" },
+      { n: "ג׳ומטיין", photo: { path: "images/areas/pattaya/jomtien.jpg", height: 449, artist: "Pescov", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Jomtien_Beach_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "חוף ארוך ורגוע יותר, מלונות משפחתיים ושוק לילה.", f: "משפחות, זוגות", c: "" },
+      { n: "נאקלואה ווונג אמט (צפון)", photo: { path: "images/areas/pattaya/wong-amat.jpg", height: 600, artist: "Георгий Долгопский", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Wong_Amat_Beach_%281%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "שקט ומשפחתי, ליד מקדש האמת.", f: "משפחות, זוגות", c: "" },
+      { n: "פראטמנק", photo: { path: "images/areas/pattaya/pratumnak.jpg", height: 533, artist: "ICOLEF", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Colline_de_Khao_Phra_Tamnak%2C_Pattaya_%282016%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "בין המרכז לג׳ומטיין, עם תצפית ומלונות על הגבעה.", f: "זוגות, משפחות", c: "" },
     ],
   },
   hua: {
     intro: "הואה הין היא עיר חוף משפחתית ונינוחה, לא רחוקה מבנגקוק.",
     areas: [
       { n: "מרכז העיר ושוק הלילה", d: "מסעדות, שוק לילה ומלונות במרחק הליכה.", f: "זוגות, משפחות", c: "" },
-      { n: "ריזורטים על החוף", d: "ריזורטים גדולים לאורך החוף, חלקם עם פארק מים.", f: "משפחות", c: "" },
+      { n: "ריזורטים על החוף", photo: { path: "images/areas/hua-hin/beach.jpg", height: 602, artist: "Elmschrat", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:02_Hua_Hin_Beach.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "ריזורטים גדולים לאורך החוף, חלקם עם פארק מים.", f: "משפחות", c: "" },
       { n: "קאו טאקיאב (דרום)", d: "שקט, עם תצפית ומקדש על הגבעה.", f: "זוגות, מי שרוצה שקט", c: "" },
       {
         n: "צ׳ה־אם (צפון)",
+        photo: { path: "images/areas/hua-hin/cha-am.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Cha-Am_Beach_10.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "חוף רגוע ומשפחתי, פופולרי בקרב תאילנדים.",
         f: "משפחות",
         c: "כ־25 דקות נסיעה מהואה הין.",
@@ -497,7 +499,7 @@ const AREAS = {
         f: "זוגות, משפחות, ביקור ראשון",
         c: "",
       },
-      { n: "באנג ניאנג", d: "צפונית לנאנג טונג, רגוע יותר, עם שוק ערב.", f: "משפחות, זוגות", c: "" },
+      { n: "באנג ניאנג", photo: { path: "images/areas/khao-lak/bang-niang.jpg", height: 600, artist: "Bjoertvedt", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:KhaoLak05.jpg", licenseUrl: "https://creativecommons.org/licenses/by/3.0" }, d: "צפונית לנאנג טונג, רגוע יותר, עם שוק ערב.", f: "משפחות, זוגות", c: "" },
       { n: "קוק קאק", d: "חוף ארוך ושקט עם ריזורטים גדולים.", f: "משפחות, זוגות שרוצים שקט", c: "" },
       {
         n: "פקרנג ובאנג סאק",
