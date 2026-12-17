@@ -333,5 +333,45 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Samet_Beach%2C_Thailand.jpg?width=1600",
   "path": "images/guides/pattaya/koh-samet.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cicada_Hua_Hin_Night_Market.jpg?width=1600",
+  "path": "images/guides/hua-hin/cicada-market.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_Hills_Monsoon_Valley_Vineyard_-_panoramio_-_josef_knecht.jpg?width=1600",
+  "path": "images/guides/hua-hin/monsoon-valley.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E6%B3%B0%E5%9C%8B%E3%80%82%E8%8F%AF%E6%AC%A3%E6%99%AF%E9%BB%9E%E3%80%91%E8%81%96%E6%89%98%E9%87%8C%E5%B0%BCSantorini_Park_%2832294520925%29.jpg?width=1600",
+  "path": "images/guides/hua-hin/santorini-park.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Exterior_of_the_Centre.jpg?width=1600",
+  "path": "images/guides/kanchanaburi/railway-centre.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai_Walking_Street_1.jpg?width=1600",
+  "path": "images/guides/pai/walking-street.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mo_Paeng_Waterfall_1.jpg?width=1600",
+  "path": "images/guides/pai/mo-paeng.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Santichon_Village.jpg?width=1600",
+  "path": "images/guides/pai/santichon.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun_Lai_Viewpoint%2C_Pai_%2823300304183%29.jpg?width=1600",
+  "path": "images/guides/pai/yun-lai.jpg",
+  "width": 1000
  }
 ]
