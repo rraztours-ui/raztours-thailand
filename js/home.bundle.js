@@ -4438,6 +4438,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Chiang-Rai_Thailand_Clock-Tower-00.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "ואט הואי פלה קאנג": {
+        "path": "images/guides/chiang-rai/wat-huay-pla-kang.jpg",
+        "height": 750,
+        "artist": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Huay_Pla_Kang_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%B1%E0%B9%89%E0%B8%87_Chiang_Rai_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_13.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -4502,6 +4510,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Cicada_Hua_Hin_Night_Market.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "שוק הלילה של הואה הין": {
+        "path": "images/guides/hua-hin/night-market.jpg",
+        "height": 750,
+        "artist": "Slyronit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {},
@@ -4578,6 +4594,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Centre.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מעבר הלפייר": {
+        "path": "images/guides/kanchanaburi/hellfire-pass.jpg",
+        "height": 667,
+        "artist": "Diliff",
+        "license": "CC BY-SA 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Hellfire_Pass_-_June_2004.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
       }
     },
     "dayTrips": {}

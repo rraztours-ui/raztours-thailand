@@ -725,11 +725,6 @@
   "width": 800
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Photography_during_the_Simon_Cabaret_show_is_not_allowed_but_the_performers_line_up_afterwards.jpg?width=1600",
-  "path": "images/guides/phuket/simon-cabaret.jpg",
-  "width": 1000
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hellfire_Pass_-_June_2004.jpg?width=1600",
   "path": "images/guides/kanchanaburi/hellfire-pass.jpg",
   "width": 1000
@@ -743,10 +738,5 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Huay_Pla_Kang_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%B1%E0%B9%89%E0%B8%87_Chiang_Rai_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_13.jpg?width=1600",
   "path": "images/guides/chiang-rai/wat-huay-pla-kang.jpg",
   "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_Night_Market_02.jpg?width=1280",
-  "path": "images/areas/hua-hin/center.jpg",
-  "width": 800
  }
 ]
