@@ -388,5 +388,25 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_01_Martyrs%27_Memorial_Hall_of_the_KMT_Doi_Mae_Salong_02.jpg?width=1600",
   "path": "images/guides/chiang-rai/mae-salong.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ThaPaeWalkingStreet3.jpg?width=1600",
+  "path": "images/guides/chiang-mai/sunday-walking-street.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%A2%E0%B8%A7_%E0%B9%91_-_One_sticky_waterfall_1.jpg?width=1600",
+  "path": "images/guides/chiang-mai/sticky-waterfall.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/One_Nimman.jpg?width=1280",
+  "path": "images/areas/chiang-mai/nimman.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Night_Bazaar_in_2018.jpg?width=1280",
+  "path": "images/areas/chiang-mai/night-bazaar.jpg",
+  "width": 800
  }
 ]
