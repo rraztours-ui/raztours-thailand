@@ -203,5 +203,45 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Triangle-Phra_Chiang_Saen_Si_Phaendin-06-gje.jpg?width=1280",
   "path": "images/areas/chiang-rai/golden-triangle.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya_beach_03.jpg?width=1280",
+  "path": "images/areas/pattaya/pattaya-beach.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jomtien_Beach_1.jpg?width=1280",
+  "path": "images/areas/pattaya/jomtien.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wong_Amat_Beach_%281%29.jpg?width=1280",
+  "path": "images/areas/pattaya/wong-amat.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Colline_de_Khao_Phra_Tamnak%2C_Pattaya_%282016%29.jpg?width=1280",
+  "path": "images/areas/pattaya/pratumnak.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/02_Hua_Hin_Beach.jpg?width=1280",
+  "path": "images/areas/hua-hin/beach.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Takiab_2018.jpg?width=1280",
+  "path": "images/areas/hua-hin/khao-takiab.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cha-Am_Beach_10.jpg?width=1280",
+  "path": "images/areas/hua-hin/cha-am.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KhaoLak05.jpg?width=1280",
+  "path": "images/areas/khao-lak/bang-niang.jpg",
+  "width": 800
  }
 ]
