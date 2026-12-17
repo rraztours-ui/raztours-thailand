@@ -288,5 +288,15 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Krabi_Walking_Street.jpg?width=1600",
   "path": "images/guides/krabi/walking-street.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Muay_Thai_match_at_Rajadamnern_Stadium_2007-05-20_15.JPG?width=1600",
+  "path": "images/guides/bangkok/muay-thai.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Than_Sadet_Waterfall_2.jpg?width=1600",
+  "path": "images/guides/koh-phangan/than-sadet.jpg",
+  "width": 1000
  }
 ]
