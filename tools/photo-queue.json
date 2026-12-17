@@ -243,5 +243,30 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KhaoLak05.jpg?width=1280",
   "path": "images/areas/khao-lak/bang-niang.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pakarang_Beach.jpg?width=1280",
+  "path": "images/areas/khao-lak/pakarang.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tawaen_Beach%2C_Ko_Lan.jpg?width=1280",
+  "path": "images/areas/koh-larn/tawaen.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_-_Kantiang_Bay_-_0001-Pano.jpg?width=1280",
+  "path": "images/areas/koh-lanta/kantiang.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kai_Bae_viewpoint.jpg?width=1280",
+  "path": "images/areas/koh-chang/kai-bae.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg?width=1280",
+  "path": "images/areas/koh-samui/choeng-mon.jpg",
+  "width": 800
  }
 ]
