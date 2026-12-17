@@ -4,7 +4,7 @@ function areaCards(id) {
   if (!guide) return "";
   return `<p class="areas-intro">${esc(guide.intro)}</p><div class="area-grid">${guide.areas
     .map(
-      (a) => `<article class="area-card"><h4>${esc(a.n)}</h4><p>${esc(a.d)}</p>
+      (a) => `<article class="area-card">${areaPhoto(a)}<h4>${esc(a.n)}</h4><p>${esc(a.d)}</p>
         <p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`,
     )
     .join("")}</div>`;
