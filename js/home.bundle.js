@@ -2230,9 +2230,10 @@ const AREAS = {
         f: "ביקור ראשון, משפחות, זוגות",
         c: "",
       },
-      { n: "נימאן", d: "שכונה טרנדית: בתי קפה, מסעדות, גלריות וקניון מאיה.", f: "צעירים, זוגות", c: "" },
+      { n: "נימאן", photo: { path: "images/areas/chiang-mai/nimman.jpg", height: 600, artist: "F.Borromini", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:One_Nimman.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "שכונה טרנדית: בתי קפה, מסעדות, גלריות וקניון מאיה.", f: "צעירים, זוגות", c: "" },
       {
         n: "בזאר הלילה והנהר",
+        photo: { path: "images/areas/chiang-mai/night-bazaar.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Bazaar_in_2018.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "שוק הלילה, מלונות גדולים ומלונות יוקרה על נהר הפינג.",
         f: "משפחות, שופינג, יוקרה",
         c: "",
@@ -4045,6 +4046,22 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%81%E0%B8%B3%E0%B8%9B%E0%B8%AD%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "שוק הרחוב של יום ראשון": {
+        "path": "images/guides/chiang-mai/sunday-walking-street.jpg",
+        "height": 666,
+        "artist": "LannaPhoto",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:ThaPaeWalkingStreet3.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מפל הדבק (בואה טונג)": {
+        "path": "images/guides/chiang-mai/sticky-waterfall.jpg",
+        "height": 1500,
+        "artist": "Random username 083794703875938",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%A2%E0%B8%A7_%E0%B9%91_-_One_sticky_waterfall_1.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     },
     "dayTrips": {

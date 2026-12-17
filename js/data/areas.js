@@ -346,9 +346,10 @@ const AREAS = {
         f: "ביקור ראשון, משפחות, זוגות",
         c: "",
       },
-      { n: "נימאן", d: "שכונה טרנדית: בתי קפה, מסעדות, גלריות וקניון מאיה.", f: "צעירים, זוגות", c: "" },
+      { n: "נימאן", photo: { path: "images/areas/chiang-mai/nimman.jpg", height: 600, artist: "F.Borromini", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:One_Nimman.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "שכונה טרנדית: בתי קפה, מסעדות, גלריות וקניון מאיה.", f: "צעירים, זוגות", c: "" },
       {
         n: "בזאר הלילה והנהר",
+        photo: { path: "images/areas/chiang-mai/night-bazaar.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Bazaar_in_2018.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "שוק הלילה, מלונות גדולים ומלונות יוקרה על נהר הפינג.",
         f: "משפחות, שופינג, יוקרה",
         c: "",
