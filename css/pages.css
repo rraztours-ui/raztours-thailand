@@ -2262,6 +2262,7 @@ body:has(.g-dock){padding-bottom:84px}
 @media (max-width:560px){.g-plan .btn{flex:1 1 100%}}
 @media print{.g-plan{display:none}}
 body:has(.g-dock) .cookie-bar{bottom:92px}
+body:has(.g-dock.is-hidden) .cookie-bar{bottom:12px}
 .g-dock{transition:opacity .2s,transform .2s}
 .g-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
 .g-food-photos {
@@ -2619,6 +2620,7 @@ border: 1px solid var(--line);
 .g-back{display:inline-flex;align-items:center;min-height:44px}
 .g-toc a{display:inline-flex;align-items:center;min-height:44px}
 .activity-card .photo-credit{font-size:12px}
+@media (max-width:560px){.cookie-bar{padding:10px 12px;gap:6px 10px;font-size:13px}.cookie-bar p{flex-basis:100%}}
 .info-weather { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(.71rem, 2.7vw, 1rem); }
 .info-weather th, .info-weather td { border: 1px solid #c7dfd8; padding: .45em; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .info-weather thead { background: #e6f4ed; color: #14352e; }

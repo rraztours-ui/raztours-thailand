@@ -228,6 +228,8 @@ body:has(.g-dock){padding-bottom:84px}
 @media print{.g-plan{display:none}}
 /* הודעת העוגיות יושבת מעל סרגל התכנון ולא מסתירה אותו */
 body:has(.g-dock) .cookie-bar{bottom:92px}
+/* כשהסרגל התחתון מוסתר (רואים את ההזמנה לבניית מסלול), הודעת העוגיות יורדת לתחתית ולא מכסה את הכפתורים */
+body:has(.g-dock.is-hidden) .cookie-bar{bottom:12px}
 .g-dock{transition:opacity .2s,transform .2s}
 .g-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
 
