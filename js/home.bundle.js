@@ -448,6 +448,7 @@ const D = {
         {
           n: "Pimalai Resort & Spa",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoicGltYWxhaV9yZXNvcnRfYW5kX3NwYSIsInRzIjoiNCIsInRlbmFudElkIjo4LCJ0c19pZCI6NH0=",
+          photo: "photos/lan-pimalai-resort-spa.jpg",
           stars: 5,
           t: "מפרץ קנטיאנג בדרום האי · דוגמה ללינה באזור שקט",
           tier: 5,
@@ -487,6 +488,7 @@ const D = {
         {
           n: "Arthaya Villas",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiYXJ0aGF5YV92aWxsYXMiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/lan-arthaya-villas.jpg",
           stars: 3,
           t: "מלון · מתחם וילות בקו לנטה",
           tier: 4,
@@ -793,6 +795,7 @@ const D = {
         {
           n: "Lotus Resort",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoibG90dXNfcGFyYWRpc2VfcmVzb3J0IiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/tao-lotus-resort.jpg",
           stars: 3,
           t: "מלון · Lotus Paradise Resort באזור סאירי בקו טאו",
           tier: 3,
@@ -1068,6 +1071,7 @@ const D = {
         {
           n: "Hop Inn Clock Tower",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaG9wX2lubl9jaGlhbmdfcmFpX2Nsb2NrX3Rvd2VyIiwidHMiOiI0IiwidGVuYW50SWQiOjgsInRzX2lkIjo0fQ==",
+          photo: "photos/cri-hop-inn-clock-tower.jpg",
           stars: 2,
           t: "מרכז צ׳יאנג ראי · מלון פשוט עם קבלה 24 שעות וחניה",
           tier: 2,
@@ -1272,6 +1276,7 @@ const D = {
         {
           n: "Hua Hin Grand Hotel & Plaza",
           searchUrl: "https://www.raztours.co.il/hotel/eyJob3RlbElkIjoiaHVhX2hpbl9ncmFuZF9ob3RlbF9hbmRfcGxhemEiLCJ0cyI6IjQiLCJ0ZW5hbnRJZCI6OCwidHNfaWQiOjR9",
+          photo: "photos/hua-hua-hin-grand-hotel-plaza.jpg",
           stars: 3,
           t: "מלון · מלון בהואה הין",
           tier: 3,
