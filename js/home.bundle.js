@@ -3764,12 +3764,12 @@ const GUIDE_PHOTOS = {
     },
     "dayTrips": {
       "שמורת אנג טונג": {
-        "path": "images/guides/koh-samui/ang-thong.jpg",
-        "height": 267,
-        "artist": "Vincent",
-        "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Ang_Thong_from_View_Point.jpg",
-        "licenseUrl": ""
+        "path": "images/guides/koh-samui/ang-thong-viewpoint.jpg",
+        "height": 667,
+        "artist": "Badin Limapornvanich",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Layers_of_limestone_islands%2C_Ang_Thong_National_Marine_Park.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "קו טאו וקו ננג יואן": {
         "path": "images/guides/koh-samui/nang-yuan.jpg",
@@ -3790,12 +3790,12 @@ const GUIDE_PHOTOS = {
     },
     "families": {
       "שמורת אנג טונג": {
-        "path": "images/guides/koh-samui/ang-thong.jpg",
-        "height": 267,
-        "artist": "Vincent",
-        "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Ang_Thong_from_View_Point.jpg",
-        "licenseUrl": ""
+        "path": "images/guides/koh-samui/ang-thong-viewpoint.jpg",
+        "height": 667,
+        "artist": "Badin Limapornvanich",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Layers_of_limestone_islands%2C_Ang_Thong_National_Marine_Park.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "חוף צ׳אוונג וחוף למאי": {
         "path": "images/guides/koh-samui/chaweng.jpg",
@@ -3810,11 +3810,11 @@ const GUIDE_PHOTOS = {
   "kbi": {
     "mustSee": {
       "ריילי וחוף פרה נאנג": {
-        "path": "images/guides/krabi/phra-nang.jpg",
-        "height": 238,
+        "path": "images/guides/krabi/phra-nang-beach.jpg",
+        "height": 667,
         "artist": "kallerna",
         "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Phra_Nang_beach_26.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Phra_Nang_beach_46.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "שייט ארבעת האיים": {
@@ -4817,12 +4817,12 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "נונג פראג׳אק": {
-        "path": "images/guides/udon-thani/nong-prajak.jpg",
-        "height": 88,
-        "artist": "gewien",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Nong_Prajak_Park_Pano_-_panoramio.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "path": "images/guides/udon-thani/nong-prajak-ducks.jpg",
+        "height": 667,
+        "artist": "Arne1979",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Enten-NongPrajak-UdonThani.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "אגם הלוטוס האדום": {
         "path": "images/guides/udon-thani/red-lotus-lake.jpg",
@@ -4841,6 +4841,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wat_Phu_Tok.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "couples": {
+      "שקיעה באגם נונג פראג׳אק": {
+        "path": "images/guides/udon-thani/nong-prajak-ducks.jpg",
+        "height": 667,
+        "artist": "Arne1979",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Enten-NongPrajak-UdonThani.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -4863,12 +4873,12 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "סם פאן בוק": {
-        "path": "images/guides/ubon-ratchathani/sam-phan-bok.jpg",
-        "height": 242,
-        "artist": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
-        "license": "CC BY 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Sam_Phan_Bok_20251226.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        "path": "images/guides/ubon-ratchathani/sam-phan-bok-rocks.jpg",
+        "height": 666,
+        "artist": "Charin ninsu",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%9A%E0%B8%81_-_panoramio_%284%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       },
       "וואט סירינדהורן": {
         "path": "images/guides/ubon-ratchathani/wat-sirindhorn.jpg",
