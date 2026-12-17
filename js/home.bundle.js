@@ -1893,6 +1893,7 @@ const AREAS = {
     areas: [
       {
         n: "סיאם ופראטונאם",
+        photo: { path: "images/areas/bangkok/siam.jpg", height: 640, artist: "Supanut Arunoprayote", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Siam_Paragon_06.23.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" },
         d: "לב השופינג: סיאם פרגון, MBK, פלטינום. תחנות BTS מרכזיות וסי לייף בתוך הקניון.",
         f: "משפחות, שופינג, ביקור ראשון",
         c: "עמוס ורועש, פחות אווירה תאילנדית מקומית.",
@@ -2083,6 +2084,7 @@ const AREAS = {
       },
       {
         n: "קלונג קונג וקלונג ניין",
+        photo: { path: "images/areas/koh-lanta/klong-nin.jpg", height: 511, artist: "Stefan Fussan", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Klong_Nin_Beach_-_0001.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "אווירה צעירה ונינוחה, ברים קטנים על החוף.",
         f: "צעירים, זוגות",
         c: "",
@@ -2145,30 +2147,35 @@ const AREAS = {
     areas: [
       {
         n: "האד רין",
+        photo: { path: "images/areas/koh-phangan/haad-rin.jpg", height: 600, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Koh_Phangan%2C_Haad_Rin_Sunrise_Beach_%286218383888%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
         d: "חוף מסיבת הירח המלא.",
         f: "צעירים שבאים למסיבות",
         c: "בתאריכי המסיבה המחירים קופצים ושרוצים שקט צריכים להתרחק.",
       },
       {
         n: "תונג סאלה",
+        photo: { path: "images/areas/koh-phangan/thong-sala.jpg", height: 531, artist: "Manfred Werner (Tsui)", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Koh_Phangan-Thong_Sala2003.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "נמל המעבורות והמרכז: שוק אוכל, חנויות ונוחות.",
         f: "שהות קצרה, נוחות",
         c: "החוף פחות יפה.",
       },
       {
         n: "סרי טאנו והאד יאו (מערב)",
+        photo: { path: "images/areas/koh-phangan/haad-yao.jpg", height: 451, artist: "Renek78", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Haad_Yao%2C_Ko_Phangan_in_2023_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "שקיעות, יוגה ומרכזי בריאות, אווירה רגועה.",
         f: "זוגות, מי שמחפש רוגע",
         c: "",
       },
       {
         n: "צ׳אלוקלום ובוטל ביץ׳ (צפון)",
+        photo: { path: "images/areas/koh-phangan/bottle-beach.jpg", height: 436, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Koh_Phangan%2C_Bottle_Beach_%286217794395%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
         d: "כפר דייגים וחופים שקטים.",
         f: "משפחות, זוגות",
         c: "רחוק מהנמל ומהמסיבות.",
       },
       {
         n: "טונג נאי פאן",
+        photo: { path: "images/areas/koh-phangan/thong-nai-pan.jpg", height: 450, artist: "Mmarkin", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "מפרץ כפול ויפה בצפון־מזרח עם ריזורטים יוקרתיים.",
         f: "ירח דבש, משפחות, תקציב גבוה",
         c: "דרך מתפתלת ומבודד יחסית.",
@@ -2180,14 +2187,16 @@ const AREAS = {
     areas: [
       {
         n: "סאיירי",
+        photo: { path: "images/areas/koh-tao/sairee.jpg", height: 450, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Sairee_Beach%2C_Koh_Tao_%2848114229343%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
         d: "החוף המרכזי: מועדוני צלילה, מסעדות, ברים ושקיעות.",
         f: "צעירים, צוללים, זוגות",
         c: "",
       },
-      { n: "מאי האד", d: "הנמל, קרוב לכול.", f: "שהות קצרה", c: "" },
-      { n: "צ׳אלוק באן קאו (דרום)", d: "מפרץ רגוע עם שנורקל טוב ומועדוני צלילה.", f: "זוגות, משפחות", c: "" },
+      { n: "מאי האד", photo: { path: "images/areas/koh-tao/mae-haad.jpg", height: 450, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Mae_Haad_Bay%2C_Koh_Tao_%2848109233033%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }, d: "הנמל, קרוב לכול.", f: "שהות קצרה", c: "" },
+      { n: "צ׳אלוק באן קאו (דרום)", photo: { path: "images/areas/koh-tao/chalok-baan-kao.jpg", height: 450, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Chalok_Baan_Kao_Bay%2C_Koh_Tao_%2848109490868%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }, d: "מפרץ רגוע עם שנורקל טוב ומועדוני צלילה.", f: "זוגות, משפחות", c: "" },
       {
         n: "קו ננג יואן",
+        photo: { path: "images/areas/koh-tao/nang-yuan.jpg", height: 536, artist: "Benedict Quirbach", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Nang_Yuan_%C3%9Cbersicht.JPG" },
         d: "אי קטן ומפורסם צמוד לקו טאו, עם ריזורט אחד.",
         f: "חוויה של לילה מיוחד",
         c: "רוב המטיילים מגיעים לביקור של כמה שעות בסירה מקו טאו.",
