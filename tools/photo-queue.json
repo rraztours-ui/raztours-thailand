@@ -173,5 +173,40 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nang_Yuan_%C3%9Cbersicht.JPG?width=1280",
   "path": "images/areas/koh-tao/nang-yuan.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg?width=1280",
+  "path": "images/areas/koh-chang/klong-prao.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bang_Bao_pier_5.jpg?width=1280",
+  "path": "images/areas/koh-chang/bang-bao.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg?width=1280",
+  "path": "images/areas/chiang-mai/old-city.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mae_Sa_Valley%2C_Chiang_Mai%2C_Thailand.jpg?width=1280",
+  "path": "images/areas/chiang-mai/mae-rim.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Clock_Tower_-_0001.jpg?width=1280",
+  "path": "images/areas/chiang-rai/clock-tower.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kok_river_near_Chiang_Rai_%282007-02-381%29.jpg?width=1280",
+  "path": "images/areas/chiang-rai/kok-river.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Triangle-Phra_Chiang_Saen_Si_Phaendin-06-gje.jpg?width=1280",
+  "path": "images/areas/chiang-rai/golden-triangle.jpg",
+  "width": 800
  }
 ]
