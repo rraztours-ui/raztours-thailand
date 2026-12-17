@@ -135,7 +135,7 @@ function guideContent(id) {
         .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(H2[sid] || t)}</h2>${b}</section>`)
         .join("") +
       `<section class="g-sec g-cta"><h2>רוצים את ${esc(nm)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
-      <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
+      <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><button type="button" class="btn call-me" data-callback="guide-end">חזרו אליי</button><a class="btn call-me" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
   };
 }
 if (typeof module !== "undefined") module.exports = { guideContent, GUIDE_SLUGS };

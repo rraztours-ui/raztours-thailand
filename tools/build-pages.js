@@ -27,7 +27,7 @@ const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").rep
 const { related, breadcrumb, heroStyle, footer, AGENCY } = require("./related");
 // כל קבצי העיצוב של העמודים הנבנים מאוחדים לקובץ אחד (css/pages.css), כדי שהדפדפן יטען קובץ אחד במקום שישה.
 // עורכים את הקבצים המקוריים ב־css/, וה־build מאחד אותם מחדש. הגרסה (?v=) נקבעת לפי התוכן.
-const BUNDLE = ["fonts", "guide", "premium", "destination", "vivid", "info"];
+const BUNDLE = ["fonts", "guide", "premium", "destination", "vivid", "info", "callback"];
 const bundleCss = BUNDLE.map((n) => fs.readFileSync(path.join(ROOT, "css", `${n}.css`), "utf8"))
   .join("\n")
   .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -48,6 +48,7 @@ const HOME_JS = [
   "data/tours.js",
   "data/route-map.js",
   "core.js",
+  "callback.js",
   "guide-render.js",
   "quiz.js",
   "picks.js",
@@ -171,9 +172,9 @@ ${head
       </div>
     </header>
     <nav class="g-toc" aria-label="תוכן המדריך">${g.toc}<a href="#faq">שאלות נפוצות</a></nav>
-    <aside class="g-plan" aria-label="תכנון מסלול"><p><b>רוצים את ${attr(g.name)} בטיול שלכם?</b> בונים מסלול בכמה קליקים ומקבלים הצעה מותאמת: לילות, מעברים ומלונות.</p><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול ל${attr(g.name.split(" · ")[0])}</a></aside>
-    <main class="g-main" id="guide" tabindex="-1">${g.body}${faqHtml}${related("")}</main>
-    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">תכננו מסלול ל${attr(g.name.split(" · ")[0])}</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
+    <aside class="g-plan" aria-label="תכנון מסלול"><p><b>רוצים את ${attr(g.name)} בטיול שלכם?</b> בונים מסלול בכמה קליקים ומקבלים הצעה מותאמת: לילות, מעברים ומלונות.</p><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול ל${attr(g.name.split(" · ")[0])}</a><button type="button" class="btn call-me" data-callback="plan">חזרו אליי</button></aside>
+    <main class="g-main g-fold" id="guide" tabindex="-1">${g.body}${faqHtml}${related("")}</main>
+    <div class="g-dock" role="region" aria-label="תכנון והזמנה"><a class="btn hot" href="/?with=${id}#quiz">בנו מסלול</a><button type="button" class="btn call-me" data-callback="dock">חזרו אליי</button><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS! אשמח לתכנן טיול ל${g.name}`)}" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
     ${footer(GUIDE_LIST)}
   </body>
 </html>

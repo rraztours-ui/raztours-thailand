@@ -6,3 +6,48 @@
   if (plan && dock && "IntersectionObserver" in window)
     new IntersectionObserver(([e]) => dock.classList.toggle("is-hidden", e.isIntersecting)).observe(plan);
 }
+
+/* מדריכי יעד במובייל: כל פרק נפתח בלחיצה על הכותרת שלו, כדי שהעמוד לא יהיה גלילה אינסופית.
+   הסקירה נשארת פתוחה. במסך רחב הכול פתוח כרגיל (הכלל נמצא ב־css/destination.css). */
+{
+  const main = document.querySelector(".g-fold");
+  const toc = document.querySelector(".g-toc");
+  if (main && toc) {
+    const ids = [...toc.querySelectorAll('a[href^="#"]')].map((a) => a.hash.slice(1)).filter((id) => id !== "overview");
+    const setOpen = (sec, open) => {
+      sec.classList.toggle("is-open", open);
+      sec.querySelector(".g-fold-btn").setAttribute("aria-expanded", open);
+    };
+    ids.forEach((id) => {
+      const sec = document.getElementById(id);
+      const h2 = sec && sec.querySelector(":scope > h2");
+      if (!h2) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "g-fold-btn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.append(...h2.childNodes);
+      h2.append(btn);
+      sec.classList.add("can-fold");
+      btn.addEventListener("click", () => setOpen(sec, !sec.classList.contains("is-open")));
+    });
+    main.classList.add("is-ready");
+    /* קישור לפרק (מהתפריט, מגוגל או מעמוד אחר) פותח אותו */
+    const reveal = (hash, scroll) => {
+      let target = null;
+      try {
+        target = hash.length > 1 ? document.querySelector(hash) : null;
+      } catch (e) {}
+      const sec = target && target.closest(".can-fold");
+      if (!sec) return;
+      setOpen(sec, true);
+      if (scroll) target.scrollIntoView();
+    };
+    reveal(location.hash, true);
+    addEventListener("hashchange", () => reveal(location.hash, true));
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) reveal(a.hash, false);
+    });
+  }
+}

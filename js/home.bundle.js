@@ -5409,6 +5409,151 @@ function hotelLinkText(hotel) {
     : "בחרו תאריכים לבדיקת מחיר והזמנה ב־RAZ TOURS";
 }
 ;
+/* callback.js */
+/* טופס "חזרו אליי": שם וטלפון, בלי לבנות מסלול. נפתח מכל כפתור שיש לו data-callback.
+   הקובץ נטען בכל העמודים: בעמוד הראשי כחלק מ־home.bundle.js, ובעמודים הנבנים מתוך tools/page-head.html.
+   כאן יושבת גם שליחת הלידים עצמה (rtLead.send), שמשמשת את כרטיס המסלול בעמוד הראשי. */
+{
+  /* FormSubmit שולח מייל ל־rraztours@gmail.com, ו־Web3Forms שומר עותק גיבוי (app.web3forms.com, לשונית Submissions) */
+  const MAIL_URL = "https://formsubmit.co/ajax/rraztours@gmail.com";
+  const BACKUP_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
+  const PHONE = "050-519-2599";
+
+  const validPhone = (p) => /^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test((p || "").replace(/[\s-]/g, ""));
+
+  const post = (url, body) =>
+    fetch(url, {
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    })
+      .then((r) => r.json())
+      .then((j) => j.success === true || j.success === "true")
+      .catch(() => false);
+
+  /* שני ערוצים במקביל, מספיק שאחד הצליח. מחזיר true אם הפנייה נשלחה */
+  const send = async (subject, data) => {
+    const results = await Promise.all([
+      post(MAIL_URL, { _subject: subject, _template: "box", _captcha: "false", ...data }),
+      post("https://api.web3forms.com/submit", { access_key: BACKUP_KEY, subject, from_name: "מדריך תאילנד RAZ TOURS", ...data }),
+    ]);
+    return results.some(Boolean);
+  };
+  window.rtLead = { send, validPhone };
+
+  const measure = (name, params) => {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+      if (name === "generate_lead" && typeof window.rtFbTrack === "function") window.rtFbTrack("Lead", { content_name: "callback" });
+    } catch (e) {}
+  };
+
+  let dialog = null;
+  let place = "";
+  let sending = false;
+
+  const build = () => {
+    dialog = document.createElement("dialog");
+    dialog.className = "cb";
+    dialog.setAttribute("aria-labelledby", "cb-title");
+    dialog.innerHTML = `
+      <form class="cb-form" novalidate>
+        <button type="button" class="cb-close" aria-label="סגירה">×</button>
+        <h2 id="cb-title">נחזור אליכם</h2>
+        <p class="cb-sub">השאירו שם וטלפון, ונחזור אליכם לתכנן את הטיול לתאילנד: טיסות, מלונות ומחיר.</p>
+        <label>שם<input name="name" autocomplete="name" required /></label>
+        <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required /></label>
+        <label>מתי נוסעים וכמה אתם? <small>(לא חובה)</small><input name="note" maxlength="200" /></label>
+        <p class="cb-error" role="alert" hidden></p>
+        <button type="submit" class="btn hot">חזרו אליי</button>
+        <p class="cb-consent">בשליחה אתם מאשרים ל־RAZ TOURS ליצור איתכם קשר לגבי הטיול. <a href="https://www.raztours.co.il/privacy-info" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+      </form>
+      <div class="cb-done" hidden>
+        <h2>תודה, קיבלנו!</h2>
+        <p></p>
+        <button type="button" class="btn hot cb-ok">סגירה</button>
+      </div>`;
+    document.body.appendChild(dialog);
+    const form = dialog.querySelector("form");
+    const error = dialog.querySelector(".cb-error");
+    const done = dialog.querySelector(".cb-done");
+    const close = () => dialog.close();
+    dialog.querySelector(".cb-close").addEventListener("click", close);
+    dialog.querySelector(".cb-ok").addEventListener("click", close);
+    /* לחיצה על הרקע הכהה סוגרת */
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) close();
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const name = form.elements.name.value.trim();
+      const phone = form.elements.phone.value.trim();
+      const note = form.elements.note.value.trim();
+      const fail = (text, field) => {
+        error.textContent = text;
+        error.hidden = false;
+        if (field) field.focus();
+      };
+      if (name.length < 2) return fail("נשמח לדעת איך קוראים לכם", form.elements.name);
+      if (!validPhone(phone)) return fail("בדקו את מספר הטלפון", form.elements.phone);
+      error.hidden = true;
+      const btn = form.querySelector("[type=submit]");
+      sending = true;
+      btn.disabled = true;
+      btn.textContent = "שולחים...";
+      const ok = await send(`חזרו אליי (תאילנד): ${name}`, {
+        name,
+        phone: phone.replace(/[\s-]/g, ""),
+        page: location.pathname,
+        message: [`בקשה לחזרה טלפונית ממדריך תאילנד`, `עמוד: ${document.title}`, note && `הערה: ${note}`].filter(Boolean).join("\n"),
+      });
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = "חזרו אליי";
+      if (!ok) return fail(`משהו השתבש בשליחה. אפשר להתקשר אלינו: ${PHONE}`);
+      measure("generate_lead", { method: "callback", lead_type: "callback", page_path: location.pathname, placement: place });
+      done.querySelector("p").textContent = `${name}, נחזור אליכם בהקדם למספר ${phone}.`;
+      form.hidden = true;
+      done.hidden = false;
+      done.querySelector(".cb-ok").focus();
+    });
+  };
+
+  const open = (from) => {
+    if (!dialog) build();
+    place = from || "";
+    dialog.querySelector("form").hidden = false;
+    dialog.querySelector(".cb-done").hidden = true;
+    dialog.querySelector(".cb-error").hidden = true;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    dialog.querySelector("input").focus();
+    measure("callback_open", { placement: place, page_path: location.pathname });
+  };
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-callback]");
+    if (!b) return;
+    e.preventDefault();
+    open(b.dataset.callback);
+  });
+
+  /* בעמוד הראשי: כפתור צף שמופיע אחרי שגוללים מעבר לתמונת הפתיחה */
+  const hero = document.querySelector("header.hero");
+  if (hero && "IntersectionObserver" in window) {
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "cb-fab";
+    fab.dataset.callback = "fab";
+    fab.textContent = "חזרו אליי";
+    fab.hidden = true;
+    document.body.appendChild(fab);
+    new IntersectionObserver(([en]) => (fab.hidden = en.isIntersecting)).observe(hero);
+  }
+}
+;
 /* guide-render.js */
 /* בניית תוכן מדריך יעד כמחרוזת HTML. משמש גם את הדפדפן וגם את tools/build-pages.js שמייצר עמודים קבועים לגוגל. */
 const GUIDE_SLUGS = {
@@ -5547,7 +5692,7 @@ function guideContent(id) {
         .map(([sid, t, b]) => `<section class="g-sec" id="${sid}"><h2>${esc(H2[sid] || t)}</h2>${b}</section>`)
         .join("") +
       `<section class="g-sec g-cta"><h2>רוצים את ${esc(nm)} בטיול שלכם?</h2><p>הצוות של RAZ TOURS יבנה איתכם מסלול עם טיסות, מלונות ומחיר.</p>
-      <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><a class="btn hot" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
+      <div class="contact-row"><a class="btn hot" href="/#quiz">בנו מסלול במדריך</a><button type="button" class="btn call-me" data-callback="guide-end">חזרו אליי</button><a class="btn call-me" href="tel:+972505192599">התקשרו: 050-519-2599</a><a class="btn wa" href="https://wa.me/972505192599?text=${encodeURIComponent(`שלום RAZ TOURS, אשמח לעזרה בתכנון טיול שכולל את ${d.name}`)}">כתבו לנו בוואטסאפ</a></div></section>`,
   };
 }
 if (typeof module !== "undefined") module.exports = { guideContent, GUIDE_SLUGS };
@@ -6177,12 +6322,6 @@ $("filters").addEventListener("click", (e) => {
   renderFilters();
   renderCards();
 });
-$("show-all-destinations").addEventListener("click", () => {
-  region = "all";
-  chOnly = false;
-  renderFilters();
-  renderCards();
-});
 const inPlan = (id) => plan.some((x) => x.id === id);
 function renderCards() {
   const list = D.dest.filter(
@@ -6556,15 +6695,10 @@ function renderTripDetails(onChange) {
 }
 
 
-/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. FormSubmit שולח מייל ל־rraztours@gmail.com,
-   ו־Web3Forms שומר עותק גיבוי (app.web3forms.com, לשונית Submissions) */
-const LEAD_MAIL_URL = "https://formsubmit.co/ajax/rraztours@gmail.com";
-const LEAD_BACKUP_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
+/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. השליחה עצמה יושבת ב־js/callback.js (rtLead) */
 let leadName = "";
 let leadPhone = "";
-function validPhone(p) {
-  return /^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test((p || "").replace(/[\s-]/g, ""));
-}
+const validPhone = (p) => rtLead.validPhone(p);
 let leadSending = false;
 async function submitLead(total, showMissing) {
   if (leadSending) return;
@@ -6582,22 +6716,7 @@ async function submitLead(total, showMissing) {
       page: location.pathname,
       message: message(total),
     };
-    const post = (url, extra) =>
-      fetch(url, {
-        signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...extra, ...data }),
-      })
-        .then((r) => r.json())
-        .then((j) => j.success === true || j.success === "true")
-        .catch(() => false);
-    /* שני ערוצים במקביל: FormSubmit שולח מייל, ו־Web3Forms שומר גיבוי. מספיק שאחד הצליח */
-    const results = await Promise.all([
-      post(LEAD_MAIL_URL, { _subject: `מסלול חדש לתאילנד: ${leadName}`, _template: "box", _captcha: "false" }),
-      post("https://api.web3forms.com/submit", { access_key: LEAD_BACKUP_KEY, subject: `מסלול חדש לתאילנד: ${leadName}`, from_name: "מדריך תאילנד RAZ TOURS" }),
-    ]);
-    if (!results.some(Boolean)) throw new Error("send failed");
+    if (!(await rtLead.send(`מסלול חדש לתאילנד: ${leadName}`, data))) throw new Error("send failed");
     btn.textContent = "המסלול נשלח ✓";
     note.textContent = `תודה ${leadName}! הצוות של RAZ TOURS יחזור אליכם בהקדם עם טיסות, מלונות ומחיר.`;
     track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "form" });

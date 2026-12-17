@@ -2272,6 +2272,30 @@ margin-top: 12px;
 .home-news article, .news-list > article { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .news-img { display: block; width: 100%; height: 170px; object-fit: cover; }
 .news-body { padding: 16px 20px 18px; }
+.g-dock .btn.call-me{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;white-space:nowrap}
+.g-dock .btn.hot{white-space:nowrap}
+.g-dock .btn.wa{flex:0 0 48px;width:48px;padding:0;font-size:0;gap:0}
+.g-dock .btn.wa::before{inline-size:24px;block-size:24px;margin:0}
+.g-plan .btn.call-me{border-color:transparent}
+@media (max-width:560px){.g-plan p{flex:1 1 100%}.g-plan .btn{flex:1 1 0;padding-inline:10px;white-space:nowrap}}
+.g-hotels img{max-width:none}
+.g-fold-btn{all:unset;display:block;font:inherit;color:inherit}
+@media (max-width:760px){
+.g-fold.is-ready .can-fold{padding-block:0}
+.g-fold.is-ready .can-fold>h2{margin:0;font-size:1.35rem;line-height:1.3}
+.g-fold.is-ready .can-fold>h2::before{display:none}
+.g-fold.is-ready .g-fold-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding-block:14px;cursor:pointer;box-sizing:border-box}
+.g-fold.is-ready .g-fold-btn::after{content:"";flex:none;width:10px;height:10px;margin-inline-end:4px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.g-fold.is-ready .g-fold-btn:focus-visible{outline:3px solid var(--turq);outline-offset:2px;border-radius:8px}
+.g-fold.is-ready .can-fold.is-open .g-fold-btn::after{transform:rotate(-135deg)}
+.g-fold.is-ready .can-fold:not(.is-open)>:not(h2){display:none}
+.g-fold.is-ready .can-fold.is-open{padding-block-end:22px}
+.g-fold.is-ready .can-fold{margin:10px 0}
+.g-main .area-grid,.g-main .g-hotels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(22px,4vw,40px));padding-inline:clamp(22px,4vw,40px);padding-bottom:10px;scroll-padding-inline:clamp(22px,4vw,40px);scrollbar-width:none}
+.g-main .area-grid::-webkit-scrollbar,.g-main .g-hotels::-webkit-scrollbar{display:none}
+.g-main .area-grid>.area-card,.g-main .g-hotels>.area-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media print{.g-fold.is-ready .can-fold>:not(h2){display:revert!important}}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);
@@ -2579,4 +2603,188 @@ border: 1px solid var(--line);
 .vs-table th[scope="row"] { grid-column: 1 / -1; padding: 0 0 6px; font-size: 16px; font-weight: 800; background: none; border: 0; }
 .vs-table td { padding: 0; border: 0; font-size: 15px; line-height: 1.5; background: none; }
 .vs-table td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 700; color: #0d6151; margin-bottom: 2px; }
+}
+.cb {
+width: min(440px, calc(100% - 24px));
+max-height: calc(100dvh - 24px);
+margin: auto;
+padding: 0;
+border: 0;
+border-radius: 22px;
+background: var(--card);
+color: var(--ink);
+box-shadow: 0 24px 70px rgb(0 0 0 / 35%);
+overflow: auto;
+}
+.cb::backdrop {
+background: rgb(3 37 42 / 62%);
+}
+.cb-form,
+.cb-done {
+position: relative;
+display: grid;
+gap: 12px;
+padding: 26px 22px 20px;
+}
+.cb-form[hidden],
+.cb-done[hidden] {
+display: none;
+}
+.cb h2 {
+margin: 0;
+font-size: 1.75rem;
+line-height: 1.2;
+}
+.cb-sub,
+.cb-done p {
+margin: 0;
+color: var(--soft);
+line-height: 1.5;
+}
+.cb label {
+display: block;
+font-weight: 700;
+font-size: 15px;
+}
+.cb label small {
+font-weight: 400;
+color: var(--soft);
+}
+.cb input {
+display: block;
+width: 100%;
+margin-top: 5px;
+min-height: 50px;
+padding: 0 14px;
+border: 1.5px solid var(--line);
+border-radius: 12px;
+background: light-dark(#fff, #0c2427);
+color: inherit;
+font: inherit;
+font-size: 17px;
+}
+.cb input[type="tel"] {
+text-align: right;
+}
+.cb input:focus-visible {
+outline: 3px solid var(--turq);
+outline-offset: 1px;
+border-color: transparent;
+}
+.cb .btn {
+width: 100%;
+margin-top: 4px;
+cursor: pointer;
+font-family: inherit;
+}
+.cb .btn:disabled {
+opacity: 0.7;
+}
+.cb-error {
+margin: 0;
+padding: 9px 12px;
+border-radius: 10px;
+background: light-dark(#fdecee, #4a1c22);
+color: light-dark(#a3182b, #ffc9cf);
+font-weight: 600;
+font-size: 15px;
+}
+.cb-consent {
+margin: 0;
+color: var(--soft);
+font-size: 12.5px;
+line-height: 1.45;
+text-align: center;
+}
+.cb-consent a {
+color: inherit;
+}
+.cb-close {
+position: absolute;
+inset-block-start: 10px;
+inset-inline-end: 10px;
+width: 44px;
+height: 44px;
+border: 0;
+border-radius: 50%;
+background: transparent;
+color: var(--soft);
+font-size: 28px;
+line-height: 1;
+cursor: pointer;
+}
+@media (max-width: 560px) {
+.cb {
+width: 100%;
+max-width: 100%;
+margin: auto 0 0;
+border-radius: 22px 22px 0 0;
+}
+.cb-form,
+.cb-done {
+padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+}
+.btn.call-me {
+background: #fff;
+color: #0b3a4a;
+border: 1.5px solid rgb(11 58 74 / 22%);
+cursor: pointer;
+font-family: inherit;
+}
+.btn.call-me::before {
+content: "";
+inline-size: 1.1em;
+block-size: 1.1em;
+background-color: currentColor;
+flex: none;
+--ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E");
+-webkit-mask: var(--ico) center / contain no-repeat;
+mask: var(--ico) center / contain no-repeat;
+}
+.hero-contact {
+margin: 16px 0 0;
+color: #fff;
+font-size: 15px;
+font-weight: 600;
+text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+}
+.hero-contact a {
+color: inherit;
+text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+.hero .cta-row .btn {
+flex: 1 1 0;
+padding-inline: 12px;
+white-space: nowrap;
+}
+}
+.cb-fab {
+position: fixed;
+inset-block-end: 14px;
+inset-inline-start: 14px;
+z-index: 45;
+min-height: 50px;
+padding: 0 22px;
+border: 0;
+border-radius: 999px;
+background: var(--coral);
+color: #fff;
+font: 800 16px Heebo, Arial, sans-serif;
+box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+cursor: pointer;
+}
+.cb-fab[hidden],
+body:has(#picks-bar:not([hidden])) .cb-fab,
+body:has(dialog[open]) .cb-fab {
+display: none;
+}
+@media print {
+.cb-fab {
+display: none;
+}
+}
+body:has(.cb-fab:not([hidden])) .cookie-bar {
+bottom: 76px;
 }

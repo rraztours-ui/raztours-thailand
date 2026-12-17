@@ -20,12 +20,6 @@ $("filters").addEventListener("click", (e) => {
   renderFilters();
   renderCards();
 });
-$("show-all-destinations").addEventListener("click", () => {
-  region = "all";
-  chOnly = false;
-  renderFilters();
-  renderCards();
-});
 const inPlan = (id) => plan.some((x) => x.id === id);
 function renderCards() {
   const list = D.dest.filter(

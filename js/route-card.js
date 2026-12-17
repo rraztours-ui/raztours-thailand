@@ -173,15 +173,10 @@ function renderTripDetails(onChange) {
 }
 
 
-/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. FormSubmit שולח מייל ל־rraztours@gmail.com,
-   ו־Web3Forms שומר עותק גיבוי (app.web3forms.com, לשונית Submissions) */
-const LEAD_MAIL_URL = "https://formsubmit.co/ajax/rraztours@gmail.com";
-const LEAD_BACKUP_KEY = "595efb22-91b9-42e8-a138-6cac1aabd0cb";
+/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. השליחה עצמה יושבת ב־js/callback.js (rtLead) */
 let leadName = "";
 let leadPhone = "";
-function validPhone(p) {
-  return /^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test((p || "").replace(/[\s-]/g, ""));
-}
+const validPhone = (p) => rtLead.validPhone(p);
 let leadSending = false;
 async function submitLead(total, showMissing) {
   if (leadSending) return;
@@ -199,22 +194,7 @@ async function submitLead(total, showMissing) {
       page: location.pathname,
       message: message(total),
     };
-    const post = (url, extra) =>
-      fetch(url, {
-        signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...extra, ...data }),
-      })
-        .then((r) => r.json())
-        .then((j) => j.success === true || j.success === "true")
-        .catch(() => false);
-    /* שני ערוצים במקביל: FormSubmit שולח מייל, ו־Web3Forms שומר גיבוי. מספיק שאחד הצליח */
-    const results = await Promise.all([
-      post(LEAD_MAIL_URL, { _subject: `מסלול חדש לתאילנד: ${leadName}`, _template: "box", _captcha: "false" }),
-      post("https://api.web3forms.com/submit", { access_key: LEAD_BACKUP_KEY, subject: `מסלול חדש לתאילנד: ${leadName}`, from_name: "מדריך תאילנד RAZ TOURS" }),
-    ]);
-    if (!results.some(Boolean)) throw new Error("send failed");
+    if (!(await rtLead.send(`מסלול חדש לתאילנד: ${leadName}`, data))) throw new Error("send failed");
     btn.textContent = "המסלול נשלח ✓";
     note.textContent = `תודה ${leadName}! הצוות של RAZ TOURS יחזור אליכם בהקדם עם טיסות, מלונות ומחיר.`;
     track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "form" });
