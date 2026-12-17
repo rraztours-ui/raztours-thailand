@@ -353,5 +353,40 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun_Lai_Viewpoint%2C_Pai_%2823300304183%29.jpg?width=1600",
   "path": "images/guides/pai/yun-lai.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%81%E0%B8%B3%E0%B8%9B%E0%B8%AD%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88.jpg?width=1600",
+  "path": "images/guides/chiang-mai/mae-kampong.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahanakhon_2019_Novembre.jpg?width=1600",
+  "path": "images/guides/bangkok/mahanakhon.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Sirindhorn_Wararam_Phu_Phrao_20251227.jpg?width=1600",
+  "path": "images/guides/ubon-ratchathani/wat-sirindhorn.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mekong_River_in_Khong_Chiam.jpg?width=1600",
+  "path": "images/guides/ubon-ratchathani/khong-chiam.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Enten-NongPrajak-UdonThani.jpg?width=1600",
+  "path": "images/guides/udon-thani/nong-prajak.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Phu_Tok.jpg?width=1600",
+  "path": "images/guides/udon-thani/wat-phu-tok.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_01_Martyrs%27_Memorial_Hall_of_the_KMT_Doi_Mae_Salong_02.jpg?width=1600",
+  "path": "images/guides/chiang-rai/mae-salong.jpg",
+  "width": 1000
  }
 ]
