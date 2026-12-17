@@ -1682,6 +1682,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tawaen_Beach,_Ko_Lan_0001.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "השוק הצף של ארבעת האזורים": {
+        "path": "images/guides/pattaya/floating-market.jpg",
+        "height": 562,
+        "artist": "Jonashtand",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -1702,6 +1710,14 @@ const GUIDE_PHOTOS = {
         "license": "באישור המוזיאון",
         "source": "",
         "licenseUrl": ""
+      },
+      "אנדרווטר וורלד פטאיה": {
+        "path": "images/guides/pattaya/underwater-world.jpg",
+        "height": 1628,
+        "artist": "Aleksey Maramzin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D0%B5%D0%B0%D0%BD%D0%B0%D1%80%D0%B8%D1%83%D0%BC_%D0%BF%D0%BE%D0%B4%D0%B2%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B8%D1%80_%D0%A2%D0%B0%D0%B9%D0%BB%D0%B0%D0%BD%D0%B4_%D0%9F%D0%B0%D1%82%D1%82%D0%B0%D0%B9%D1%8F_%D1%84%D0%BE%D1%82%D0%BE_18.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -1912,6 +1928,24 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Golden_Triangle-Phra_Chiang_Saen_Si_Phaendin-06-gje.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מאה סאי": {
+        "path": "images/guides/chiang-rai/mae-sai.jpg",
+        "height": 667,
+        "artist": "Supanut Arunoprayote",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mae_Sai_and_Tachilek_Border_Towns_20250118_%28III%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "families": {
+      "פארק סינגהה": {
+        "path": "images/guides/chiang-rai/singha-park.jpg",
+        "height": 667,
+        "artist": "Natthaphong Kaewruecha",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Singha_Park_International_Balloon_Fiesta_%28179502839%29.jpeg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     }
   },
