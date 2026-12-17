@@ -4885,6 +4885,22 @@ const TOUR_PHOTOS = {
       "license": "CC BY 2.0",
       "source": "https://www.flickr.com/photos/iamagenious/365652448/",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "טיול יום לאיותאיה": {
+      "path": "images/guides/ayutthaya/wat-mahathat.jpg",
+      "height": 666,
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Templo_Mahathat,_Ayutthaya,_Tailandia,_2013-08-23,_DD_06.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "טיול יום לקנצ׳נבורי": {
+      "path": "images/guides/kanchanaburi/river-kwai-bridge.jpg",
+      "height": 679,
+      "artist": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:River_Kwai_bridge_(20).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "hkt": {
@@ -4983,6 +4999,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 2.5 ca",
       "source": "https://commons.wikimedia.org/wiki/File:Unnamed_beach,_North_Surin_Island_panorama.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
+    },
+    "מפרץ פאנג נגה ואי ג׳יימס בונד": {
+      "path": "images/guides/phuket/phang-nga.jpg",
+      "height": 666,
+      "artist": "© Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phang_Nga_Bay,_Karst_islands,_Thailand.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   },
   "kan": {
@@ -5133,6 +5157,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY 2.0",
       "source": "https://www.flickr.com/photos/ben_salter/49096710382/",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "אי ג׳יימס בונד": {
+      "path": "images/guides/phuket/james-bond-island.jpg",
+      "height": 667,
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   },
   "udo": {
