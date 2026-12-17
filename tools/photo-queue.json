@@ -738,5 +738,45 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Huay_Pla_Kang_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%B1%E0%B9%89%E0%B8%87_Chiang_Rai_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_13.jpg?width=1600",
   "path": "images/guides/chiang-rai/wat-huay-pla-kang.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%2802g%29_Damnoen_Saduak_Floating_Market_%28NgnL%29-07580.jpg?width=1600",
+  "path": "images/guides/bangkok/damnoen-saduak.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_-_Calypso_Cabaret_show.JPG?width=1600",
+  "path": "images/guides/bangkok/calypso.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Extreme_At_Railay_%2863650921%29.jpeg?width=1600",
+  "path": "images/guides/krabi/railay-climbing.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DZ6_1741_A_bright_red_vintage_airplane_appears_to_have_crash-landed_into_the_rooftop_of_a_bustling_nighttime_shopping_complex_drawing_visitors_toward_the_illuminated_Ripleys_Believe_It_or_Not_museum_entrance.jpg?width=1600",
+  "path": "images/guides/pattaya/ripleys.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Siam_%28Pattaya%29_42.JPG?width=1600",
+  "path": "images/guides/pattaya/mini-siam.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Tiger_%284323862577%29.jpg?width=1600",
+  "path": "images/guides/pattaya/khao-kheow.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Terminal_21_Pattaya_20190825_18.jpg?width=1600",
+  "path": "images/guides/pattaya/terminal-21.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya_beach_from_view_point.jpg?width=1600",
+  "path": "images/guides/pattaya/viewpoint.jpg",
+  "width": 1000
  }
 ]
