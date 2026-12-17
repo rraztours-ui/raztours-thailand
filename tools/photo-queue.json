@@ -405,11 +405,6 @@
   "width": 800
  },
  {
-  "url": "https://cdn.worldota.net/t/1024x768/extranet/d8/69/d8691098f13ea6fc7ce39b272bd608d69275ac7a.jpeg",
-  "path": "photos/lan-pimalai-resort-spa.jpg",
-  "width": 640
- },
- {
   "url": "https://cdn.worldota.net/t/1024x768/content/2b/16/2b16339e4efbc4a5a966194e7472664884942a59.jpeg",
   "path": "photos/lan-lanta-sand-resort-spa.jpg",
   "width": 640
@@ -422,11 +417,6 @@
  {
   "url": "https://cdn.worldota.net/t/1024x768/ostrovok/a3/92/a392c8e59bff4046a277e5e61354d573260c1d00.jpeg",
   "path": "photos/lan-tropicana-lanta-resort.jpg",
-  "width": 640
- },
- {
-  "url": "https://cdn.worldota.net/t/1024x768/content/c5/f3/c5f36e72befd0f5fe30e53e3aa73279ad519174a.JPEG",
-  "path": "photos/lan-arthaya-villas.jpg",
   "width": 640
  },
  {
@@ -550,11 +540,6 @@
   "width": 640
  },
  {
-  "url": "https://cdn.worldota.net/t/1024x768/content/d0/11/d01186a4d03a811a3a9b67b914cb12c3bb98be1e.jpeg",
-  "path": "photos/cri-hop-inn-clock-tower.jpg",
-  "width": 640
- },
- {
   "url": "https://cdn.worldota.net/t/1024x768/content/2c/bc/2cbc17644a85b0efa67a678539e65fecd66c5d4d.JPEG",
   "path": "photos/cri-hi-chiangrai-hotel.jpg",
   "width": 640
@@ -610,11 +595,6 @@
   "width": 640
  },
  {
-  "url": "https://cdn.worldota.net/t/1024x768/content/b4/6a/b46a54c0582d06cb3680b8bfe15986b6bb25c2ce.JPEG",
-  "path": "photos/hua-hua-hin-grand-hotel-plaza.jpg",
-  "width": 640
- },
- {
   "url": "https://cdn.worldota.net/t/1024x768/ostrovok/15/0a/150a1133da3228cedfc1f41bad3299d87bad104a.JPEG",
   "path": "photos/hua-capenidhra-hotel.jpg",
   "width": 640
@@ -642,11 +622,6 @@
  {
   "url": "https://cdn.worldota.net/t/1024x768/content/53/e2/53e24cecf5616cd52a3609e6f4dcaa8a4cf3050c.jpeg",
   "path": "photos/kol-lareena-resort-by-the-sea.jpg",
-  "width": 640
- },
- {
-  "url": "https://cdn.worldota.net/t/1024x768/content/1a/3b/1a3bbb54b08c073c0ec8f883fd50150aec771524.JPEG",
-  "path": "photos/kol-ennkai-beachfront-resort.jpg",
   "width": 640
  },
  {
@@ -697,6 +672,36 @@
  {
   "url": "https://cdn.worldota.net/t/1024x768/content/45/79/45794c4f9fa37fb7d229ada9819a801e53362257.JPEG",
   "path": "photos/lak-the-little-shore-khao-lak-by-katathani.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/extranet/c8/9b/c89b6c826e1fa77cefdb6dfb4de751496f6b68bc.jpeg",
+  "path": "photos/lan-pimalai-resort-spa.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/content/07/cf/07cf1c46a3df01574c059db3c8c15dfed0c91f3a.jpeg",
+  "path": "photos/lan-arthaya-villas.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/content/9e/e4/9ee4c4f7a38ed0650f7afcb99340acb5897f61bb.jpeg",
+  "path": "photos/cri-hop-inn-clock-tower.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/content/d4/ca/d4cab2649cabed98e1f793c37bc522f21af163e6.JPEG",
+  "path": "photos/hua-hua-hin-grand-hotel-plaza.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/content/48/f8/48f82252174082002c72dd6551f6fcabf4b22563.JPEG",
+  "path": "photos/kol-ennkai-beachfront-resort.jpg",
+  "width": 640
+ },
+ {
+  "url": "https://cdn.worldota.net/t/1024x768/ostrovok/40/16/4016b8c5c001902236c599306772745e108e6684.jpeg",
+  "path": "photos/tao-lotus-resort.jpg",
   "width": 640
  }
 ]
