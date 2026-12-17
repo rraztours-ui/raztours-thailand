@@ -2310,7 +2310,7 @@ const AREAS = {
   cri: {
     intro: "צ׳יאנג ראי קטנה ורגועה. רוב המטיילים ישנים במרכז או ליד הנהר.",
     areas: [
-      { n: "מרכז העיר ומגדל השעון", d: "שוק הלילה, מסעדות ומיקום נוח לסיורים.", f: "כולם", c: "" },
+      { n: "מרכז העיר ומגדל השעון", photo: { path: "images/areas/chiang-rai/clock-tower-day.jpg", height: 601, artist: "Index Librorum Permissorum", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Clock_Tower_2018-05-23.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "שוק הלילה, מסעדות ומיקום נוח לסיורים.", f: "כולם", c: "" },
       {
         n: "גדת נהר הקוק",
         photo: { path: "images/areas/chiang-rai/kok-river.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Kok_river_near_Chiang_Rai_%282007-02-381%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
@@ -2347,7 +2347,7 @@ const AREAS = {
     areas: [
       { n: "מרכז העיר ושוק הלילה", photo: { path: "images/guides/hua-hin/night-market.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "מסעדות, שוק לילה ומלונות במרחק הליכה.", f: "זוגות, משפחות", c: "" },
       { n: "ריזורטים על החוף", photo: { path: "images/areas/hua-hin/beach.jpg", height: 602, artist: "Elmschrat", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:02_Hua_Hin_Beach.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "ריזורטים גדולים לאורך החוף, חלקם עם פארק מים.", f: "משפחות", c: "" },
-      { n: "קאו טאקיאב (דרום)", d: "שקט, עם תצפית ומקדש על הגבעה.", f: "זוגות, מי שרוצה שקט", c: "" },
+      { n: "קאו טאקיאב (דרום)", photo: { path: "images/areas/hua-hin/khao-takiab-hill.jpg", height: 533, artist: "rudy.rijen Dav", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Khao_Takiap_-_Hua_hin_Thailand_-_panoramio_%281%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" }, d: "שקט, עם תצפית ומקדש על הגבעה.", f: "זוגות, מי שרוצה שקט", c: "" },
       {
         n: "צ׳ה־אם (צפון)",
         photo: { path: "images/areas/hua-hin/cha-am.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Cha-Am_Beach_10.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
