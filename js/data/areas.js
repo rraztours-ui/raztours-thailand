@@ -483,7 +483,7 @@ const AREAS = {
     intro: "רבים מגיעים לאיותאיה לביקור יומי מבנגקוק, אבל לילה אחד מאפשר לראות את החורבות מוארות.",
     areas: [
       { n: "האי ההיסטורי", photo: { path: "images/guides/ayutthaya/historical-park.jpg", height: 533, artist: "Evilarry", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg" }, d: "בתוך העיר העתיקה, ליד החורבות.", f: "חובבי היסטוריה, זוגות", c: "" },
-      { n: "על הנהר", d: "מלונות עם נוף לנהר ולמקדשים.", f: "זוגות, משפחות", c: "" },
+      { n: "על הנהר", photo: { path: "images/guides/ayutthaya/ayutthaya.jpg", height: 533, artist: "© Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "מלונות עם נוף לנהר ולמקדשים.", f: "זוגות, משפחות", c: "" },
     ],
   },
   sok: {

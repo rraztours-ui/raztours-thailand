@@ -2426,7 +2426,7 @@ const AREAS = {
     intro: "רבים מגיעים לאיותאיה לביקור יומי מבנגקוק, אבל לילה אחד מאפשר לראות את החורבות מוארות.",
     areas: [
       { n: "האי ההיסטורי", photo: { path: "images/guides/ayutthaya/historical-park.jpg", height: 533, artist: "Evilarry", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg" }, d: "בתוך העיר העתיקה, ליד החורבות.", f: "חובבי היסטוריה, זוגות", c: "" },
-      { n: "על הנהר", d: "מלונות עם נוף לנהר ולמקדשים.", f: "זוגות, משפחות", c: "" },
+      { n: "על הנהר", photo: { path: "images/guides/ayutthaya/ayutthaya.jpg", height: 533, artist: "© Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_2,_Ayutthaya,_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "מלונות עם נוף לנהר ולמקדשים.", f: "זוגות, משפחות", c: "" },
     ],
   },
   sok: {
@@ -3810,6 +3810,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach_on_Ko_Samui.JPG",
         "licenseUrl": ""
       }
+    },
+    "couples": {
+      "שקיעה בליפה נוי": {
+        "path": "images/areas/koh-samui/lipa-noi-beach.jpg",
+        "height": 750,
+        "artist": "Kim Carter",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     }
   },
   "kbi": {
@@ -3943,6 +3953,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Than_Sadet_Waterfall_2.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מסיבת הירח המלא בהאד רין": {
+        "path": "images/areas/koh-phangan/haad-rin.jpg",
+        "height": 750,
+        "artist": "Fabio Achilli",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phangan%2C_Haad_Rin_Sunrise_Beach_%286218383888%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     "dayTrips": {
@@ -4060,6 +4078,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Monkey_Beach_at_Phi_Phi_Don_Island_-_panoramio_(1).jpg"
       }
+    },
+    "couples": {
+      "שקיעה בתצפית": {
+        "path": "images/guides/koh-phi-phi/viewpoint.jpg",
+        "height": 750,
+        "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
     }
   },
   "cmi": {
@@ -4154,6 +4182,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
+    },
+    "couples": {
+      "בתי קפה בנימאן": {
+        "path": "images/areas/chiang-mai/nimman.jpg",
+        "height": 750,
+        "artist": "F.Borromini",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:One_Nimman.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     }
   },
   "pty": {
@@ -4241,6 +4279,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:White_Tiger_%284323862577%29.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "couples": {
+      "שקיעה בפראטמנק": {
+        "path": "images/areas/pattaya/pratumnak.jpg",
+        "height": 666,
+        "artist": "ICOLEF",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Colline_de_Khao_Phra_Tamnak%2C_Pattaya_%282016%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -4432,6 +4480,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
+    },
+    "couples": {
+      "ריזורט בקאי באה": {
+        "path": "images/areas/koh-chang/kai-bae.jpg",
+        "height": 636,
+        "artist": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kai_Bae_viewpoint.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     }
   },
   "cri": {
@@ -4547,6 +4605,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מרכז הואה הין": {
+        "path": "images/guides/hua-hin/night-market.jpg",
+        "height": 750,
+        "artist": "Slyronit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {},
@@ -4580,7 +4646,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {
+      "פטאיה": {
+        "path": "images/areas/pattaya/pattaya-beach.jpg",
+        "height": 750,
+        "artist": "Slyronit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pattaya_beach_03.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    }
   },
   "kan": {
     "mustSee": {
@@ -4633,7 +4708,17 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
       }
     },
-    "dayTrips": {}
+    "dayTrips": {},
+    "couples": {
+      "לינה ברפסודה צפה": {
+        "path": "images/guides/kanchanaburi/river-kwai.jpg",
+        "height": 562,
+        "artist": "David McKelvey from Brisbane, Australia",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    }
   },
   "pai": {
     "mustSee": {
@@ -4696,6 +4781,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Yun_Lai_Viewpoint%2C_Pai_%2823300304183%29.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "couples": {
+      "שקיעה בקניון": {
+        "path": "images/guides/pai/pai-canyon.jpg",
+        "height": 562,
+        "artist": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -4788,6 +4883,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "כפר קאו סוק": {
+        "path": "images/areas/khao-sok/park-entrance.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_National_Park_entrance.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -4808,6 +4911,16 @@ const GUIDE_PHOTOS = {
         "license": "Unsplash",
         "licenseUrl": "https://unsplash.com/license",
         "height": 667
+      }
+    },
+    "families": {
+      "שבילי הליכה בפארק": {
+        "path": "images/guides/khao-sok/khao-sok-forest.jpg",
+        "height": 666,
+        "artist": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     }
   },
@@ -4892,6 +5005,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wat_Sirindhorn_Wararam_Phu_Phrao_20251227.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "מרכז אובון": {
+        "path": "images/guides/ubon-ratchathani/wat-thung-si-mueang.jpg",
+        "height": 1400,
+        "artist": "Xiengyod~commonswiki",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Thung_Sri_Mueang,_Ubon_Ratchathani_-_statue_of_Phra_Rajaratanobol_(Phim_Narado).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
