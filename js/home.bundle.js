@@ -2123,6 +2123,7 @@ const AREAS = {
       },
       {
         n: "צ׳ונג מון וביג בודהה",
+        photo: { path: "images/areas/koh-samui/choeng-mon.jpg", height: 450, artist: "Damian Moore", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" },
         d: "חופים קטנים ויפים בצפון־מזרח, ריזורטים טובים, קרוב לשדה התעופה ולסירות לקופנגן.",
         f: "משפחות, זוגות, יוקרה",
         c: "",
@@ -2208,7 +2209,7 @@ const AREAS = {
     areas: [
       { n: "ווייט סנד ביץ׳", d: "החוף הכי מפותח: מסעדות, חנויות וחיי ערב.", f: "זוגות, חברים", c: "" },
       { n: "קלונג פראו", photo: { path: "images/areas/koh-chang/klong-prao.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "חוף רחב ורגוע עם ריזורטים, קרוב למפל קלונג פלו.", f: "משפחות", c: "" },
-      { n: "קאי באה", d: "חוף יפה ונינוח עם נוף לאיים הקטנים.", f: "זוגות, משפחות", c: "" },
+      { n: "קאי באה", photo: { path: "images/areas/koh-chang/kai-bae.jpg", height: 509, artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Kai_Bae_viewpoint.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "חוף יפה ונינוח עם נוף לאיים הקטנים.", f: "זוגות, משפחות", c: "" },
       { n: "לונלי ביץ׳", d: "אווירה צעירה וזולה.", f: "צעירים ותרמילאים", c: "" },
       {
         n: "באנג באו",
@@ -2306,6 +2307,7 @@ const AREAS = {
       },
       {
         n: "ביקור יומי מפטאיה",
+        photo: { path: "images/areas/koh-larn/tawaen.jpg", height: 533, artist: "Supanut Arunoprayote", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Tawaen_Beach%2C_Ko_Lan.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "יוצאים מנמל באלי הא׳י ומגיעים לחוף טאוואן או לחופים השקטים יותר.",
         f: "כולם",
         c: "",
@@ -2387,6 +2389,7 @@ const AREAS = {
       { n: "קוק קאק", d: "חוף ארוך ושקט עם ריזורטים גדולים.", f: "משפחות, זוגות שרוצים שקט", c: "" },
       {
         n: "פקרנג ובאנג סאק",
+        photo: { path: "images/areas/khao-lak/pakarang.jpg", height: 450, artist: "WizardofWisdom", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pakarang_Beach.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "הצפון: ריזורטים מבודדים ושקט מוחלט.",
         f: "ירח דבש, יוקרה",
         c: "רחוק מהמסעדות.",
