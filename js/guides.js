@@ -12,7 +12,7 @@ for (const destination of D.dest) {
           ? `<img src="/${esc(photo.path)}" alt="${esc(title)}" loading="lazy" decoding="async">${photo.artist ? `<small class="photo-credit">צילום: ${esc(photo.artist)} · ${esc(photo.license)}</small>` : ""}`
           : "";
         const key = `${destination.id}|${title}`;
-        return `<article class="activity-card tour-card${tourRows.length > toursTop(destination.id) + 1 + 1 && index >= toursTop(destination.id) ? " tour-extra" : ""}" data-cats="${esc((cats || []).join(" "))}">${picture}<h4>${esc(title)}</h4>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
+        return `<article class="activity-card tour-card${tourRows.length > toursTop(destination.id) + 1 + 1 && index >= toursTop(destination.id) ? " tour-extra" : ""}" data-cats="${esc((cats || []).join(" "))}">${picture}<h3>${esc(title)}</h3>${en ? `<span class="attr-en" lang="en" dir="ltr">${esc(en)}</span>` : ""}<p>${esc(description)}</p><button type="button" class="pick-btn" data-pick="${esc(key)}" data-title="${esc(title)}" data-dest="${esc(destination.name)}" aria-pressed="false">➕ הוסיפו למסלול</button></article>`;
       })
       .join("");
     const guideLink = GUIDES[destination.id] ? `<a class="activity-all" href="${guideUrl(destination.id)}#see">אתרים חינמיים ועוד ב${esc(destination.name)}: למדריך המלא</a>` : "";
@@ -31,7 +31,7 @@ for (const destination of D.dest) {
             : destination.id === "bkk" && hotel.n === "Centara Grand"
               ? `<img src="photos/centara.jpg" alt="Centara Grand Bangkok" loading="lazy" width="180"><a href="https://commons.wikimedia.org/wiki/File:Centara_Grand_Hotel.jpg">צילום: Tee Meng, נחלת הכלל</a>`
               : "";
-          return `<article class="activity-card hotel-tile">${image}<h4 dir="auto">${esc(hotel.n)}</h4>${hotel.t && hotel.t !== "מלון" ? `<p>${esc(hotel.t)}</p>` : ""}${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">${hotelLinkText(hotel)}</a></article>`;
+          return `<article class="activity-card hotel-tile">${image}<h3 dir="auto">${esc(hotel.n)}</h3>${hotel.t && hotel.t !== "מלון" ? `<p>${esc(hotel.t)}</p>` : ""}${ratingBadge(hotel)}<a class="hotel-search" href="${esc(hotelBookingUrl(hotel))}">${hotelLinkText(hotel)}</a></article>`;
         })
         .join("") || "<p>עדיין אין מלונות ברשימה ליעד הזה.</p>"
     }</div></details>`,

@@ -341,3 +341,4 @@ a.phone::before,
 .g-toc a{display:inline-flex;align-items:center;min-height:44px}
 .activity-card .photo-credit{font-size:12px}
 @media (max-width:560px){.cookie-bar{padding:10px 12px;gap:6px 10px;font-size:13px}.cookie-bar p{flex-basis:100%}}
+.trip-map small{font-size:12px}

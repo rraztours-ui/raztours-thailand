@@ -543,3 +543,11 @@ h3,
 .area-photo figcaption a {
   color: inherit;
 }
+
+/* כותרות הכרטיסים בעמוד הראשי הן h3 (מתחת ל־h2 של הלשונית), באותו מראה שהיה */
+.activity-card h3 {
+  margin: 0 0 5px;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
