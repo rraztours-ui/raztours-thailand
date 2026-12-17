@@ -192,3 +192,8 @@ body:has(dialog[open]) .cb-fab {
 body:has(.cb-fab:not([hidden])) .cookie-bar {
   bottom: 76px;
 }
+@media (max-width: 560px) {
+  footer .contact-row .btn {
+    flex: 1 1 100%;
+  }
+}
