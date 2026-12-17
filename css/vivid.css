@@ -85,6 +85,12 @@ body {
 #kosher {
   --cover: url("../photos/destination-pha.jpg");
 }
+#articles {
+  --cover: url("../photos/destination-pai.jpg");
+}
+#entry {
+  --cover: url("../photos/destination-ayu.jpg");
+}
 
 /* כרטיסים לבנים עם מסגרת תכלת עדינה */
 .card,
@@ -274,6 +280,8 @@ footer {
   #areas { --cover: url("../photos/bkk-m.jpg"); }
   #stays { --cover: url("../photos/destination-lak-m.jpg"); }
   #kosher { --cover: url("../photos/destination-pha-m.jpg"); }
+  #articles { --cover: url("../photos/destination-pai-m.jpg"); }
+  #entry { --cover: url("../photos/destination-ayu-m.jpg"); }
 }
 
 /* אייקונים לכפתורי טלפון ווואטסאפ (בכל העמודים, בלי לשנות את ה־HTML) */
