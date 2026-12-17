@@ -194,6 +194,7 @@ const AREAS = {
       },
       {
         n: "לונג ביץ׳ (פרה אה)",
+        photo: { path: "images/areas/koh-lanta/phra-ae.jpg", height: 531, artist: "Владимир Е", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "חוף ארוך ומרכזי, מלונות בכל רמה ומסעדות.",
         f: "זוגות, משפחות, חברים",
         c: "",

@@ -1806,6 +1806,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:KhaoLak05.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "הפארק הלאומי קאו לאק–לאם רו": {
+        "path": "images/guides/khao-lak/lam-ru-park.jpg",
+        "height": 667,
+        "artist": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Lak-Lam_Ru_National_Park%2C_Rainforest%2C_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     }
   },
@@ -1826,6 +1834,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Thailand_koh_lanta_ban_saladan.jpg",
         "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "פראה אה": {
+        "path": "images/guides/koh-lanta/phra-ae.jpg",
+        "height": 664,
+        "artist": "Владимир Е",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "dayTrips": {
@@ -1836,6 +1852,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "families": {
+      "חוף פראה אה (לונג ביץ׳)": {
+        "path": "images/guides/koh-lanta/phra-ae.jpg",
+        "height": 664,
+        "artist": "Владимир Е",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
@@ -2217,6 +2243,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Bangkok_along_the_Chao_Phraya_and_Wat_Arun_(15065231531).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "families": {
+      "השוק הצף של איותאיה": {
+        "path": "images/guides/ayutthaya/floating-market.jpg",
+        "height": 667,
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mercado_flotante%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_10.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
