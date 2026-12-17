@@ -1899,30 +1899,35 @@ const AREAS = {
       },
       {
         n: "סוקומוויט (אסוק עד תונגלו)",
+        photo: { path: "images/areas/bangkok/sukhumvit.jpg", height: 450, artist: "Max221B", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Bangkok_from_sukhumvit.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "רחוב ארוך לאורך קו ה־BTS עם מבחר עצום של מלונות, מסעדות, ברים וקניונים כמו טרמינל 21 ואמקווטייר.",
         f: "זוגות, חברים, מי שרוצה חיי ערב ומסעדות",
         c: "האזור סביב נאנה וסוי קאובוי פחות מתאים לילדים.",
       },
       {
         n: "ריברסייד (נהר הצ׳או פראיה)",
+        photo: { path: "images/areas/bangkok/riverside.jpg", height: 600, artist: "Grendelkhan", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Long_motorboat_on_the_Chao_Phraya_River_in_Bangkok.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "מלונות יוקרה עם נוף לנהר, סירות שמגיעות לארמון ולוואט ארון, ואייקונסיאם.",
         f: "זוגות, ירח דבש, מי שמחפש יוקרה ונוף",
         c: "מתנהלים הרבה בסירות ובשאטלים של המלון.",
       },
       {
         n: "סילום וסאתון",
+        photo: { path: "images/areas/bangkok/silom.jpg", height: 579, artist: "Chainwit.", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Sri_Maha_Mariamman_Koyil_Bangkok_%28Wat_Khaek_Silom%29_2019_04.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "מרכז העסקים, פארק לומפיני, שוק לילה בפטפונג ומסעדות טובות. נגיש ב־BTS וב־MRT.",
         f: "זוגות, נוסעי עסקים, מי שמחפש מיקום מרכזי ושקט יחסית",
         c: "",
       },
       {
         n: "קאו סאן ובאנגלמפו",
+        photo: { path: "images/areas/bangkok/khao-san.jpg", height: 600, artist: "Mr Bullitt", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Kohsan_Road_Bangkok.JPG", licenseUrl: "https://creativecommons.org/licenses/by/2.5" },
         d: "רחוב התרמילאים המפורסם, קרוב לארמון המלכותי ולוואט פו. זול, צעיר ושוקק עד מאוחר.",
         f: "צעירים, תרמילאים, תקציב נמוך",
         c: "רועש בלילה ואין רכבת עילית קרובה. פחות מתאים למשפחות.",
       },
       {
         n: "צ׳יינה טאון (יאוורט)",
+        photo: { path: "images/areas/bangkok/chinatown.jpg", height: 446, artist: "Marcin Konsek", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:2016_Bangkok%2C_Dystrykt_Samphanthawong%2C_Ulica_Yaowarat_%2805%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "אוכל רחוב מהטוב בעיר, אווירה אותנטית, קרוב לנהר ולתחנת MRT.",
         f: "חובבי אוכל, זוגות, מי שמחפש אופי",
         c: "צפוף ורועש.",
@@ -1995,30 +2000,35 @@ const AREAS = {
     areas: [
       {
         n: "או נאנג",
+        photo: { path: "images/areas/krabi/ao-nang.jpg", height: 371, artist: "kallerna", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_3.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "הבסיס המרכזי: טיילת, מסעדות, חנויות, וסירות לריילי ולאיים יוצאות מהחוף.",
         f: "משפחות, זוגות, ביקור ראשון",
         c: "החוף עצמו לא היפה באזור. הולכים או מפליגים לחופים הסמוכים.",
       },
       {
         n: "ריילי",
+        photo: { path: "images/areas/krabi/railay.jpg", height: 479, artist: "kallerna", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "חצי אי מוקף צוקים, מגיעים אליו רק בסירה. נופים מהיפים בתאילנד, טיפוס צוקים ושקיעות.",
         f: "זוגות, ירח דבש, חובבי טבע",
         c: "מעבר המזוודות בסירה. פחות מתאים לעגלות תינוק.",
       },
       {
         n: "קלונג מואנג ותאב קאק",
+        photo: { path: "images/areas/krabi/klong-muang.jpg", height: 450, artist: "Stefan Fussan", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Tubkaek_Beach_SF0001.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "חופים שקטים צפונית לאו נאנג עם ריזורטים גדולים ונוף לאיים.",
         f: "זוגות ומשפחות שרוצים ריזורט ושקט",
         c: "צריך הסעה לכל יציאה.",
       },
       {
         n: "נופארט תארה",
+        photo: { path: "images/areas/krabi/nopparat-thara.jpg", height: 451, artist: "Marcin Konsek", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi%2C_Pla%C5%BCa_Nopparat_Thara_%2802%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "חוף רחב ורגוע ליד או נאנג, עם נמל הסירות לאיים.",
         f: "משפחות, מי שרוצה שקט קרוב למרכז",
         c: "",
       },
       {
         n: "קראבי טאון",
+        photo: { path: "images/areas/krabi/krabi-town.jpg", height: 533, artist: "kallerna", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Krabi_town_1.JPG", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" },
         d: "העיר עצמה: שוק לילה, אוכל מקומי ומחירים נמוכים.",
         f: "תקציב נמוך, לילת מעבר",
         c: "רחוקה מהחופים.",
@@ -2030,12 +2040,14 @@ const AREAS = {
     areas: [
       {
         n: "טון סאי (הכפר)",
+        photo: { path: "images/areas/koh-phi-phi/tonsai.jpg", height: 600, artist: "Yuriy Surov", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Thailand%2C_Phi-Phi%2C_Tonsai_Bay_-_panoramio.jpg", licenseUrl: "https://creativecommons.org/licenses/by/3.0" },
         d: "המרכז של האי: נמל המעבורות, מסעדות, חנויות ואטרקציות. הכול בהליכה.",
         f: "צעירים, זוגות, שהות קצרה",
         c: "רועש בלילה.",
       },
       {
         n: "לו דאלום",
+        photo: { path: "images/areas/koh-phi-phi/loh-dalum.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay%2C_Ko_Phi_Phi_Don.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "המפרץ של מסיבות החוף, עם מופעי אש ומוזיקה עד מאוחר.",
         f: "צעירים וחברים שבאים לחגוג",
         c: "לא מתאים למי שרוצה לישון מוקדם.",
@@ -2088,18 +2100,21 @@ const AREAS = {
     areas: [
       {
         n: "צ׳אוונג",
+        photo: { path: "images/areas/koh-samui/chaweng.jpg", height: 600, artist: "Jacques Herremans", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Chaweng-beach_koh_Samui.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "החוף הכי מפורסם והכי ערני: מסעדות, שופינג, ברים וקניון סנטרל.",
         f: "זוגות, חברים, משפחות שרוצות הכול קרוב",
         c: "רועש באזור הרחוב הראשי.",
       },
       {
         n: "למאי",
+        photo: { path: "images/areas/koh-samui/lamai.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Lamai_Beach_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "דרומית לצ׳אוונג, רגוע יותר, עם חוף יפה וסלעי הסבא והסבתא (הין טה והין יאי).",
         f: "משפחות, זוגות",
         c: "",
       },
       {
         n: "בופוט (כפר הדייגים)",
+        photo: { path: "images/areas/koh-samui/bophut.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Bophut_Beach_01.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "רחוב עתיק עם אופי, מסעדות על המים, ושוק רחוב בימי שישי.",
         f: "זוגות, משפחות",
         c: "החוף פחות טוב לשחייה.",
@@ -2112,6 +2127,7 @@ const AREAS = {
       },
       {
         n: "מאנאם ובופוט המערבי",
+        photo: { path: "images/areas/koh-samui/maenam.jpg", height: 450, artist: "Fabio Achilli", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Maenam_Beach%2C_Koh_Samui_%2848107481886%29.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
         d: "החוף הצפוני: שקט, נוף לקופנגן.",
         f: "זוגות שרוצים שקט",
         c: "רחוק יותר מחיי הלילה.",

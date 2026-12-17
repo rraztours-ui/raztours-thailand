@@ -185,7 +185,7 @@ ${head
   console.log("built", `/${slug}/`);
 }
 urls.push(require("./build-info")(ROOT, SITE, head, attr, GUIDE_LIST));
-urls.push(...require("./build-topics")(ROOT, SITE, head, attr, vm.runInContext("({ D, AREAS, GUIDE_SLUGS, GUIDES, TOURS, IMG })", ctx), GUIDE_LIST));
+urls.push(...require("./build-topics")(ROOT, SITE, head, attr, vm.runInContext("({ D, AREAS, GUIDE_SLUGS, GUIDES, TOURS, IMG, areaPhoto })", ctx), GUIDE_LIST));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),

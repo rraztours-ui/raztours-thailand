@@ -40,7 +40,7 @@ const TOPICS = [
 
 module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const { D, AREAS, GUIDE_SLUGS, IMG } = ctx;
+  const { D, AREAS, GUIDE_SLUGS, IMG, areaPhoto } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
   const FAQ = topicFaq({ D, S: D.seasons, byId: Object.fromEntries(D.dest.map((d) => [d.id, d])) });
   const page = (t, body, toc = "") => {
@@ -129,7 +129,7 @@ ${head
     .map((d) => {
       const a = AREAS[d.id];
       return `<section class="g-sec" id="${GUIDE_SLUGS[d.id]}"><h2>איפה לישון ב${attr(d.name.split(" · ")[0])}</h2><p class="g-lead">${attr(a.intro)}</p><div class="area-grid">${a.areas
-        .map((x) => `<article class="area-card"><h3>${attr(x.n)}</h3><p>${attr(x.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(x.f)}</p></article>`)
+        .map((x) => `<article class="area-card">${areaPhoto(x)}<h3>${attr(x.n)}</h3><p>${attr(x.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(x.f)}</p></article>`)
         .join("")}</div><p><a href="/${GUIDE_SLUGS[d.id]}/#areas">למדריך המלא של ${attr(d.name)}: אזורים, מלונות ואטרקציות</a></p></section>`;
     })
     .join("");
