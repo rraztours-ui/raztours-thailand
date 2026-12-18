@@ -2327,6 +2327,7 @@ margin-top: 12px;
 .g-main .area-grid>.area-card,.g-main .g-hotels>.area-card{position:relative}
 }
 @media print{.g-fold.is-ready .can-fold>:not(h2){display:revert!important}}
+@media (max-width:380px){.g-plan .btn{flex:1 1 100%;white-space:normal}}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);
