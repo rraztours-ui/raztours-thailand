@@ -2250,6 +2250,14 @@ const GUIDE_PHOTOS = {
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Lonely.JPG",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "ווייט סנד ביץ׳": {
+        "path": "images/guides/koh-chang/white-sand-dusk-c.jpg",
+        "height": 750,
+        "artist": "Slyronit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dusk_at_White_Sand_Beach%2C_Koh_Chang_3.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
