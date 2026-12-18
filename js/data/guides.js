@@ -1696,6 +1696,14 @@ const GUIDE_PHOTOS = {
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%A2%E0%B8%A7_%E0%B9%91_-_One_sticky_waterfall_1.jpg",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "רפטינג במאה טנג": {
+        "path": "images/guides/chiang-mai/mae-taeng-rafting-b.jpg",
+        "height": 750,
+        "artist": "Deror Avi",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_Province_P1110496.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "dayTrips": {
@@ -1731,6 +1739,16 @@ const GUIDE_PHOTOS = {
         "artist": "F.Borromini",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:One_Nimman.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "families": {
+      "הספארי הלילי": {
+        "path": "images/guides/chiang-mai/night-safari-a.jpg",
+        "height": 667,
+        "artist": "Chiang Mai Night Safari",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Night_Safari1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
@@ -2379,6 +2397,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
+    },
+    "families": {
+      "רכבת מסילת המוות": {
+        "path": "images/guides/kanchanaburi/tham-krasae-a.jpg",
+        "height": 667,
+        "artist": "AramilFeraxa",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wiadukt_w_Tam_Krasae_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     }
   },
   "pai": {
@@ -2560,6 +2588,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Khao_Sok_primary_tropical_rainforest,_southern_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "שיט קאנו בנהר סוק": {
+        "path": "images/guides/khao-sok/sok-river-a.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sok_River.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
