@@ -1580,6 +1580,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Mangroves%2C_Ko_Pha_Ngan%2C_April%2C_2018.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "ריזורט בטונג נאי פאן": {
+        "path": "images/areas/koh-phangan/thong-nai-pan.jpg",
+        "height": 562,
+        "artist": "Mmarkin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -1971,6 +1979,16 @@ const GUIDE_PHOTOS = {
         "source": "https://commons.wikimedia.org/wiki/File:Khao_Lak-Lam_Ru_National_Park%2C_Rainforest%2C_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
+    },
+    "couples": {
+      "ריזורט בפקרנג": {
+        "path": "images/areas/khao-lak/pakarang.jpg",
+        "height": 562,
+        "artist": "WizardofWisdom",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pakarang_Beach.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     }
   },
   "lan": {
@@ -2114,7 +2132,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     },
-    "dayTrips": {},
+    "dayTrips": {
+      "שייט סביב האי": {
+        "path": "images/guides/koh-tao/nang-yuan.jpg",
+        "height": 750,
+        "artist": "ferda",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Koh_Nang_Yuan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
     "families": {
       "שארק ביי": {
         "path": "images/guides/koh-tao/shark-bay-reef.jpg",
