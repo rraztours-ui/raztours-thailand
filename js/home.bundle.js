@@ -3830,6 +3830,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "ארוחת ערב בבופוט": {
+        "path": "images/guides/koh-samui/bophut-pier-a.jpg",
+        "height": 667,
+        "artist": "Ruta Badina",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pier_in_Bophut_village_in_Ko_Samui.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
@@ -3925,6 +3933,14 @@ const GUIDE_PHOTOS = {
         "artist": "Marcin Konsek",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi%2C_Pla%C5%BCa_Nopparat_Thara_%2802%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "קיאקים במנגרובים": {
+        "path": "images/guides/krabi/ao-thalane-b.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kayaking_in_Ao_Thalane_04.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
@@ -4210,6 +4226,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:One_Nimman.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "שיעור בישול תאילנדי": {
+        "path": "images/guides/chiang-mai/cooking-class-c.jpg",
+        "height": 750,
+        "artist": "Weldon Kennedy",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Thailand_2016_%28147_of_422%29_%2832365416965%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     "families": {
@@ -4219,6 +4243,14 @@ const GUIDE_PHOTOS = {
         "artist": "Chiang Mai Night Safari",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Night_Safari1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מקלט פילים אתי": {
+        "path": "images/guides/chiang-mai/elephant-nature-park-a.jpg",
+        "height": 562,
+        "artist": "AngelB00709620",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mahout_and_elephants.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
@@ -4876,6 +4908,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wiadukt_w_Tam_Krasae_2.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "שיט ברפסודה על הנהר": {
+        "path": "images/guides/kanchanaburi/kwai-rafts-b.jpg",
+        "height": 659,
+        "artist": "Ziegler175",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:ThaiRiverKwaiJungleRafts.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
