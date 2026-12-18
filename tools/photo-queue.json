@@ -963,5 +963,35 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Samet_Beach%2C_Thailand.jpg?width=1600",
   "path": "images/guides/pattaya/samet-c.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/006-Phraya_Nakhon_Cave.jpg?width=1600",
+  "path": "images/guides/hua-hin/phraya-nakhon-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg?width=1600",
+  "path": "images/guides/hua-hin/phraya-nakhon-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3.jpg?width=1600",
+  "path": "images/guides/hua-hin/phraya-nakhon-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E6%B3%B0%E5%9C%8B%E3%80%82%E8%8F%AF%E6%AC%A3%E6%99%AF%E9%BB%9E%E3%80%91%E8%81%96%E6%89%98%E9%87%8C%E5%B0%BCSantorini_Park_%2832174889571%29.jpg?width=1600",
+  "path": "images/guides/hua-hin/santorini-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E6%B3%B0%E5%9C%8B%E3%80%82%E8%8F%AF%E6%AC%A3%E6%99%AF%E9%BB%9E%E3%80%91%E8%81%96%E6%89%98%E9%87%8C%E5%B0%BCSantorini_Park_%2832145023442%29.jpg?width=1600",
+  "path": "images/guides/hua-hin/santorini-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E6%B3%B0%E5%9C%8B%E3%80%82%E8%8F%AF%E6%AC%A3%E6%99%AF%E9%BB%9E%E3%80%91%E8%81%96%E6%89%98%E9%87%8C%E5%B0%BCSantorini_Park_%2831452661934%29.jpg?width=1600",
+  "path": "images/guides/hua-hin/santorini-c.jpg",
+  "width": 1000
  }
 ]
