@@ -1211,22 +1211,22 @@
  },
  {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hat_Saikaew%2C_Koh_Samet.jpg?width=1600",
-  "path": "photos/cand-sme-b.jpg",
+  "path": "photos/destination-sme.jpg",
   "width": 1280
  },
  {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lipe_island_coast.jpg?width=1600",
-  "path": "photos/cand-lip-c.jpg",
+  "path": "photos/destination-lip.jpg",
   "width": 1280
  },
  {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Yao_Noi%2C_Limestone_formations_in_Phang_Nga_Bay%2C_Thailand.jpg?width=1600",
-  "path": "photos/cand-yao-a.jpg",
+  "path": "photos/destination-yao.jpg",
   "width": 1280
  },
  {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8_%28%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B9%82%E0%B8%82%E0%B8%97%E0%B8%B1%E0%B8%A2%29_2.jpg?width=1600",
-  "path": "photos/cand-skt-c.jpg",
+  "path": "photos/destination-skt.jpg",
   "width": 1280
  },
  {
@@ -1385,23 +1385,8 @@
   "width": 640
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Bang_Bao_Beach.jpg?width=1600",
-  "path": "photos/cand-kud-d.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Palms_on_the_beach.jpg?width=1600",
-  "path": "photos/cand-kud-e.jpg",
-  "width": 1280
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Sand_bank.jpg?width=1600",
-  "path": "photos/cand-kud-f.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Kut%2C_Ban_Aosalad_-_panoramio.jpg?width=1600",
-  "path": "photos/cand-kud-g.jpg",
+  "path": "photos/destination-kud.jpg",
   "width": 1280
  }
 ]

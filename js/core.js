@@ -29,6 +29,11 @@ const destinationImageSizes = {
   lak: [1280, 813],
   ubo: [1280, 960],
   udo: [1280, 835],
+  sme: [1280, 960],
+  kud: [1280, 853],
+  lip: [1280, 785],
+  yao: [1280, 853],
+  skt: [1280, 853],
 };
 function destinationImage(id, alt, sizes) {
   const src = img(id);

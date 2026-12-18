@@ -22,4 +22,9 @@ const IMG = {
   lak: "photos/destination-lak.jpg",
   ubo: "photos/destination-ubo.jpg",
   udo: "photos/destination-udo.jpg",
+  sme: "photos/destination-sme.jpg",
+  kud: "photos/destination-kud.jpg",
+  lip: "photos/destination-lip.jpg",
+  yao: "photos/destination-yao.jpg",
+  skt: "photos/destination-skt.jpg",
 };
