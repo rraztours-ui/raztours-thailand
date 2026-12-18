@@ -873,5 +873,35 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_The_City_Pillar_Shrine_-_0002.jpg?width=1280",
   "path": "images/areas/udon-thani/city-pillar.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LonelyBeach.JPG?width=1280",
+  "path": "images/areas/koh-chang/lonely-a.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lonely.JPG?width=1280",
+  "path": "images/areas/koh-chang/lonely-b.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach%2C_Koh_Chang_%283689528461%29.jpg?width=1280",
+  "path": "images/areas/koh-chang/white-sand-a.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach%2C_Koh_Chang_%283690334984%29.jpg?width=1280",
+  "path": "images/areas/koh-chang/white-sand-b.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Chang_White_Sand_Beach.jpg?width=1280",
+  "path": "images/areas/koh-chang/white-sand-c.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lanta_Island_resort_-_panoramio.jpg?width=1280",
+  "path": "images/areas/koh-lanta/klong-dao-a.jpg",
+  "width": 800
  }
 ]
