@@ -860,11 +860,6 @@
   "width": 1000
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ba_Kantiang_Beach%2C_Ko_Lanta_Yai%2C_April%2C_2018.jpg?width=1280",
-  "path": "images/areas/koh-lanta/kantiang-bay.jpg",
-  "width": 800
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon_Ratchathani_City_Pillar_Shrine.jpg?width=1280",
   "path": "images/areas/ubon-ratchathani/city-pillar.jpg",
   "width": 800
@@ -875,28 +870,8 @@
   "width": 800
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LonelyBeach.JPG?width=1280",
-  "path": "images/areas/koh-chang/lonely-a.jpg",
-  "width": 800
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lonely.JPG?width=1280",
   "path": "images/areas/koh-chang/lonely-b.jpg",
-  "width": 800
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach%2C_Koh_Chang_%283689528461%29.jpg?width=1280",
-  "path": "images/areas/koh-chang/white-sand-a.jpg",
-  "width": 800
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach%2C_Koh_Chang_%283690334984%29.jpg?width=1280",
-  "path": "images/areas/koh-chang/white-sand-b.jpg",
-  "width": 800
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Chang_White_Sand_Beach.jpg?width=1280",
-  "path": "images/areas/koh-chang/white-sand-c.jpg",
   "width": 800
  },
  {

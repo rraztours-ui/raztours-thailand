@@ -1914,6 +1914,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "חוף קאנטיאנג": {
+        "path": "images/areas/koh-lanta/kantiang-pano.jpg",
+        "height": 562,
+        "artist": "Lamacchiacosta",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kan_tiang_beach_panorama.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -1934,6 +1942,24 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "חוף קלונג דאו": {
+        "path": "images/areas/koh-lanta/klong-dao-a.jpg",
+        "height": 561,
+        "artist": "Vaclav Zrno",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lanta_Island_resort_-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "couples": {
+      "שקיעה בחוף קאנטיאנג": {
+        "path": "images/areas/koh-lanta/kantiang-pano.jpg",
+        "height": 562,
+        "artist": "Lamacchiacosta",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kan_tiang_beach_panorama.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   },
@@ -2001,6 +2027,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Bang_Bao_Pier,_Ko_Chang,_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "לונלי ביץ׳": {
+        "path": "images/areas/koh-chang/lonely-b.jpg",
+        "height": 750,
+        "artist": "Minnullins",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lonely.JPG",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     },
     "dayTrips": {},

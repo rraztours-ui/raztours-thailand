@@ -210,6 +210,7 @@ const AREAS = {
       },
       {
         n: "דרום האי (קנטיאנג ביי)",
+        photo: { path: "images/areas/koh-lanta/kantiang-pano.jpg", height: 450, artist: "Lamacchiacosta", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Kan_tiang_beach_panorama.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
         d: "מפרץ יפה ומבודד עם ריזורטים יוקרתיים.",
         f: "ירח דבש, מי שרוצה שקט",
         c: "רחוק מהמסעדות בצפון האי.",
