@@ -3064,6 +3064,14 @@ const TOUR_PHOTOS = {
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Calypso_Cabaret_show.JPG",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "סיור אוכל בבנגקוק": {
+      "path": "images/guides/bangkok/food-tour-a.jpg",
+      "height": 614,
+      "artist": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Bangkok%2C_Dystrykt_Samphanthawong%2C_Ulica_Yaowarat%2C_Uliczne_jedzenie_%2801%29.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "hkt": {
