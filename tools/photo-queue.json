@@ -928,5 +928,55 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg?width=1600",
   "path": "images/guides/hua-hin/phraya-nakhon-b.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Night_Safari1.jpg?width=1600",
+  "path": "images/guides/chiang-mai/night-safari-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Night_Safari_Rhinoceros.JPG?width=1600",
+  "path": "images/guides/chiang-mai/night-safari-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Night_Safari_View_Point_Area.JPG?width=1600",
+  "path": "images/guides/chiang-mai/night-safari-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Province_P1110495.JPG?width=1600",
+  "path": "images/guides/chiang-mai/mae-taeng-rafting-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Province_P1110496.JPG?width=1600",
+  "path": "images/guides/chiang-mai/mae-taeng-rafting-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai_Province_P1110497.JPG?width=1600",
+  "path": "images/guides/chiang-mai/mae-taeng-rafting-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sok_River.jpg?width=1600",
+  "path": "images/guides/khao-sok/sok-river-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/River_in_Khao_Sok_National_Park.jpg?width=1600",
+  "path": "images/guides/khao-sok/sok-river-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/River_in_Khao_Sok_National_Park_3.jpg?width=1600",
+  "path": "images/guides/khao-sok/sok-river-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wiadukt_w_Tam_Krasae_2.jpg?width=1600",
+  "path": "images/guides/kanchanaburi/tham-krasae-a.jpg",
+  "width": 1000
  }
 ]
