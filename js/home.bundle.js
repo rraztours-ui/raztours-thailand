@@ -2132,6 +2132,7 @@ const AREAS = {
     areas: [
       {
         n: "קלונג דאו",
+        photo: { path: "images/areas/koh-lanta/klong-dao-a.jpg", height: 449, artist: "Vaclav Zrno", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Lanta_Island_resort_-_panoramio.jpg", licenseUrl: "https://creativecommons.org/licenses/by/3.0" },
         d: "החוף הכי מתאים למשפחות: מים רדודים יחסית, מסעדות על החול ושקיעות.",
         f: "משפחות, זוגות",
         c: "",
@@ -2272,7 +2273,7 @@ const AREAS = {
       { n: "ווייט סנד ביץ׳", d: "החוף הכי מפותח: מסעדות, חנויות וחיי ערב.", f: "זוגות, חברים", c: "" },
       { n: "קלונג פראו", photo: { path: "images/areas/koh-chang/klong-prao.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "חוף רחב ורגוע עם ריזורטים, קרוב למפל קלונג פלו.", f: "משפחות", c: "" },
       { n: "קאי באה", photo: { path: "images/areas/koh-chang/kai-bae.jpg", height: 509, artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Kai_Bae_viewpoint.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "חוף יפה ונינוח עם נוף לאיים הקטנים.", f: "זוגות, משפחות", c: "" },
-      { n: "לונלי ביץ׳", d: "אווירה צעירה וזולה.", f: "צעירים ותרמילאים", c: "" },
+      { n: "לונלי ביץ׳", photo: { path: "images/areas/koh-chang/lonely-b.jpg", height: 600, artist: "Minnullins", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Lonely.JPG", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "אווירה צעירה וזולה.", f: "צעירים ותרמילאים", c: "" },
       {
         n: "באנג באו",
         photo: { path: "images/areas/koh-chang/bang-bao.jpg", height: 528, artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Bang_Bao_pier_5.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
@@ -2406,14 +2407,14 @@ const AREAS = {
   ubo: {
     intro: "אובון ראצ׳תאני היא עיר בדרך לפארקים של איסאן.",
     areas: [
-      { n: "מרכז העיר", d: "מלונות נוחים, מסעדות ושוק לילה.", f: "כולם", c: "" },
+      { n: "מרכז העיר", photo: { path: "images/areas/ubon-ratchathani/city-pillar.jpg", height: 600, artist: "Christophe95", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Ubon_Ratchathani_City_Pillar_Shrine.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "מלונות נוחים, מסעדות ושוק לילה.", f: "כולם", c: "" },
       { n: "קונג צ׳יאם", photo: { path: "images/guides/ubon-ratchathani/khong-chiam.jpg", height: 480, artist: "Oatz", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Mekong_River_in_Khong_Chiam.jpg" }, d: "עיירה על נהר המקונג, קרוב לפארק פא טאם.", f: "חובבי טבע", c: "מספר מצומצם של בתי הארחה קטנים וריזורטים על הנהר." },
     ],
   },
   udo: {
     intro: "אודון תאני היא עיר מרכזית באיסאן.",
     areas: [
-      { n: "מרכז העיר", d: "מלונות ליד הקניונים ושוק הלילה.", f: "כולם", c: "" },
+      { n: "מרכז העיר", photo: { path: "images/areas/udon-thani/city-pillar.jpg", height: 535, artist: "Stefan Fussan", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_The_City_Pillar_Shrine_-_0002.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" }, d: "מלונות ליד הקניונים ושוק הלילה.", f: "כולם", c: "" },
       {
         n: "בסיס לאגם הלוטוס האדום",
         photo: { path: "images/guides/udon-thani/red-lotus-lake.jpg", height: 600, artist: "ToeHA", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Red_Lotus_Lake,_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
