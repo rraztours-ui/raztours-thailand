@@ -387,3 +387,4 @@ details[data-destination][open] > summary::after,
 .activity-card > a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:4px;margin-inline-end:8px}
 table.info-weather{font-size:clamp(.75rem,2.9vw,1rem)}
 .info-weather th a{display:block;padding-block:13px}
+.g-sec h3 > a,.g-sec h4 > a{display:inline-block;padding:10px 4px;margin:-10px -4px}
