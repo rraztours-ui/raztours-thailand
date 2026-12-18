@@ -1900,6 +1900,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RWP-Overview.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "ווקינג סטריט": {
+        "path": "images/guides/pattaya/walking-street-c.jpg",
+        "height": 750,
+        "artist": "nakhon100",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Walking_Street%2C_Pattaya_%283662096253%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     "dayTrips": {
@@ -2028,6 +2036,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Pakarang_Beach.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "שקיעה על החוף": {
+        "path": "images/guides/khao-lak/beach-sunset-b.jpg",
+        "height": 750,
+        "artist": "Pedro Krtička",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunset_-_panoramio_%28154%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     }
   },
@@ -2578,6 +2594,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Houseboats,_Khwae_Yai_River,_Kanchanaburi,_Thailand_(6969120070).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "שקיעה על הנהר": {
+        "path": "images/guides/kanchanaburi/kwai-sunset-a.jpg",
+        "height": 667,
+        "artist": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kanchanaburi%2C_Sunset_over_Kwai_River%2C_Afterglow%2C_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     "families": {
@@ -2786,6 +2810,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sok_River.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "כפר קאו סוק": {
+        "path": "images/guides/khao-sok/khao-sok-village-a.jpg",
+        "height": 750,
+        "artist": "Pavel Kirillov",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Near_Khao_Sok_village_%2816419217457%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     "dayTrips": {

@@ -1000,38 +1000,8 @@
   "width": 1000
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street_Pattaya_The_Champion_2018.jpg?width=1600",
-  "path": "images/guides/pattaya/walking-street-a.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street%2C_Pattaya_%283662898488%29.jpg?width=1600",
-  "path": "images/guides/pattaya/walking-street-b.jpg",
-  "width": 1000
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street%2C_Pattaya_%283662096253%29.jpg?width=1600",
   "path": "images/guides/pattaya/walking-street-c.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_Weekend_Market_02.jpg?width=1600",
-  "path": "images/guides/phuket/weekend-market-a.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_Weekend_Market_04.jpg?width=1600",
-  "path": "images/guides/phuket/weekend-market-b.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_Weekend_Market_03.jpg?width=1600",
-  "path": "images/guides/phuket/weekend-market-c.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_Weekend_Market.jpg?width=1600",
-  "path": "images/guides/phuket/weekend-market-d.jpg",
   "width": 1000
  },
  {
@@ -1042,16 +1012,6 @@
  {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchanaburi%2C_Sunset_over_Kwai_River%2C_Afterglow%2C_Thailand.jpg?width=1600",
   "path": "images/guides/kanchanaburi/kwai-sunset-a.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchanaburi%2C_Sunset_over_Kwai_River%2C_Thailand.jpg?width=1600",
-  "path": "images/guides/kanchanaburi/kwai-sunset-b.jpg",
-  "width": 1000
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_%40_Khao_Lak_Beach_%2C_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AD%E0%B8%B2%E0%B8%97%E0%B8%B4%E0%B8%95%E0%B8%A2%E0%B9%8C%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%A2%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81_-_panoramio.jpg?width=1600",
-  "path": "images/guides/khao-lak/beach-sunset-a.jpg",
   "width": 1000
  },
  {
