@@ -858,5 +858,20 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2014_0601_Mae_Salong_tea_plantations.jpg?width=1600",
   "path": "images/guides/chiang-rai/tea-plantations.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ba_Kantiang_Beach%2C_Ko_Lanta_Yai%2C_April%2C_2018.jpg?width=1280",
+  "path": "images/areas/koh-lanta/kantiang-bay.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon_Ratchathani_City_Pillar_Shrine.jpg?width=1280",
+  "path": "images/areas/ubon-ratchathani/city-pillar.jpg",
+  "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_The_City_Pillar_Shrine_-_0002.jpg?width=1280",
+  "path": "images/areas/udon-thani/city-pillar.jpg",
+  "width": 800
  }
 ]
