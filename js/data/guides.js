@@ -1794,6 +1794,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wyspa_Ko_Lan_L1Q-9A.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "קו סמט": {
+        "path": "images/guides/pattaya/samet-a.jpg",
+        "height": 648,
+        "artist": "Bjørn Erik Pedersen",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_Sea_Breeze_Koh_Samet.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "families": {
@@ -2230,9 +2238,26 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "ארמון מריגדאיוואן": {
+        "path": "images/guides/hua-hin/mrigadayavan-a.jpg",
+        "height": 668,
+        "artist": "Joe deSousa",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_pavilion_%2832405600710%29.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     },
-    "dayTrips": {},
+    "dayTrips": {
+      "מערת פראיה נקון": {
+        "path": "images/guides/hua-hin/phraya-nakhon-b.jpg",
+        "height": 667,
+        "artist": "BerryJ",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
     "couples": {
       "כרם מונסון ואלי": {
         "path": "images/guides/hua-hin/monsoon-valley.jpg",
@@ -2241,6 +2266,16 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Hills_Monsoon_Valley_Vineyard_-_panoramio_-_josef_knecht.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "families": {
+      "קאו טאקיאב": {
+        "path": "images/areas/hua-hin/khao-takiab-hill.jpg",
+        "height": 666,
+        "artist": "rudy.rijen Dav",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Takiap_-_Hua_hin_Thailand_-_panoramio_%281%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     }
   },
