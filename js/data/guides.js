@@ -1558,6 +1558,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.5",
         "source": "https://commons.wikimedia.org/wiki/File:Halfmoondeiz.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "קו מה": {
+        "path": "images/guides/koh-phangan/ko-ma-c.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Ma_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -1601,6 +1609,14 @@ const GUIDE_PHOTOS = {
         "artist": "Mmarkin",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "קו מה": {
+        "path": "images/guides/koh-phangan/ko-ma-c.jpg",
+        "height": 750,
+        "artist": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Ma_2.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
@@ -1702,6 +1718,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "ריזורט בצפון האי": {
+        "path": "images/guides/koh-phi-phi/laem-tong-2025-b.jpg",
+        "height": 563,
+        "artist": "Renek78",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ko_Phi_Phi_Don_in_early_2025_03.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     }
   },
