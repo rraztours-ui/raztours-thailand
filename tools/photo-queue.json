@@ -1210,43 +1210,8 @@
   "width": 640
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samet%2CWong_Duean_Beach.jpg?width=1600",
-  "path": "photos/cand-sme-a.jpg",
-  "width": 1280
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hat_Saikaew%2C_Koh_Samet.jpg?width=1600",
   "path": "photos/cand-sme-b.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Samet_%2849437018647%29.jpg?width=1600",
-  "path": "photos/cand-sme-c.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Bang_Bao.jpg?width=1600",
-  "path": "photos/cand-kud-a.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Rainforest.jpg?width=1600",
-  "path": "photos/cand-kud-b.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Flag_of_Thailand.jpg?width=1600",
-  "path": "photos/cand-kud-c.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lipe%2C_Thailand_April_2025.jpg?width=1600",
-  "path": "photos/cand-lip-a.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lipe%2C_Adang-Rawi_Archipelago%2C_Thailand_%F0%9F%87%B9%F0%9F%87%AD.jpg?width=1600",
-  "path": "photos/cand-lip-b.jpg",
   "width": 1280
  },
  {
@@ -1255,33 +1220,8 @@
   "width": 1280
  },
  {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lipe%2C_Thailand_-_54438681041.jpg?width=1600",
-  "path": "photos/cand-lip-d.jpg",
-  "width": 1280
- },
- {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Yao_Noi%2C_Limestone_formations_in_Phang_Nga_Bay%2C_Thailand.jpg?width=1600",
   "path": "photos/cand-yao-a.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Yao_Noi%2C_Palm_on_the_beach%2C_Phang_Nga_Bay%2C_Thailand.jpg?width=1600",
-  "path": "photos/cand-yao-b.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_on_the_beach%2C_Koh_Yao_Noi_%28island%29%2C_Phang_Nga_Bay%2C_Thailand.jpg?width=1600",
-  "path": "photos/cand-yao-c.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Mahathat%2C_Sukhothai_%28I%29.jpg?width=1600",
-  "path": "photos/cand-skt-a.jpg",
-  "width": 1280
- },
- {
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhothai_Historical_Park_for_Everyone.jpg?width=1600",
-  "path": "photos/cand-skt-b.jpg",
   "width": 1280
  },
  {
@@ -1443,5 +1383,25 @@
   "url": "https://cdn.worldota.net/t/1024x768/content/ab/db/abdb39e8fcfb019b2e27208c3272c3c8666c169c.jpeg",
   "path": "photos/skt-lotus-village.jpg",
   "width": 640
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Bang_Bao_Beach.jpg?width=1600",
+  "path": "photos/cand-kud-d.jpg",
+  "width": 1280
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Palms_on_the_beach.jpg?width=1600",
+  "path": "photos/cand-kud-e.jpg",
+  "width": 1280
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Sand_bank.jpg?width=1600",
+  "path": "photos/cand-kud-f.jpg",
+  "width": 1280
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Kut%2C_Ban_Aosalad_-_panoramio.jpg?width=1600",
+  "path": "photos/cand-kud-g.jpg",
+  "width": 1280
  }
 ]
