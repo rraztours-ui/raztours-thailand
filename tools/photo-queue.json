@@ -883,5 +883,150 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kan_tiang_beach_panorama.jpg?width=1280",
   "path": "images/areas/koh-lanta/kantiang-pano.jpg",
   "width": 800
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2014020506_Phu_Phrabat_W.jpg?width=1600",
+  "path": "images/guides/udon-thani/phu-phrabat-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2014020502_Phu_Phrabat_W.jpg?width=1600",
+  "path": "images/guides/udon-thani/phu-phrabat-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tham_Khon.JPG?width=1600",
+  "path": "images/guides/udon-thani/phu-phrabat-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%A5%E0%B8%B3%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%AA%E0%B8%B3%E0%B8%84%E0%B8%B1%E0%B8%8D%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%81%E0%B8%84%E0%B8%A7%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A25.jpg?width=1600",
+  "path": "images/guides/kanchanaburi/sai-yok-np-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ThaiSaiYokNP1.jpg?width=1600",
+  "path": "images/guides/kanchanaburi/sai-yok-np-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KMR_7720.jpg?width=1600",
+  "path": "images/guides/hua-hin/kaeng-krachan-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KMR_7445.jpg?width=1600",
+  "path": "images/guides/hua-hin/kaeng-krachan-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/026_Large_Carving_on_Wall_%289214458386%29.jpg?width=1600",
+  "path": "images/guides/chiang-rai/baan-dam-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/030_Peaceful_Head_%289214443360%29.jpg?width=1600",
+  "path": "images/guides/chiang-rai/baan-dam-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Safari_World_%28118%29.jpg?width=1600",
+  "path": "images/guides/bangkok/safari-world-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Safari_World_%28121%29.jpg?width=1600",
+  "path": "images/guides/bangkok/safari-world-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Safari_World_%28122%29.jpg?width=1600",
+  "path": "images/guides/bangkok/safari-world-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/John-Suwan_Viewpoint_Ko_Tao_1.jpg?width=1600",
+  "path": "images/guides/koh-tao/john-suwan-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Southern_Peninsula_Ko_Tao.jpg?width=1600",
+  "path": "images/guides/koh-tao/john-suwan-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_Koh_Rok_Yai_Thailand_Strand_%28125164929%29.jpeg?width=1600",
+  "path": "images/guides/koh-lanta/ko-rok-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_Koh_Rok_Yai_Thailand_Strand_%28125164891%29.jpeg?width=1600",
+  "path": "images/guides/koh-lanta/ko-rok-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/RWP-Wave_Pool.jpg?width=1600",
+  "path": "images/guides/pattaya/ramayana-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/RWP-FlowRider.jpg?width=1600",
+  "path": "images/guides/pattaya/ramayana-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/RWP-Tots_Area.jpg?width=1600",
+  "path": "images/guides/pattaya/ramayana-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1062-mu-koh-lanta-national-park-01.jpg?width=1600",
+  "path": "images/guides/koh-lanta/mu-ko-lanta-np-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mu_Ko_Lanta_NP_%2841%29.jpg?width=1600",
+  "path": "images/guides/koh-lanta/mu-ko-lanta-np-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_2015_%2820833505242%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_2015_%2820655077448%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_2015_%2820655075838%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Hae.jpg?width=1600",
+  "path": "images/guides/phuket/ko-hae-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_hae%2C_Thailand.jpg?width=1600",
+  "path": "images/guides/phuket/ko-hae-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana_beach_-_trees.jpg?width=1600",
+  "path": "images/guides/phuket/ko-hae-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samet%2CWong_Duean_Beach.jpg?width=1600",
+  "path": "images/guides/pattaya/ko-samet-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Samet_-_Ancrage.jpg?width=1600",
+  "path": "images/guides/pattaya/ko-samet-b.jpg",
+  "width": 1000
  }
 ]
