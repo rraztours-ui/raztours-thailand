@@ -2271,7 +2271,7 @@ const AREAS = {
   cha: {
     intro: "קו צ׳אנג ירוק והררי. החופים נמצאים לאורך החוף המערבי.",
     areas: [
-      { n: "ווייט סנד ביץ׳", d: "החוף הכי מפותח: מסעדות, חנויות וחיי ערב.", f: "זוגות, חברים", c: "" },
+      { n: "ווייט סנד ביץ׳", photo: { path: "images/guides/koh-chang/white-sand-dusk-c.jpg", height: 600, artist: "Slyronit", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Dusk_at_White_Sand_Beach%2C_Koh_Chang_3.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "החוף הכי מפותח: מסעדות, חנויות וחיי ערב.", f: "זוגות, חברים", c: "" },
       { n: "קלונג פראו", photo: { path: "images/areas/koh-chang/klong-prao.jpg", height: 533, artist: "Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }, d: "חוף רחב ורגוע עם ריזורטים, קרוב למפל קלונג פלו.", f: "משפחות", c: "" },
       { n: "קאי באה", photo: { path: "images/areas/koh-chang/kai-bae.jpg", height: 509, artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Kai_Bae_viewpoint.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }, d: "חוף יפה ונינוח עם נוף לאיים הקטנים.", f: "זוגות, משפחות", c: "" },
       { n: "לונלי ביץ׳", photo: { path: "images/areas/koh-chang/lonely-b.jpg", height: 600, artist: "Minnullins", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Lonely.JPG", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }, d: "אווירה צעירה וזולה.", f: "צעירים ותרמילאים", c: "" },
@@ -4668,6 +4668,14 @@ const GUIDE_PHOTOS = {
         "license": "Unsplash",
         "licenseUrl": "https://unsplash.com/license",
         "height": 875
+      },
+      "שנורקל במפרץ טנוטה": {
+        "path": "images/guides/koh-tao/tanote-bay-b.jpg",
+        "height": 562,
+        "artist": "Fabio Achilli",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tanote_Bay%2C_Koh_Tao_%2848113984101%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   },
@@ -4733,6 +4741,14 @@ const GUIDE_PHOTOS = {
         "artist": "kallerna",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Kai_Bae_viewpoint.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "שקיעה בווייט סנד ביץ׳": {
+        "path": "images/guides/koh-chang/white-sand-dusk-c.jpg",
+        "height": 750,
+        "artist": "Slyronit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dusk_at_White_Sand_Beach%2C_Koh_Chang_3.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
