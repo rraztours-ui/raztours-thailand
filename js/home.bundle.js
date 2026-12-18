@@ -3576,6 +3576,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%94%E0%B8%A3%E0%B8%B5%E0%B8%A1%E0%B9%80%E0%B8%A7%E0%B8%B4%E0%B8%A5%E0%B8%94%E0%B9%8C_Bangkok_Dream_World_-_panoramio_(4).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "ספארי וורלד": {
+        "path": "images/guides/bangkok/safari-world-a.jpg",
+        "height": 751,
+        "artist": "กสิณธร ราชโอรส",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Safari_World_%28118%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "couples": {
@@ -4392,6 +4400,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Kan_tiang_beach_panorama.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "הפארק הלאומי מו קו לנטה": {
+        "path": "images/guides/koh-lanta/mu-ko-lanta-np-b.jpg",
+        "height": 667,
+        "artist": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Lanta_NP_%2841%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {
@@ -4402,6 +4418,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_(4463474673).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "קו רוק": {
+        "path": "images/guides/koh-lanta/ko-rok-b.jpg",
+        "height": 750,
+        "artist": "Dronepicr",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_Koh_Rok_Yai_Thailand_Strand_%28125164891%29.jpeg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     },
     "families": {
@@ -4466,6 +4490,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Koh_Nang_Yuan.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "תצפית ג׳ון סוואן": {
+        "path": "images/guides/koh-tao/john-suwan-a.jpg",
+        "height": 667,
+        "artist": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:John-Suwan_Viewpoint_Ko_Tao_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "dayTrips": {},
@@ -4763,7 +4795,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
       }
     },
-    "dayTrips": {},
+    "dayTrips": {
+      "הפארק הלאומי סאי יוק": {
+        "path": "images/guides/kanchanaburi/sai-yok-np-a.jpg",
+        "height": 564,
+        "artist": "Cat2you",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%A5%E0%B8%B3%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%AA%E0%B8%B3%E0%B8%84%E0%B8%B1%E0%B8%8D%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%81%E0%B8%84%E0%B8%A7%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A25.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
     "couples": {
       "לינה ברפסודה צפה": {
         "path": "images/guides/kanchanaburi/river-kwai.jpg",
@@ -5011,6 +5052,14 @@ const GUIDE_PHOTOS = {
         "artist": "ToeHA",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Red_Lotus_Lake,_Thailand.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "פארק פו פראבאט": {
+        "path": "images/guides/udon-thani/phu-phrabat-b.jpg",
+        "height": 750,
+        "artist": "Joachim Lutz",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2014020502_Phu_Phrabat_W.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
