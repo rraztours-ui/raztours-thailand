@@ -1132,6 +1132,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mahanakhon_2019_Novembre.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "בר על גג": {
+        "path": "images/guides/bangkok/rooftop-bar-a.jpg",
+        "height": 667,
+        "artist": "César García Pont",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Dome_Bangkok.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   },
@@ -1561,6 +1569,16 @@ const GUIDE_PHOTOS = {
         "artist": "Mmarkin",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "couples": {
+      "שקיעה בחוף המערבי": {
+        "path": "images/guides/koh-phangan/west-sunset-a.jpg",
+        "height": 667,
+        "artist": "Alexey Komarov",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Mangroves%2C_Ko_Pha_Ngan%2C_April%2C_2018.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
@@ -2086,6 +2104,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:John-Suwan_Viewpoint_Ko_Tao_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "צלילה": {
+        "path": "images/guides/koh-tao/diving-a.jpg",
+        "height": 750,
+        "artist": "Roma Neus",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Underwater%2C_Ko_Tao_2015%2C_febr._-_panoramio.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     },
     "dayTrips": {},
