@@ -988,5 +988,45 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_over_Mangroves%2C_Ko_Pha_Ngan%2C_April%2C_2018.jpg?width=1600",
   "path": "images/guides/koh-phangan/west-sunset-a.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jodd_Fairs_DanNeramit_2023-05-03.jpg?width=1600",
+  "path": "images/guides/bangkok/jodd-fairs-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_at_White_Sand_Beach%2C_Koh_Chang%2C_Thailand.jpg?width=1600",
+  "path": "images/guides/koh-chang/white-sand-dusk-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_at_White_Sand_beach%2C_Koh_Chang_04.jpg?width=1600",
+  "path": "images/guides/koh-chang/white-sand-dusk-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_at_White_Sand_Beach%2C_Koh_Chang_3.jpg?width=1600",
+  "path": "images/guides/koh-chang/white-sand-dusk-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanote_Bay%2C_Koh_Tao_%2848114030308%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-bay-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanote_Bay%2C_Koh_Tao_%2848113984101%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-bay-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanote_Bay%2C_Koh_Tao_%2848114018028%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-bay-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanote_Bay%2C_Koh_Tao_%2848114024818%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/tanote-bay-d.jpg",
+  "width": 1000
  }
 ]
