@@ -3610,6 +3610,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:The_Dome_Bangkok.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "שיט ארוחת ערב בנהר": {
+        "path": "images/guides/bangkok/dinner-cruise.jpg",
+        "height": 667,
+        "artist": "permanently scatterbrained",
+        "license": "CC BY 2.0",
+        "source": "https://www.flickr.com/photos/iamagenious/365652448/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
       }
     }
   },
@@ -3678,6 +3686,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Jungceylon_Patong_Thajsko_2018_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "טרקטורונים (ATV)": {
+        "path": "images/guides/phuket/atv.jpg",
+        "height": 667,
+        "artist": "gstrosaker",
+        "license": "CC BY-SA 2.0",
+        "source": "https://www.flickr.com/photos/28477708@N04/5550553698/",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
       }
     },
     "dayTrips": {
@@ -3898,6 +3914,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Krabi_Walking_Street.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "מקלט פילים": {
+        "path": "images/guides/krabi/elephant-sanctuary.jpg",
+        "height": 667,
+        "artist": "Capt' Gorgeous",
+        "license": "CC BY 2.0",
+        "source": "https://www.flickr.com/photos/ben_salter/49096710382/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
       }
     },
     "dayTrips": {
@@ -3996,6 +4020,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Koh_Phangan%2C_Haad_Rin_Sunrise_Beach_%286218383888%29.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "מסיבת חצי הירח": {
+        "path": "images/guides/koh-phangan/half-moon.jpg",
+        "height": 667,
+        "artist": "Deiz",
+        "license": "CC BY 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Halfmoondeiz.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       }
     },
     "dayTrips": {
@@ -4330,6 +4362,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Pattaya_beach_from_view_point.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "פארק המים רמאיאנה": {
+        "path": "images/guides/pattaya/ramayana.jpg",
+        "height": 667,
+        "artist": "Ramayana Water Park",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:RWP-Overview.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     "dayTrips": {
@@ -4520,6 +4560,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Beach_Koh_Rok_Yai_Thailand_Strand_%28125164891%29.jpeg",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "שייט ארבעת האיים": {
+        "path": "images/guides/koh-lanta/koh-kradan.jpg",
+        "height": 667,
+        "artist": "Marcin Konsek",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Trang,_Ko_Kradan_(02).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "families": {
@@ -4650,7 +4698,16 @@ const GUIDE_PHOTOS = {
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     },
-    "dayTrips": {},
+    "dayTrips": {
+      "שייט שנורקל לאיים בדרום": {
+        "path": "images/guides/koh-chang/koh-rang.jpg",
+        "height": 667,
+        "artist": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Small_island_next_to_Ko_Rang.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
     "families": {
       "חוף קלונג פראו": {
         "path": "images/areas/koh-chang/klong-prao.jpg",
@@ -4659,6 +4716,14 @@ const GUIDE_PHOTOS = {
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "קיאקים במנגרובים": {
+        "path": "images/guides/koh-chang/mangrove.jpg",
+        "height": 667,
+        "artist": "MintJazzMania",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:ID_1045_Salakpetch_Mangrove_Forest,_Mu_Ko_Chang_National_Park,_%E0%B8%AD%E0%B8%8A.%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87_YMD_20200213_172218.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     "couples": {
@@ -4712,6 +4777,14 @@ const GUIDE_PHOTOS = {
         "artist": "Chainwit.",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Wat_Huay_Pla_Kang_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%B1%E0%B9%89%E0%B8%87_Chiang_Rai_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_13.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "הבית השחור (באן דאם)": {
+        "path": "images/guides/chiang-rai/baan-dam.jpg",
+        "height": 667,
+        "artist": "Szwendam się",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Muzeum_Baan_Dam,_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai,_Tajlandia.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
@@ -4828,6 +4901,14 @@ const GUIDE_PHOTOS = {
         "artist": "BerryJ",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "הפארק הלאומי קאנג קראצ׳אן": {
+        "path": "images/guides/hua-hin/kaeng-krachan.jpg",
+        "height": 667,
+        "artist": "Kriengsak Jirasirirojanakorn",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khao_Phanoen_Thung_viewpoint_Kaeng_Krachan_National_Park_4.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
