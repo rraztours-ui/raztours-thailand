@@ -383,3 +383,7 @@ details[data-destination][open] > summary::after,
 #kosher details[open]:not(.trip-map) > summary::after {
   transform: rotate(-135deg);
 }
+/* יעדי מגע: קישורי "מקור"/"ניווט" בכרטיסים וקישורי החודשים בטבלת מזג האוויר */
+.activity-card > a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:4px;margin-inline-end:8px}
+table.info-weather{font-size:clamp(.75rem,2.9vw,1rem)}
+.info-weather th a{display:block;padding-block:13px}
