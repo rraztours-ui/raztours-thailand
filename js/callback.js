@@ -53,7 +53,7 @@
         <label>שם<input name="name" autocomplete="name" required /></label>
         <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required /></label>
         <label>מתי נוסעים וכמה אתם? <small>(לא חובה)</small><input name="note" maxlength="200" /></label>
-        <p class="cb-error" role="alert" hidden></p>
+        <p class="cb-error" id="cb-error" role="alert" hidden></p>
         <button type="submit" class="btn hot">חזרו אליי</button>
         <p class="cb-consent">בשליחה אתם מאשרים ל־RAZ TOURS ליצור איתכם קשר לגבי הטיול. <a href="https://www.raztours.co.il/privacy-info" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
       </form>
@@ -79,14 +79,25 @@
       const name = form.elements.name.value.trim();
       const phone = form.elements.phone.value.trim();
       const note = form.elements.note.value.trim();
+      const clearInvalid = () =>
+        [form.elements.name, form.elements.phone].forEach((f) => {
+          f.removeAttribute("aria-invalid");
+          f.removeAttribute("aria-describedby");
+        });
       const fail = (text, field) => {
+        clearInvalid();
         error.textContent = text;
         error.hidden = false;
-        if (field) field.focus();
+        if (field) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "cb-error");
+          field.focus();
+        }
       };
       if (name.length < 2) return fail("נשמח לדעת איך קוראים לכם", form.elements.name);
       if (!validPhone(phone)) return fail("בדקו את מספר הטלפון", form.elements.phone);
       error.hidden = true;
+      clearInvalid();
       const btn = form.querySelector("[type=submit]");
       sending = true;
       btn.disabled = true;
@@ -115,6 +126,10 @@
     dialog.querySelector("form").hidden = false;
     dialog.querySelector(".cb-done").hidden = true;
     dialog.querySelector(".cb-error").hidden = true;
+    dialog.querySelectorAll("[aria-invalid]").forEach((f) => {
+      f.removeAttribute("aria-invalid");
+      f.removeAttribute("aria-describedby");
+    });
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     dialog.querySelector("input").focus();

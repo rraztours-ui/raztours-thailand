@@ -2869,3 +2869,4 @@ footer .contact-row .btn {
 flex: 1 1 100%;
 }
 }
+.cb input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.18)}
