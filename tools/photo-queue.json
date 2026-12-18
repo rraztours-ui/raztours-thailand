@@ -973,5 +973,60 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ThaiRiverKwaiJungleRafts.jpg?width=1600",
   "path": "images/guides/kanchanaburi/kwai-rafts-b.jpg",
   "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Dome_Bangkok.jpg?width=1600",
+  "path": "images/guides/bangkok/rooftop-bar-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SIROCCO_-_BANGKOK_-_panoramio.jpg?width=1600",
+  "path": "images/guides/bangkok/rooftop-bar-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sky_Bar%2C_Bangkok_%2833407660291%29.jpg?width=1600",
+  "path": "images/guides/bangkok/rooftop-bar-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vertigo_%2821539013%29.jpeg?width=1600",
+  "path": "images/guides/bangkok/rooftop-bar-d.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Underwater%2C_Ko_Tao_2015%2C_febr._-_panoramio.jpg?width=1600",
+  "path": "images/guides/koh-tao/diving-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Underwater%2C_Ko_Tao_2015%2C_febr._-_panoramio_%281%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/diving-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Underwater%2C_Ko_Tao_2015%2C_febr._-_panoramio_%283%29.jpg?width=1600",
+  "path": "images/guides/koh-tao/diving-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_over_Mangroves%2C_Ko_Pha_Ngan%2C_April%2C_2018.jpg?width=1600",
+  "path": "images/guides/koh-phangan/west-sunset-a.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_over_Gulf_of_Thailand%2C_8_May_2018.jpg?width=1600",
+  "path": "images/guides/koh-phangan/west-sunset-b.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_over_Gulf_of_Thailand%2C_Ko_Pha_Ngan%2C_April%2C_2018-2.jpg?width=1600",
+  "path": "images/guides/koh-phangan/west-sunset-c.jpg",
+  "width": 1000
+ },
+ {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/CapePakarang.jpg?width=1600",
+  "path": "images/guides/khao-lak/cape-pakarang-a.jpg",
+  "width": 1000
  }
 ]
