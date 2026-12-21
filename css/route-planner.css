@@ -16,3 +16,11 @@
 .route-tour[aria-pressed="true"]{background:#e8743b;color:#fff}
 .route-tours-more{display:inline-block;margin-top:4px;color:#0d6151;font-weight:700}
 .route-tours{font-size:inherit;color:inherit}
+
+.route-tours{margin-top:10px}
+.route-tours h5{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px;font-size:15px;color:#8a3a0c}
+.route-tours h5 small{font-weight:500;color:#5b4a40;font-size:13px}
+.route-tours-more-list>summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#0d6151;cursor:pointer}
+.route-tour:focus-visible,.ctrl button:focus-visible{outline:3px solid #0d6151;outline-offset:2px}
+.order-hint{margin:8px 0 4px;font-size:14px;color:#5b4a40}
+.ctrl button[disabled]{opacity:.35;cursor:default}

@@ -95,18 +95,29 @@ function routeTourPicker(d) {
   const rows = (typeof TOURS !== "undefined" && TOURS[d.id]) || [];
   if (!rows.length) return "";
   const chosen = rows.filter(([t]) => picks.has(`${d.id}|${t}`)).length;
-  return `<details class="route-tours"><summary>🎟️ אטרקציות ב${esc(d.name)}${chosen ? ` · ${chosen} נבחרו` : ""}</summary><div class="route-tours-list">${rows
-    .map(([t, en]) => {
-      const k = `${d.id}|${t}`;
-      const on = picks.has(k);
-      return `<button type="button" class="route-tour" data-pick="${esc(k)}" data-title="${esc(t)}" data-dest="${esc(d.name)}" aria-pressed="${on}">${on ? "✓ " : "+ "}${esc(t)}</button>`;
-    })
-    .join("")}</div><a class="route-tours-more" href="#activities">לכל האטרקציות עם תמונות</a></details>`;
+  const top = typeof toursTop === "function" ? toursTop(d.id) : 4;
+  const chip = ([t]) => {
+    const k = `${d.id}|${t}`;
+    const on = picks.has(k);
+    return `<button type="button" class="route-tour" data-pick="${esc(k)}" data-title="${esc(t)}" data-dest="${esc(d.name)}" aria-pressed="${on}">${on ? "✓ " : "+ "}${esc(t)}</button>`;
+  };
+  const rest = rows.slice(top);
+  return `<section class="route-tours" aria-label="אטרקציות ב${esc(d.name)}">
+    <h5>🎟️ אטרקציות מומלצות ב${esc(d.name)} <small class="route-tours-count" aria-live="polite">${chosen ? `${chosen} נבחרו` : "סמנו מה מעניין אתכם"}</small></h5>
+    <div class="route-tours-list">${rows.slice(0, top).map(chip).join("")}</div>
+    ${rest.length ? `<details class="route-tours-more-list"><summary>עוד ${rest.length} אטרקציות</summary><div class="route-tours-list">${rest.map(chip).join("")}</div></details>` : ""}
+  </section>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest(".route-tour[data-pick]");
   if (!b) return;
   b.textContent = (picks.has(b.dataset.pick) ? "✓ " : "+ ") + b.dataset.title;
+  const box = b.closest(".route-tours");
+  if (box) {
+    const n = box.querySelectorAll('.route-tour[aria-pressed="true"]').length;
+    box.querySelector(".route-tours-count").textContent = n ? `${n} נבחרו` : "סמנו מה מעניין אתכם";
+  }
+  if (typeof refreshPlanMessage === "function") refreshPlanMessage();
   const card = document.querySelector(".rc-picks");
   const list = [...picks.values()].map((p) => p.t).join(" · ");
   if (card) card.innerHTML = picks.size ? `<b>אטרקציות שבחרתם:</b> ${esc(list)}` : "";

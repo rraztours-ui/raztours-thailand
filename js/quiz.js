@@ -19,6 +19,11 @@ function renderQ() {
     const group = travelers ?? { adults: "", children: "0", rooms: "" };
     body += `<div class="trip-fields"><label>מבוגרים (מגיל 12) <input type="number" id="adults" min="1" max="99" required value="${group.adults}"></label><label>ילדים (עד גיל 12) <input type="number" id="children" min="0" max="30" required value="${group.children}"></label><label>כמה חדרים? <input type="number" id="rooms" min="1" max="40" placeholder="לא חובה" value="${group.rooms ?? ""}"></label></div>`;
   }
+  if (step === 2 && A[2] != null) {
+    // אחרי בחירת חודש נפתח לוח שנה על אותו חודש. התאריכים לא חובה.
+    const [from, to] = monthRange(A[2]);
+    body += `<div class="trip-date-choice month-dates"><p><b>יש לכם כבר תאריכים ב${MONTHS[A[2]]}?</b> בחרו בלוח השנה (לא חובה)</p><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" min="${from}" max="${to}" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" min="${from}" value="${tripDates?.departure ?? ""}"></label></div></div>`;
+  }
   if (step === 1)
     body += `<details class="trip-date-choice" open><summary>כבר יש לכם תאריכים? הזינו אותם כאן</summary><div class="trip-fields"><label>תאריך הגעה לתאילנד <input type="date" id="arrival" value="${tripDates?.arrival ?? ""}"></label><label>תאריך יציאה מתאילנד <input type="date" id="departure-date" value="${tripDates?.departure ?? ""}"></label></div></details>`;
   const last = step === Q.length - 1;
@@ -26,11 +31,19 @@ function renderQ() {
     `<div class="prog">${Q.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
     <div class="qn">שאלה ${step + 1} מתוך ${Q.length}</div><h3 class="q">${q.q}</h3>${body}
     <div class="qnav"><button class="link" id="back" ${step ? "" : "hidden"}>→ חזרה</button>
-    ${q.multi || q.budget || step <= 1 ? `<button class="btn hot" id="next">${last ? "הציגו לי מסלול" : "המשך"}</button>` : ""}
+    ${q.multi || q.budget || step <= 1 || (step === 2 && A[2] != null) ? `<button class="btn hot" id="next">${last ? "הציגו לי מסלול" : "המשך"}</button>` : ""}
     ${q.budget ? `<button class="btn ghost" id="own-plan">רוצים מסלול משלכם?</button>` : ""}</div>
     <p class="q-error" id="quiz-error" role="alert" hidden></p>
     <a class="q-wa" target="_blank" rel="noopener" href="${quizWaHref()}">מעדיפים שנבנה לכם? שלחו לצוות שלנו את הפרטים בוואטסאפ</a>`;
   saveState();
+}
+/* החודש הקרוב שנבחר: אם החודש כבר עבר השנה, הכוונה לשנה הבאה */
+function monthRange(m) {
+  const now = new Date();
+  const y = m < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear();
+  const pad = (n) => String(n).padStart(2, "0");
+  const last = new Date(y, m + 1, 0).getDate();
+  return [`${y}-${pad(m + 1)}-01`, `${y}-${pad(m + 1)}-${pad(last)}`];
 }
 function quizWaHref() {
   const L = ["שלום RAZ TOURS! אשמח שתבנו לי מסלול לתאילנד 🇹🇭", "", ...tripDetailLines(), "", `מס׳ פנייה: ${routeCode}`];
@@ -63,6 +76,15 @@ $("qbox").addEventListener("click", (e) => {
       saveState();
       return;
     }
+    if (step === 2) {
+      if (A[2] !== i) tripDates = null;
+      A[2] = i;
+      renderQ();
+      const arrival = $("arrival");
+      arrival?.focus({ preventScroll: true });
+      try { arrival?.showPicker?.(); } catch (err) {}
+      return;
+    }
     if (q.multi) {
       const s = new Set(A[step] || []);
       s.has(i) ? s.delete(i) : s.add(i);
@@ -76,7 +98,7 @@ $("qbox").addEventListener("click", (e) => {
     return;
   }
   if (e.target.id === "back") {
-    step = step === 3 && tripDates ? 1 : Math.max(0, step - 1);
+    step = step === 3 && tripDates && tripDates.fromStep !== 2 ? 1 : Math.max(0, step - 1);
     renderQ();
   }
   if (e.target.id === "next" || e.target.id === "own-plan") {
@@ -118,6 +140,18 @@ $("qbox").addEventListener("click", (e) => {
         quizError("בחרו טווח לילות או הזינו תאריכים.");
         return;
       }
+    }
+    if (step === 2) {
+      const arrival = $("arrival").value,
+        departure = $("departure-date").value;
+      if (arrival || departure) {
+        const nights = (Date.parse(departure) - Date.parse(arrival)) / 86400000;
+        if (!Number.isInteger(nights) || nights < 1 || nights > 365) {
+          quizError("בחרו גם תאריך הגעה וגם תאריך יציאה, אחרי תאריך ההגעה. אפשר גם להשאיר את שניהם ריקים.");
+          return;
+        }
+        tripDates = { arrival, departure, nights, fromStep: 2 };
+      } else tripDates = null;
     }
     if (q.budget) {
       tripNotes = ($("trip-notes")?.value || "").trim();

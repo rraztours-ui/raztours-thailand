@@ -38,13 +38,15 @@ function renderPlan() {
   const alts = renderRouteComparison(total);
   el.innerHTML = `<h3>${plan.map((x) => byId[x.id].name).join(" · ")}</h3>
     <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note">מלון שמסומן כהצעה מתאים לרמת התקציב המשוערת. בחרו אותו כדי להוסיף אותו למסלול.</p>`}${alts}
+    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? הזיזו אותו עם החצים ↑ ↓.</p>
+    <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
     <ol class="stops" tabindex="-1">${plan
       .map((x, i) => {
         const d = byId[x.id];
         return `${i ? `<li class="leg">${esc(connLabel(plan[i - 1].id, x.id))}</li>` : `<li class="leg" style="border-color:var(--turq)">טיסה מישראל לבנגקוק${x.id === "bkk" ? "" : ` ומשם ל${d.name}`}</li>`}
       <li class="stop">${destinationImage(d.id, d.name, "96px")}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small>
       ${routeHotelPicker(d, target, openPickers.has(d.id))}${typeof routeTourPicker === "function" ? routeTourPicker(d) : ""}</div>
-      <div class="ctrl"><button data-m="${i}" aria-label="פחות לילות ב${d.name}">−</button><b>${x.n} לילות</b><button data-p="${i}" aria-label="יותר לילות ב${d.name}">+</button>${i ? `<button class="x" data-up="${i}" aria-label="הקדימו את ${d.name}" title="הקדמה">↑</button>` : ""}<button class="x" data-rm="${i}" aria-label="הסירו את ${d.name}" title="הסרה">✕</button></div></li>`;
+      <div class="ctrl"><button data-m="${i}" aria-label="פחות לילות ב${d.name}">−</button><b>${x.n} לילות</b><button data-p="${i}" aria-label="יותר לילות ב${d.name}">+</button><button class="x" data-up="${i}" aria-label="הזיזו את ${d.name} מקום אחד קודם" title="מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button class="x" data-down="${i}" aria-label="הזיזו את ${d.name} מקום אחד אחרי" title="מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button><button class="x" data-rm="${i}" aria-label="הסירו את ${d.name}" title="הסרה">✕</button></div></li>`;
       })
       .join("")}</ol>
     <div class="total"><span>סה״כ ${total} לילות · ${plan.length} יעדים</span><a href="#dest" style="color:var(--coral)">+ הוספת יעד</a></div>
@@ -58,7 +60,7 @@ function renderPlan() {
     <p class="note">ההודעה כוללת את המסלול ואת פרטי הנסיעה שמילאתם.</p>`;
 }
 function message(total) {
-  const L = ["שלום RAZ TOURS! בניתי מסלול לתאילנד 🇹🇭", ""];
+  const L = ["שלום RAZ TOURS! בניתי מסלול לתאילנד 🇹🇭", "", "המסלול לפי סדר הנסיעה:"];
   plan.forEach((x, i) => {
     L.push(`${i + 1}. ${byId[x.id].name} – ${x.n} לילות`);
     if (chosenHotels.get(x.id)) L.push(`   מלון מועדף · ${chosenHotels.get(x.id)}`);
@@ -104,15 +106,27 @@ $("plan").addEventListener("click", (e) => {
     const i = +k.up;
     [plan[i - 1], plan[i]] = [plan[i], plan[i - 1]];
   }
+  if (k.down != null) {
+    const i = +k.down;
+    [plan[i], plan[i + 1]] = [plan[i + 1], plan[i]];
+  }
   if (k.rm != null) {
     plan.splice(+k.rm, 1);
   }
-  if (k.p != null || k.m != null || k.up != null || k.rm != null) {
+  if (k.p != null || k.m != null || k.up != null || k.down != null || k.rm != null) {
     if (!plan.length) options = [];
     renderPlan();
     syncCards();
     const action = k.p != null ? "p" : k.m != null ? "m" : null;
     if (action) $("plan").querySelector(`[data-${action}="${k[action]}"]`)?.focus({preventScroll:true});
+    if (k.up != null || k.down != null) {
+      // הפוקוס עובר עם היעד שהוזז, וקורא המסך מכריז על הסדר החדש
+      const to = k.up != null ? +k.up - 1 : +k.down + 1;
+      const dir = k.up != null ? "up" : "down";
+      const btn = $("plan").querySelector(`[data-${dir}="${to}"]:not([disabled])`) || $("plan").querySelector(`[data-${dir === "up" ? "down" : "up"}="${to}"]`);
+      btn?.focus({preventScroll:true});
+      $("plan-status").textContent = `${byId[plan[to].id].name} עכשיו במקום ${to + 1}. הסדר: ${plan.map((x) => byId[x.id].name).join(", ")}`;
+    }
   }
 });
 function routeHotelPicker(destination, target, expandedOnRender) {
@@ -210,4 +224,14 @@ function renderRouteReview(total) {
     <div><h5>פרטי הנסיעה</h5>${details.length ? `<ul>${details.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : "<p>אפשר להוסיף תאריכים, הרכב ותקציב בשאלון.</p>"}</div>
     <div><h5>המסלול · ${total} לילות</h5><ol>${plan.map(stop => `<li><strong>${esc(byId[stop.id].name)} · ${stop.n} לילות</strong><span>${esc(chosenHotels.get(stop.id) || "עדיין לא נבחר מלון")}</span></li>`).join("")}</ol></div>
   </div>`;
+}
+
+/* עדכון הסיכום וההודעה כשמסמנים אטרקציה מתוך המסלול */
+function refreshPlanMessage() {
+  if (!plan.length || !$("message-text")) return;
+  const total = plan.reduce((sum, stop) => sum + stop.n, 0);
+  $("route-review-content").innerHTML = renderRouteReview(total);
+  const text = message(total);
+  $("message-text").textContent = text;
+  $("plan-wa").href = "https://wa.me/972505192599?text=" + encodeURIComponent(text);
 }
