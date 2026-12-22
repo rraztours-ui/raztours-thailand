@@ -26,6 +26,7 @@ function ratingBadge(h) {
   // מקור הדירוג נשמר בנתונים (ratingSource) לצורך בדיקה.
   return `<span class="hotel-rating${h.ratingSource ? "" : " pending"}">${hotelRating(h)}</span>`;
 }
+const nightsLabel = (n) => (n === 1 ? "לילה אחד" : `${n} לילות`);
 function renderPlan() {
   const el = $("plan");
   if (!plan.length) {
@@ -37,17 +38,7 @@ function renderPlan() {
   const alts = renderRouteComparison(total);
   el.innerHTML = `<h3>${plan.map((x) => byId[x.id].name).join(" · ")}</h3>
     <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note">מלון שמסומן כהצעה מתאים לרמת התקציב המשוערת. בחרו אותו כדי להוסיף אותו למסלול.</p>`}${alts}
-    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? גררו אותו ברשימה שבראש המסלול, או הזיזו אותו עם החצים ↑ ↓. גם את המלונות והאטרקציות בוחרים שם.</p>
     <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
-    <ol class="stops" tabindex="-1">${plan
-      .map((x, i) => {
-        const d = byId[x.id];
-        return `${i ? `<li class="leg">${esc(connLabel(plan[i - 1].id, x.id))}</li>` : `<li class="leg" style="border-color:var(--turq)">טיסה מישראל לבנגקוק${x.id === "bkk" ? "" : ` ומשם ל${d.name}`}</li>`}
-      <li class="stop">${destinationImage(d.id, d.name, "96px")}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small></div>
-      <div class="ctrl"><button data-m="${i}" aria-label="פחות לילות ב${d.name}">−</button><b>${x.n} לילות</b><button data-p="${i}" aria-label="יותר לילות ב${d.name}">+</button><button class="x" data-up="${i}" aria-label="הזיזו את ${d.name} מקום אחד קודם" title="מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button class="x" data-down="${i}" aria-label="הזיזו את ${d.name} מקום אחד אחרי" title="מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button><button class="x" data-rm="${i}" aria-label="הסירו את ${d.name}" title="הסרה">✕</button></div></li>`;
-      })
-      .join("")}</ol>
-    <div class="total"><span>סה״כ ${total} לילות · ${plan.length} יעדים</span><a href="#dest" style="color:var(--coral)">+ הוספת יעד</a></div>
     <section class="route-review" aria-labelledby="route-review-title">
       <h4 id="route-review-title">סיכום לפני שליחה</h4>
       <div id="route-review-content">${renderRouteReview(total)}</div>
@@ -82,7 +73,7 @@ $("plan").addEventListener("click", (e) => {
   if (!b) return;
   const k = b.dataset;
   if (k.reviewEdit === "route") {
-    const stops = $("plan").querySelector(".stops");
+    const stops = $("plan").querySelector(".rc-days");
     stops.focus({preventScroll:true});
     stops.scrollIntoView({block:"start"});
     return;
@@ -108,32 +99,21 @@ $("plan").addEventListener("click", (e) => {
     const x = plan[+k.m];
     x.n = Math.max(x.n - 1, 1);
   }
-  if (k.up != null) {
-    const i = +k.up;
-    [plan[i - 1], plan[i]] = [plan[i], plan[i - 1]];
+  const removed = k.rm != null ? plan.splice(+k.rm, 1)[0] : null;
+  if (k.p == null && k.m == null && !removed) return;
+  if (!plan.length) options = [];
+  renderPlan();
+  syncCards();
+  if (removed) {
+    toast(`${byId[removed.id].name} הוסר מהמסלול`);
+    ($("plan").querySelector(`[data-rm="${Math.min(+k.rm, plan.length - 1)}"]`) || $("start-quiz"))?.focus({preventScroll:true});
+    return;
   }
-  if (k.down != null) {
-    const i = +k.down;
-    [plan[i], plan[i + 1]] = [plan[i + 1], plan[i]];
-  }
-  if (k.rm != null) {
-    plan.splice(+k.rm, 1);
-  }
-  if (k.p != null || k.m != null || k.up != null || k.down != null || k.rm != null) {
-    if (!plan.length) options = [];
-    renderPlan();
-    syncCards();
-    const action = k.p != null ? "p" : k.m != null ? "m" : null;
-    if (action) $("plan").querySelector(`[data-${action}="${k[action]}"]`)?.focus({preventScroll:true});
-    if (k.up != null || k.down != null) {
-      // הפוקוס עובר עם היעד שהוזז, וקורא המסך מכריז על הסדר החדש
-      const to = k.up != null ? +k.up - 1 : +k.down + 1;
-      const dir = k.up != null ? "up" : "down";
-      const btn = $("plan").querySelector(`[data-${dir}="${to}"]:not([disabled])`) || $("plan").querySelector(`[data-${dir === "up" ? "down" : "up"}="${to}"]`);
-      btn?.focus({preventScroll:true});
-      $("plan-status").textContent = `${byId[plan[to].id].name} עכשיו במקום ${to + 1}. הסדר: ${plan.map((x) => byId[x.id].name).join(", ")}`;
-    }
-  }
+  const action = k.p != null ? "p" : "m";
+  const i = +k[action];
+  /* כשהכפתור נחסם בקצה הטווח, הפוקוס עובר לכפתור השני */
+  ($("plan").querySelector(`[data-${action}="${i}"]:not([disabled])`) || $("plan").querySelector(`[data-${action === "p" ? "m" : "p"}="${i}"]`))?.focus({preventScroll:true});
+  $("plan-status").textContent = `${byId[plan[i].id].name}: ${nightsLabel(plan[i].n)}`;
 });
 function routeHotelPicker(destination, target, expandedOnRender) {
   const hotels = [...new Map(destination.hotels.map(hotel => [hotel.n, hotel])).values()];

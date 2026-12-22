@@ -87,9 +87,9 @@ let leadSending = false;
     head.className = "rc-head";
     head.innerHTML = `<div class="rc-map-wrap">${routeSvg()}</div>
       <div class="rc-summary"><span class="rc-eyebrow">המסלול שלכם בתאילנד</span>
-      <p class="rc-total">${total === 1 ? "לילה אחד" : `${total} לילות`} · ${plan.length === 1 ? "יעד אחד" : `${plan.length} יעדים`}</p>
-      ${plan.length > 1 ? `<p class="rc-order-hint">רוצים סדר אחר? גררו את היעדים. מלון ואטרקציות בוחרים בכפתורים שליד כל יעד.</p>` : ""}
-      <ol class="rc-days">${(() => {
+      <p class="rc-total">${nightsLabel(total)} · ${plan.length === 1 ? "יעד אחד" : `${plan.length} יעדים`}</p>
+      ${plan.length > 1 ? `<p class="rc-order-hint">גררו את היעדים כדי לשנות את הסדר, ובחרו לכל יעד לילות, מלון ואטרקציות.</p>` : ""}
+      <ol class="rc-days" tabindex="-1" aria-label="היעדים לפי סדר הנסיעה">${(() => {
         let day = 1;
         return plan
           .map((x, i) => {
@@ -101,12 +101,21 @@ let leadSending = false;
               ? `<button type="button" class="rc-grip" aria-label="שינוי המקום של ${name}, כרגע ${i + 1} מתוך ${plan.length}. גררו, או השתמשו בחצים למעלה ולמטה במקלדת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>`
               : "";
             const arrows = many
-              ? `<button type="button" class="rc-move" data-move="-1" aria-label="הזיזו את ${name} מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button type="button" class="rc-move" data-move="1" aria-label="הזיזו את ${name} מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button>`
+              ? `<div class="rc-arrows"><button type="button" class="rc-move" data-move="-1" aria-label="הזיזו את ${name} מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button type="button" class="rc-move" data-move="1" aria-label="הזיזו את ${name} מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button></div>`
               : "";
-            return `<li class="rc-stop${many ? "" : " rc-solo"}" data-stop="${i}">${grip}<b>${name}</b>${stopChoices(byId[x.id], target)}<span class="rc-nights">${x.n === 1 ? `לילה ${from}` : `לילות ${from}–${day - 1}`}</span>${arrows}</li>`;
+            const d = byId[x.id];
+            const leg = i ? connLabel(plan[i - 1].id, x.id) : `טיסה מישראל לבנגקוק${x.id === "bkk" ? "" : ` ומשם ל${d.name}`}`;
+            const range = x.n === 1 ? `לילה ${from}` : `לילות ${from}–${day - 1}`;
+            return `<li class="rc-stop${many ? "" : " rc-solo"}" data-stop="${i}">
+              <small class="rc-leg">${esc(leg)}</small>
+              ${grip}<div class="rc-name"><b>${name}</b><small>${range}${d.chabad ? " · בית חב״ד" : ""}</small></div>
+              ${stopChoices(d, target)}
+              <div class="rc-nights"><button type="button" data-m="${i}" aria-label="פחות לילות ב${name}"${x.n > 1 ? "" : " disabled"}>−</button><span><b>${nightsLabel(x.n)}</b><small>מומלץ ${d.lo === d.hi ? d.lo : `${d.lo}–${d.hi}`}</small></span><button type="button" data-p="${i}" aria-label="יותר לילות ב${name}"${x.n < 30 ? "" : " disabled"}>+</button></div>
+              <div class="rc-tools">${arrows}<button type="button" class="rc-remove" data-rm="${i}" aria-label="הסירו את ${name} מהמסלול" title="הסרה">✕</button></div></li>`;
           })
           .join("");
       })()}</ol>
+      <a class="rc-add" href="#dest">+ הוספת יעד</a>
       ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><button type="button" class="btn hot rc-send" id="rc-send">שלחו לנו את המסלול</button><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><p class="rc-consent">בשליחה אתם מאשרים ל־RAZ TOURS ליצור איתכם קשר בנוגע לטיול. <a href="https://www.raztours.co.il/privacy-info" target="_blank" rel="noopener">מדיניות פרטיות</a></p><a class="rc-wa-alt" id="rc-wa" target="_blank" rel="noopener" href="#">מעדיפים וואטסאפ? שלחו לנו את המסלול שם</a><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
     syncStopChoices();
