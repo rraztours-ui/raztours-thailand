@@ -38,7 +38,7 @@ function renderPlan() {
   const alts = renderRouteComparison(total);
   el.innerHTML = `<h3>${plan.map((x) => byId[x.id].name).join(" · ")}</h3>
     <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note">מלון שמסומן כהצעה מתאים לרמת התקציב המשוערת. בחרו אותו כדי להוסיף אותו למסלול.</p>`}${alts}
-    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? הזיזו אותו עם החצים ↑ ↓.</p>
+    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? גררו אותו ברשימה שבראש המסלול, או הזיזו אותו עם החצים ↑ ↓.</p>
     <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
     <ol class="stops" tabindex="-1">${plan
       .map((x, i) => {
@@ -70,6 +70,14 @@ function message(total) {
   L.push(...tripDetailLines());
   L.push("", "אשמח להצעת מחיר.", `מס׳ פנייה: ${routeCode}`);
   return L.join("\n");
+}
+/* העברת יעד למקום אחר במסלול. משמש את הגרירה, את החצים ואת המקלדת */
+function moveStop(from, to) {
+  if (from === to || !plan[from] || !plan[to]) return;
+  plan.splice(to, 0, plan.splice(from, 1)[0]);
+  renderPlan();
+  syncCards();
+  $("plan-status").textContent = `${byId[plan[to].id].name} עכשיו במקום ${to + 1}. הסדר: ${plan.map((x) => byId[x.id].name).join(", ")}`;
 }
 $("plan").addEventListener("click", (e) => {
   const b = e.target.closest("button");

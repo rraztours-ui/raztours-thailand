@@ -96,6 +96,91 @@
 .rc-days span {
   opacity: 0.75;
 }
+/* שינוי סדר היעדים */
+.rc-order-hint {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.rc-days .rc-stop {
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rc-stop b {
+  flex: 1;
+  min-width: 0;
+}
+.rc-stop span {
+  white-space: nowrap;
+}
+.rc-grip,
+.rc-move {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: 700 18px/1 Heebo, Arial, sans-serif;
+  cursor: pointer;
+}
+.rc-move {
+  width: 36px;
+}
+.rc-move[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+.rc-grip {
+  color: #f3d9a4;
+  cursor: grab;
+  touch-action: none;
+}
+.rc-grip svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.rc-grip:hover,
+.rc-move:not([disabled]):hover {
+  background: rgb(255 255 255 / 12%);
+}
+.rc-grip:focus-visible,
+.rc-move:focus-visible {
+  outline: 3px solid #f3d9a4;
+  outline-offset: -2px;
+}
+.rc-days.sorting .rc-stop {
+  transition: transform 0.15s;
+}
+.rc-days.sorting .rc-stop.dragging {
+  z-index: 1;
+  border-radius: 12px;
+  background: #0d4a50;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  cursor: grabbing;
+  transition: none;
+}
+.rc-days.sorting .rc-grip {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-days.sorting .rc-stop {
+    transition: none;
+  }
+}
 .rc-actions {
   display: flex;
   flex-wrap: wrap;
@@ -113,6 +198,20 @@
   .rc-map {
     max-height: 320px;
   }
+  /* מסך צר: מספר הלילות מתחת לשם היעד */
+  .rc-days .rc-stop {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 40px 40px;
+    column-gap: 4px;
+  }
+  .rc-stop span {
+    grid-area: 2 / 2;
+  }
+  .rc-stop .rc-grip,
+  .rc-stop .rc-move {
+    grid-row: 1 / 3;
+    width: 100%;
+  }
 }
 @media print {
   body > *:not(main):not(.guide-panel) {
@@ -124,6 +223,9 @@
   footer,
   #qbox,
   .rc-actions,
+  .rc-order-hint,
+  .rc-grip,
+  .rc-move,
   #plan-wa,
   .message-review,
   .ctrl,

@@ -1,4 +1,10 @@
 /* כרטיס מסלול מעוצב: מפה עם קו מסלול שמצטייר, ושמירה כ־PDF או שיתוף. עוטף את renderPlan מ־plan.js */
+/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. השליחה עצמה יושבת ב־js/callback.js (rtLead).
+   מוגדרים כאן למעלה כי מסלול שמור מצויר מיד עם טעינת הקובץ */
+let leadName = "";
+let leadPhone = "";
+const validPhone = (p) => rtLead.validPhone(p);
+let leadSending = false;
 {
   const base = renderPlan;
   function routeSvg() {
@@ -36,13 +42,17 @@
     head.innerHTML = `<div class="rc-map-wrap">${routeSvg()}</div>
       <div class="rc-summary"><span class="rc-eyebrow">המסלול שלכם בתאילנד</span>
       <p class="rc-total">${total} לילות · ${plan.length} יעדים</p>
+      ${plan.length > 1 ? `<p class="rc-order-hint">רוצים סדר אחר? גררו את היעדים למקום הרצוי.</p>` : ""}
       <ol class="rc-days">${(() => {
         let day = 1;
         return plan
-          .map((x) => {
+          .map((x, i) => {
             const from = day;
+            const name = esc(byId[x.id].name);
             day += x.n;
-            return `<li><b>${esc(byId[x.id].name)}</b><span>לילות ${from}–${day - 1}</span></li>`;
+            const nights = `<span>${x.n === 1 ? `לילה ${from}` : `לילות ${from}–${day - 1}`}</span>`;
+            if (plan.length < 2) return `<li><b>${name}</b>${nights}</li>`;
+            return `<li class="rc-stop" data-stop="${i}"><button type="button" class="rc-grip" aria-label="שינוי המקום של ${name}, כרגע ${i + 1} מתוך ${plan.length}. גררו, או השתמשו בחצים למעלה ולמטה במקלדת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><b>${name}</b>${nights}<button type="button" class="rc-move" data-move="-1" aria-label="הזיזו את ${name} מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button type="button" class="rc-move" data-move="1" aria-label="הזיזו את ${name} מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button></li>`;
           })
           .join("");
       })()}</ol>
@@ -95,6 +105,85 @@
     };
   };
   renderPlan();
+}
+
+/* שינוי סדר היעדים בכרטיס: גרירה בעכבר או באצבע, כפתורי חצים ומקשי חצים */
+{
+  const el = $("plan");
+  let drag = null;
+  const rowsOf = () => [...el.querySelectorAll(".rc-stop")];
+  const focusStop = (i, selector) => {
+    const row = rowsOf()[i];
+    (row?.querySelector(`${selector}:not([disabled])`) || row?.querySelector(".rc-grip"))?.focus({ preventScroll: true });
+  };
+  const endDrag = (save) => {
+    if (!drag) return;
+    const { rows, from, to, moved } = drag;
+    drag = null;
+    rows.forEach((row) => {
+      row.style.transform = "";
+      row.classList.remove("dragging");
+    });
+    el.querySelector(".rc-days")?.classList.remove("sorting");
+    if (!save || !moved || from === to) return;
+    moveStop(from, to);
+    focusStop(to, ".rc-grip");
+  };
+  el.addEventListener("pointerdown", (e) => {
+    const row = e.target.closest(".rc-stop");
+    if (!row || drag || !e.isPrimary || e.button !== 0 || e.target.closest(".rc-move")) return;
+    /* במגע גוררים רק מהידית, כדי שאפשר יהיה לגלול את העמוד מעל הרשימה */
+    if (e.pointerType !== "mouse" && !e.target.closest(".rc-grip")) return;
+    const rows = rowsOf();
+    const from = rows.indexOf(row);
+    const boxes = rows.map((r) => ({ top: r.offsetTop, height: r.offsetHeight }));
+    drag = { rows, row, from, to: from, boxes, id: e.pointerId, startY: e.pageY, moved: false };
+    row.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { rows, row, from, boxes } = drag;
+    const own = boxes[from];
+    const last = boxes[boxes.length - 1];
+    const dy = Math.min(Math.max(e.pageY - drag.startY, boxes[0].top - own.top), last.top + last.height - own.top - own.height);
+    if (!drag.moved) {
+      if (Math.abs(dy) < 5) return;
+      drag.moved = true;
+      row.classList.add("dragging");
+      row.parentElement.classList.add("sorting");
+    }
+    /* היעד מחליף מקום עם שכן כשהוא עובר את אמצע השורה שלו */
+    let to = from;
+    boxes.forEach((b, i) => {
+      const middle = b.top + b.height / 2;
+      if (i > from && own.top + own.height + dy > middle) to = Math.max(to, i);
+      if (i < from && own.top + dy < middle) to = Math.min(to, i);
+    });
+    drag.to = to;
+    rows.forEach((r, i) => {
+      const shift = i === from ? dy : i > from && i <= to ? -own.height : i < from && i >= to ? own.height : 0;
+      r.style.transform = shift ? `translateY(${shift}px)` : "";
+    });
+  });
+  el.addEventListener("pointerup", (e) => drag?.id === e.pointerId && endDrag(true));
+  el.addEventListener("pointercancel", (e) => drag?.id === e.pointerId && endDrag(false));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && endDrag(false));
+  el.addEventListener("click", (e) => {
+    const btn = e.target.closest(".rc-move");
+    if (!btn) return;
+    const to = +btn.closest(".rc-stop").dataset.stop + +btn.dataset.move;
+    moveStop(to - +btn.dataset.move, to);
+    focusStop(to, `[data-move="${btn.dataset.move}"]`);
+  });
+  el.addEventListener("keydown", (e) => {
+    if (drag || !e.target.closest(".rc-grip") || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+    e.preventDefault();
+    const from = +e.target.closest(".rc-stop").dataset.stop;
+    const to = from + (e.key === "ArrowUp" ? -1 : 1);
+    if (!plan[to]) return;
+    moveStop(from, to);
+    focusStop(to, ".rc-grip");
+  });
 }
 
 /* השלמת מסלול: יש מסלול וכל פרטי החובה מולאו. נספר פעם אחת בביקור */
@@ -173,11 +262,7 @@ function renderTripDetails(onChange) {
 }
 
 
-/* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. השליחה עצמה יושבת ב־js/callback.js (rtLead) */
-let leadName = "";
-let leadPhone = "";
-const validPhone = (p) => rtLead.validPhone(p);
-let leadSending = false;
+/* שליחת המסלול */
 async function submitLead(total, showMissing) {
   if (leadSending) return;
   const missing = missingTripDetails();
@@ -195,6 +280,8 @@ async function submitLead(total, showMissing) {
       message: message(total),
     };
     if (!(await rtLead.send(`מסלול חדש לתאילנד: ${leadName}`, data))) throw new Error("send failed");
+    /* אם משנים את המסלול אחרי השליחה, הכפתור נבנה מחדש ואפשר לשלוח את הגרסה המעודכנת */
+    leadSending = false;
     btn.textContent = "המסלול נשלח ✓";
     note.textContent = `תודה ${leadName}! הצוות של RAZ TOURS יחזור אליכם בהקדם עם טיסות, מלונות ומחיר.`;
     track("route_sent", { route_code: routeCode, route_type: routeType(), page_path: location.pathname, method: "form" });
