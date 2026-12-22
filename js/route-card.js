@@ -1,3 +1,48 @@
+/* בחירת מלון ואטרקציות בתוך שורת היעד בכרטיס. חלונית אחת פתוחה בכל פעם */
+let openChoice = "";
+function stopChoices(d, target) {
+  const panels = [
+    ["hotel", routeHotelPicker(d, target, true)],
+    ["tours", typeof routeTourPicker === "function" ? routeTourPicker(d) : ""],
+  ].filter(([, html]) => html);
+  if (!panels.length) return "";
+  const buttons = panels.map(([kind]) => `<button type="button" class="rc-choice" data-choice="${d.id}-${kind}" aria-controls="rc-panel-${d.id}-${kind}" aria-expanded="false"></button>`);
+  return `<div class="rc-choices">${buttons.join("")}</div>${panels
+    .map(([kind, html]) => `<div class="rc-panel" id="rc-panel-${d.id}-${kind}" hidden>${html}<button type="button" class="chip rc-panel-done" data-choice-done>סיימתי</button></div>`)
+    .join("")}`;
+}
+function syncStopChoices() {
+  document.querySelectorAll("#plan .rc-choice").forEach((btn) => {
+    const [id, kind] = btn.dataset.choice.split("-");
+    const hotel = chosenHotels.get(id);
+    const tours = typeof picks === "undefined" ? 0 : [...picks.keys()].filter((k) => k.startsWith(`${id}|`)).length;
+    const chosen = kind === "hotel" ? !!hotel : tours > 0;
+    btn.textContent = kind === "hotel" ? hotel || "בחירת מלון" : !tours ? "אטרקציות" : tours === 1 ? "אטרקציה אחת" : `${tours} אטרקציות`;
+    btn.setAttribute("aria-label", kind === "hotel" ? `מלון ב${byId[id].name}: ${hotel || "עדיין לא נבחר"}` : `אטרקציות ב${byId[id].name}: ${tours || "עדיין לא"} נבחרו`);
+    btn.dir = kind === "hotel" && hotel ? "auto" : "rtl";
+    btn.classList.toggle("chosen", chosen);
+    const open = btn.dataset.choice === openChoice;
+    btn.setAttribute("aria-expanded", open);
+    $(btn.getAttribute("aria-controls")).hidden = !open;
+  });
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#plan .rc-choice");
+  const done = e.target.closest("#plan [data-choice-done]");
+  const hotel = e.target.closest("#plan .rc-panel [data-route-hotel]");
+  if (btn) openChoice = openChoice === btn.dataset.choice ? "" : btn.dataset.choice;
+  /* אחרי בחירת מלון החלונית נסגרת לבד, והפוקוס חוזר לכפתור שלה */
+  if (done || hotel?.getAttribute("aria-pressed") === "true") {
+    const opener = document.querySelector(`#plan [data-choice="${openChoice}"]`);
+    openChoice = "";
+    syncStopChoices();
+    opener?.focus({ preventScroll: true });
+    if (opener && opener.getBoundingClientRect().top < 140) opener.scrollIntoView({ block: "center" });
+  }
+  /* אחרי שהמאזינים האחרים עדכנו את הבחירות */
+  if (btn || hotel || e.target.closest("[data-pick], #picks-clear")) setTimeout(syncStopChoices);
+});
+
 /* כרטיס מסלול מעוצב: מפה עם קו מסלול שמצטייר, ושמירה כ־PDF או שיתוף. עוטף את renderPlan מ־plan.js */
 /* פרטי קשר: שם וטלפון נשלחים יחד עם המסלול. השליחה עצמה יושבת ב־js/callback.js (rtLead).
    מוגדרים כאן למעלה כי מסלול שמור מצויר מיד עם טעינת הקובץ */
@@ -37,12 +82,13 @@ let leadSending = false;
     const el = $("plan");
     el.classList.add("route-card");
     const total = plan.reduce((t, x) => t + x.n, 0);
+    const target = options.length ? lodgingTarget(total) : null;
     const head = document.createElement("div");
     head.className = "rc-head";
     head.innerHTML = `<div class="rc-map-wrap">${routeSvg()}</div>
       <div class="rc-summary"><span class="rc-eyebrow">המסלול שלכם בתאילנד</span>
-      <p class="rc-total">${total} לילות · ${plan.length} יעדים</p>
-      ${plan.length > 1 ? `<p class="rc-order-hint">רוצים סדר אחר? גררו את היעדים למקום הרצוי.</p>` : ""}
+      <p class="rc-total">${total === 1 ? "לילה אחד" : `${total} לילות`} · ${plan.length === 1 ? "יעד אחד" : `${plan.length} יעדים`}</p>
+      ${plan.length > 1 ? `<p class="rc-order-hint">רוצים סדר אחר? גררו את היעדים. מלון ואטרקציות בוחרים בכפתורים שליד כל יעד.</p>` : ""}
       <ol class="rc-days">${(() => {
         let day = 1;
         return plan
@@ -50,14 +96,20 @@ let leadSending = false;
             const from = day;
             const name = esc(byId[x.id].name);
             day += x.n;
-            const nights = `<span>${x.n === 1 ? `לילה ${from}` : `לילות ${from}–${day - 1}`}</span>`;
-            if (plan.length < 2) return `<li><b>${name}</b>${nights}</li>`;
-            return `<li class="rc-stop" data-stop="${i}"><button type="button" class="rc-grip" aria-label="שינוי המקום של ${name}, כרגע ${i + 1} מתוך ${plan.length}. גררו, או השתמשו בחצים למעלה ולמטה במקלדת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><b>${name}</b>${nights}<button type="button" class="rc-move" data-move="-1" aria-label="הזיזו את ${name} מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button type="button" class="rc-move" data-move="1" aria-label="הזיזו את ${name} מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button></li>`;
+            const many = plan.length > 1;
+            const grip = many
+              ? `<button type="button" class="rc-grip" aria-label="שינוי המקום של ${name}, כרגע ${i + 1} מתוך ${plan.length}. גררו, או השתמשו בחצים למעלה ולמטה במקלדת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>`
+              : "";
+            const arrows = many
+              ? `<button type="button" class="rc-move" data-move="-1" aria-label="הזיזו את ${name} מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button type="button" class="rc-move" data-move="1" aria-label="הזיזו את ${name} מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button>`
+              : "";
+            return `<li class="rc-stop${many ? "" : " rc-solo"}" data-stop="${i}">${grip}<b>${name}</b>${stopChoices(byId[x.id], target)}<span class="rc-nights">${x.n === 1 ? `לילה ${from}` : `לילות ${from}–${day - 1}`}</span>${arrows}</li>`;
           })
           .join("");
       })()}</ol>
       ${typeof picks !== "undefined" && picks.size ? `<div class="rc-picks"><b>אטרקציות שבחרתם:</b> ${[...picks.values()].map((p) => esc(p.t)).join(" · ")}</div>` : ""}<div id="rc-details"></div><button type="button" class="btn hot rc-send" id="rc-send">שלחו לנו את המסלול</button><p class="rc-send-note">הצוות של RAZ TOURS יחזור אליכם עם טיסות, מלונות ומחיר.</p><p class="rc-consent">בשליחה אתם מאשרים ל־RAZ TOURS ליצור איתכם קשר בנוגע לטיול. <a href="https://www.raztours.co.il/privacy-info" target="_blank" rel="noopener">מדיניות פרטיות</a></p><a class="rc-wa-alt" id="rc-wa" target="_blank" rel="noopener" href="#">מעדיפים וואטסאפ? שלחו לנו את המסלול שם</a><div class="rc-actions"><button type="button" class="rc-link" id="rc-pdf">שמרו כ־PDF</button><button type="button" class="rc-link" id="rc-share">שתפו עם מי שנוסע איתכם</button></div></div>`;
     el.prepend(head);
+    syncStopChoices();
     const send = $("rc-wa");
     const syncSend = () => {
       send.href = `https://wa.me/972505192599?text=${encodeURIComponent(message(total))}`;
@@ -131,7 +183,7 @@ let leadSending = false;
   };
   el.addEventListener("pointerdown", (e) => {
     const row = e.target.closest(".rc-stop");
-    if (!row || drag || !e.isPrimary || e.button !== 0 || e.target.closest(".rc-move")) return;
+    if (!row || drag || !e.isPrimary || e.button !== 0 || e.target.closest(".rc-panel, button:not(.rc-grip)")) return;
     /* במגע גוררים רק מהידית, כדי שאפשר יהיה לגלול את העמוד מעל הרשימה */
     if (e.pointerType !== "mouse" && !e.target.closest(".rc-grip")) return;
     const rows = rowsOf();

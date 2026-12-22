@@ -32,20 +32,18 @@ function renderPlan() {
     el.innerHTML = `<h3>עדיין אין מסלול</h3><p class="empty">ענו על השאלון למעלה, או לחצו על "הרכיבו מסלול בהתאמה אישית" ובחרו את היעדים, והמסלול ייבנה כאן.</p>`;
     return;
   }
-  const openPickers = new Set([...el.querySelectorAll(".route-hotel-choices[open]")].map(details => details.closest("[data-route-destination]").dataset.routeDestination));
   const total = plan.reduce((t, x) => t + x.n, 0);
   const target = options.length ? lodgingTarget(total) : null;
   const alts = renderRouteComparison(total);
   el.innerHTML = `<h3>${plan.map((x) => byId[x.id].name).join(" · ")}</h3>
     <p class="why">${esc(why || "מסלול שבניתם בעצמכם. אפשר לשנות לילות, סדר ויעדים.")}</p>${target === null ? "" : `<p class="lodging-note">מלון שמסומן כהצעה מתאים לרמת התקציב המשוערת. בחרו אותו כדי להוסיף אותו למסלול.</p>`}${alts}
-    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? גררו אותו ברשימה שבראש המסלול, או הזיזו אותו עם החצים ↑ ↓.</p>
+    <p class="order-hint">הסדר כאן הוא סדר הנסיעה. רוצים להתחיל ביעד אחר? גררו אותו ברשימה שבראש המסלול, או הזיזו אותו עם החצים ↑ ↓. גם את המלונות והאטרקציות בוחרים שם.</p>
     <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
     <ol class="stops" tabindex="-1">${plan
       .map((x, i) => {
         const d = byId[x.id];
         return `${i ? `<li class="leg">${esc(connLabel(plan[i - 1].id, x.id))}</li>` : `<li class="leg" style="border-color:var(--turq)">טיסה מישראל לבנגקוק${x.id === "bkk" ? "" : ` ומשם ל${d.name}`}</li>`}
-      <li class="stop">${destinationImage(d.id, d.name, "96px")}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small>
-      ${routeHotelPicker(d, target, openPickers.has(d.id))}${typeof routeTourPicker === "function" ? routeTourPicker(d) : ""}</div>
+      <li class="stop">${destinationImage(d.id, d.name, "96px")}<div><h4>${d.name}</h4><small>${D.regions[d.reg]} · מומלץ ${d.lo}–${d.hi} לילות${d.chabad ? " · בית חב״ד" : ""}</small></div>
       <div class="ctrl"><button data-m="${i}" aria-label="פחות לילות ב${d.name}">−</button><b>${x.n} לילות</b><button data-p="${i}" aria-label="יותר לילות ב${d.name}">+</button><button class="x" data-up="${i}" aria-label="הזיזו את ${d.name} מקום אחד קודם" title="מקום אחד קודם"${i ? "" : " disabled"}>↑</button><button class="x" data-down="${i}" aria-label="הזיזו את ${d.name} מקום אחד אחרי" title="מקום אחד אחרי"${i < plan.length - 1 ? "" : " disabled"}>↓</button><button class="x" data-rm="${i}" aria-label="הסירו את ${d.name}" title="הסרה">✕</button></div></li>`;
       })
       .join("")}</ol>
