@@ -9,6 +9,7 @@ const PAGES = [
   ["money-in-thailand", "כסף בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
   ["pattaya-or-hua-hin", "פטאיה או הואה הין"],
+  ["koh-lanta-or-koh-phi-phi", "קו לנטה או קו פי פי"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["thailand-passover", "תאילנד בפסח"],
   ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
