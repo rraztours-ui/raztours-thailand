@@ -515,10 +515,30 @@ ${monthBlocks}`;
         ["אפשר גם לשלב", `מקראבי ומפוקט יוצאות מעבורות לקו פי פי. ראו <a href="/thailand-2-weeks/">מסלולים לשבועיים</a> ו<a href="/transfers/">מעברים בין היעדים</a>.`],
       ],
     },
+    {
+      slug: "pattaya-or-hua-hin",
+      ids: ["pty", "hua"],
+      h1: "פטאיה או הואה הין",
+      title: "פטאיה או הואה הין: מה ההבדלים ואיך בוחרים | RAZ TOURS",
+      description: "פטאיה או הואה הין? השוואה בין שתי ערי החוף הקרובות לבנגקוק: העונה, איך מגיעים, כמה לילות, האזורים, אוכל כשר ומה עושים, ולמי מתאים כל אחד מהם.",
+      tagline: "שתי ערי חוף בנסיעה מבנגקוק, עם אופי שונה",
+      image: "photos/pty.jpg",
+      short: [
+        "לשתי הערים מגיעים בנסיעה מבנגקוק, בלי טיסת פנים. להואה הין אפשר להגיע גם ברכבת.",
+        `פטאיה: ${attr(byId.pty.sum)}`,
+        `הואה הין: ${attr(byId.hua.sum)}`,
+        `העונה הנוחה בשתיהן היא החורף: ${attr(S.east[0])}. ${attr(S.east[1])}.`,
+      ],
+      choose: [
+        ["לפי האופי", "פטאיה מתאימה למי שרוצה עיר חוף פעילה, אטרקציות משפחתיות ובילוי בערב, עם יום חוף בקו לאן. הואה הין מתאימה למי שמחפש קצב רגוע יותר, טיילת שקטה יחסית ושוק לילה."],
+        ["לפי אורך השהות", `בפטאיה נהוג להישאר ${nights("pty")} לילות, ובהואה הין ${nights("hua")} לילות.`],
+        ["בשילוב עם בנגקוק", `שתיהן מתאימות לחופשה קצרה עם בנגקוק, בלי טיסת פנים. ראו <a href="/thailand-10-days/">מסלול תאילנד ל־10 ימים</a> ו<a href="/transfers/">מעברים בין היעדים</a>.`],
+      ],
+    },
   ];
   for (const v of versusPages) {
     const [n1, n2] = v.ids.map((id) => attr(byId[id].name));
-    const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${v.ids.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${v.ids.map((id) => `<td data-label="${attr(byId[id].name)}">${attr(fn(byId[id], GUIDES[id]) || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const vsTable = `<table class="info-weather vs-table"><thead><tr><th scope="col"></th>${v.ids.map((id) => `<th scope="col">${attr(byId[id].name)}</th>`).join("")}</tr></thead><tbody>${vsRows.map(([n, fn]) => `<tr><th scope="row">${n}</th>${v.ids.map((id) => `<td data-label="${attr(byId[id].name)}">${attr(fn(byId[id], GUIDES[id]) || "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     const vsBlocks = v.ids.map((id) => {
       const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
       return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} בקצרה</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה עושים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a> · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(d.name)}</a></p></section>`;
