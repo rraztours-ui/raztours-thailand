@@ -702,5 +702,49 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
     .join("")}</div></section>
 <section class="g-sec" id="between"><h2>ובין היעדים?</h2><p>טיסות פנים, מעבורות והעברות יבשתיות בין היעדים מפורטות בעמוד <a href="/transfers/">מעברים בין היעדים</a>. רוצים שנבנה לכם מסלול עם כל המעברים? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(move, mBody, mToc));
+  // כתבה: מסלול תאילנד ל־10 ימים (9 לילות). אותו מנגנון כמו מסלול השבועיים: חלוקת לילות לפי הטווח המומלץ לכל יעד.
+  const TEN = 9;
+  const tenWanted = [["bkk", "hkt"], ["bkk", "hkt", "kbi"], ["bkk", "sam"], ["bkk", "sam", "pha"], ["bkk", "cmi"]];
+  const tenRoutes = tenWanted
+    .map((ids) => {
+      const r = D.routes.find(([x]) => x.join() === ids.join());
+      const st = r && allocate(ids, TEN);
+      return r && st ? { ids, txt: r[1], st } : null;
+    })
+    .filter(Boolean);
+  const ten = {
+    slug: "thailand-10-days",
+    h1: "מסלול תאילנד ל־10 ימים",
+    title: "מסלול תאילנד ל־10 ימים: מסלולים מומלצים עם חלוקת לילות | RAZ TOURS",
+    description: "מסלולים ל־10 ימים בתאילנד: בנגקוק ופוקט, בנגקוק וקוסמוי, שילוב של שני איים או הצפון. לכל מסלול חלוקת לילות, מעברים בין היעדים והעונה המתאימה.",
+    tagline: "מסלולים ל־9 לילות, עם חלוקת לילות, מעברים ועונה מתאימה",
+    image: "photos/destination-pha.jpg",
+  };
+  const tenBlocks = tenRoutes
+    .map((r, i) => {
+      const reg = byId[r.ids[1]].reg;
+      let night = 1;
+      const stops = r.st
+        .map((x, k) => {
+          const d = byId[x.id], g = GUIDES[x.id] || {};
+          const from = night, to = night + x.n - 1;
+          night += x.n;
+          const how = k === 0 ? "טיסה מישראל לבנגקוק" : conn(r.ids[k - 1], x.id);
+          const ideas = (g.itinerary || []).slice(0, Math.min(2, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
+          return `<div><h4>${attr(d.name)} · ${x.n} לילות (לילות ${from}–${to})</h4>${how ? `<p><b>איך מגיעים:</b> ${attr(how)}</p>` : ""}${ideas ? `<ul>${ideas}</ul>` : ""}<p><a href="/${GUIDE_SLUGS[x.id]}/">למדריך ${attr(d.name)}</a></p></div>`;
+        })
+        .join("");
+      return `<section class="g-sec" id="route-${i + 1}"><h2>מסלול ${i + 1}: ${attr(names(r.ids))}</h2><p class="g-lead">${attr(r.txt)}</p><p><b>העונה המתאימה (${attr(D.regions[reg])}):</b> ${attr(S[reg][0])}. ${attr(S[reg][1])}${/[.]$/.test(S[reg][1]) ? "" : "."}</p><div class="g-list">${stops}</div></section>`;
+    })
+    .join("");
+  const tenToc = `<a href="#short">בקצרה</a>` + tenRoutes.map((r, i) => `<a href="#route-${i + 1}">מסלול ${i + 1}</a>`).join("");
+  const tenBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>ב־10 ימים מספיקים שניים, לכל היותר שלושה יעדים. כל מעבר בין יעדים לוקח חלק מהיום.</li>
+<li>כל המסלולים כאן הם ל־${TEN} לילות ומתחילים בבנגקוק. חלוקת הלילות היא המלצה, ואפשר לשנות אותה.</li>
+<li>בוחרים צד אחד של החוף לפי העונה: חוף אנדמן (פוקט, קראבי) או איי המפרץ (קוסמוי, קופנגן).</li>
+<li>יש לכם יותר זמן? ראו <a href="/thailand-2-weeks/">מסלול תאילנד לשבועיים</a>.</li>
+</ul><div class="g-list">${tenRoutes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${attr(r.txt)}</p></div>`).join("")}</div><p>רוצים מסלול שמותאם לתאריכים ולהרכב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${tenBlocks}`;
+  urls.push(page(ten, tenBody, tenToc));
   return urls;
 };
