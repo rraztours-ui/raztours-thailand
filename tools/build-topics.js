@@ -672,5 +672,35 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <li>תרופות שדורשות אישור מראש ולא קיבלתם עליהן אישור.</li>
 </ul><p>בטיסות פנים בתאילנד משקל המזוודה המותר תלוי בכרטיס שנקנה. אם המסלול כולל טיסות פנים, בודקים את זה מראש. רוצים שנבנה לכם את המסלול? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
   urls.push(page(pack, pBody2, pToc2));
+  // כתבה: תחבורה בתאילנד. מרכזת את "איך מתניידים" מכל מדריכי היעדים (GUIDES[id].getting), בלי עובדות חדשות.
+
+  const LOCAL_KEYS = /^(ב(?!ים$)|רכבת עילית|סירות על הנהר|מוניות ואפליקציות|טוק טוק|השכרת קטנוע|קטנוע$|סירות זנב ארוך)/;
+  const moveRows = D.dest
+    .filter((d) => GUIDES[d.id] && GUIDE_SLUGS[d.id])
+    .map((d) => [d, (GUIDES[d.id].getting || []).filter(([k]) => LOCAL_KEYS.test(k))])
+    .filter(([, rows]) => rows.length);
+  const bkkMove = (GUIDES.bkk.getting || []).filter(([k]) => LOCAL_KEYS.test(k));
+  const move = {
+    slug: "getting-around-thailand",
+    h1: "תחבורה בתאילנד",
+    title: "תחבורה בתאילנד: Grab, טוק טוק, רכבת עילית וסירות | RAZ TOURS",
+    description: "איך מתניידים בתאילנד: Grab ו־Bolt, טוק טוק, הרכבת העילית בבנגקוק, סירות זנב ארוך וטנדרים משותפים. מה עובד בכל יעד, ולמה לא כדאי לשכור קטנוע.",
+    tagline: "איך מתניידים בתוך כל יעד: אפליקציות, טוק טוק, רכבות וסירות",
+    image: "photos/bkk.jpg",
+  };
+  const mToc = `<a href="#short">בקצרה</a><a href="#bangkok">בבנגקוק</a><a href="#by-dest">לפי יעד</a><a href="#between">בין היעדים</a>`;
+  const mBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בבנגקוק, בפוקט ובערים הגדולות הדרך הנוחה היא אפליקציות הסעה כמו Grab: המחיר ידוע מראש.</li>
+<li>בטוק טוק ובמונית בלי מונה סוגרים מחיר לפני שנוסעים.</li>
+<li>בבנגקוק הרכבת העילית (BTS) והתחתית (MRT) עוקפות את הפקקים.</li>
+<li>שכירת קטנוע לא מומלצת ברוב האיים: הכבישים הרריים, ובלי רישיון מתאים הביטוח לא מכסה.</li>
+</ul></section>
+<section class="g-sec" id="bangkok"><h2>תחבורה בבנגקוק</h2><div class="g-list">${bkkMove.map(([k, v]) => `<div><h3>${attr(k)}</h3><p>${attr(v)}</p></div>`).join("")}</div><p><a href="/bangkok/">מדריך בנגקוק</a> · <a href="/where-to-stay/#bangkok">איפה לישון בבנגקוק</a></p></section>
+<section class="g-sec" id="by-dest"><h2>איך מתניידים בכל יעד</h2><div class="g-list">${moveRows
+    .filter(([d]) => d.id !== "bkk")
+    .map(([d, rows]) => `<div><h3><a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name)}</a></h3>${rows.map(([k, v]) => `<p><b>${attr(k)}:</b> ${attr(v)}</p>`).join("")}</div>`)
+    .join("")}</div></section>
+<section class="g-sec" id="between"><h2>ובין היעדים?</h2><p>טיסות פנים, מעבורות והעברות יבשתיות בין היעדים מפורטות בעמוד <a href="/transfers/">מעברים בין היעדים</a>. רוצים שנבנה לכם מסלול עם כל המעברים? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  urls.push(page(move, mBody, mToc));
   return urls;
 };
