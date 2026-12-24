@@ -4,8 +4,8 @@
   --card: light-dark(#ffffff, #123236);
   --line: light-dark(#d8ecef, #24474b);
   --soft: light-dark(#4d6467, #a9c3c0);
-  --sunset: linear-gradient(135deg, #ff8a5c, #ff5a6e);
-  --sea-grad: linear-gradient(135deg, #0a9aa0, #086a78);
+  --sunset: linear-gradient(135deg, #c2410c, #d6336c); /* לבן עליו בניגודיות 4.6 ומעלה (WCAG AA) */
+  --sea-grad: linear-gradient(135deg, #0a7f8a, #086a78);
 }
 body {
   background: var(--sand);
@@ -400,3 +400,4 @@ table.info-weather{font-size:clamp(.75rem,2.9vw,1rem)}
   .g-sec details { padding-inline: 12px; }
   .g-sec .activity-card { padding-inline: 12px; }
 }
+footer details > summary { color: #e4f3f1; }
