@@ -299,3 +299,14 @@ body:has(.g-dock.is-hidden) .cookie-bar{bottom:12px}
 }
 @media print{.g-fold.is-ready .can-fold>:not(h2){display:revert!important}}
 @media (max-width:380px){.g-plan .btn{flex:1 1 100%;white-space:normal}}
+
+/* כותרת תחתונה: קישורים נוחים ללחיצה באגודל (לפחות 44 פיקסלים) */
+.g-foot { line-height: 1.7; }
+.g-foot a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 6px;
+  line-height: 24px;
+  color: #fff;
+  text-underline-offset: 3px;
+}

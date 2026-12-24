@@ -2239,6 +2239,15 @@ margin-top: 12px;
 }
 @media print{.g-fold.is-ready .can-fold>:not(h2){display:revert!important}}
 @media (max-width:380px){.g-plan .btn{flex:1 1 100%;white-space:normal}}
+.g-foot { line-height: 1.7; }
+.g-foot a {
+display: inline-block;
+min-height: 44px;
+padding: 10px 6px;
+line-height: 24px;
+color: #fff;
+text-underline-offset: 3px;
+}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);
