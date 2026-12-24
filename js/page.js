@@ -57,3 +57,21 @@ if (matchMedia("(max-width: 760px)").matches)
   document.querySelectorAll(".topic-body .guide-library > details[open]").forEach((d, i) => {
     if (i > 0) d.open = false;
   });
+
+/* חדשות במובייל: כל ידיעה מקוצרת לכמה שורות, עם כפתור "להמשך הקריאה". הטקסט המלא נשאר בעמוד (גם לגוגל). */
+if (window.matchMedia("(max-width: 700px)").matches) {
+  document.querySelectorAll(".news-text").forEach((p) => {
+    p.classList.add("is-clamped");
+    if (p.scrollHeight <= p.clientHeight + 4) return p.classList.remove("is-clamped");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "news-more";
+    b.textContent = "להמשך הקריאה";
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", () => {
+      p.classList.remove("is-clamped");
+      b.remove();
+    });
+    p.after(b);
+  });
+}

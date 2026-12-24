@@ -436,3 +436,6 @@ footer details > summary { color: #e4f3f1; }
 #more-guide p a:focus-visible { background: #dff4f1; border-color: #0a7f8a; }
 #more-guide p.more-help { display: block; font-size: 16px; }
 #more-guide p.more-help a { display: inline; min-height: 0; padding: 0; border: 0; background: none; font-size: inherit; text-decoration: underline; }
+/* חדשות במובייל: תקציר של 4 שורות עד שלוחצים "להמשך הקריאה" (js/page.js) */
+.news-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.news-more { min-height: 44px; margin: 2px 0 8px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #0a7f8a; background: #fff; color: #0a6470; font: inherit; font-weight: 700; cursor: pointer; }
