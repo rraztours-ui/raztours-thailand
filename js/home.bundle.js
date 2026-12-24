@@ -7764,8 +7764,8 @@ function guideContent(id) {
       g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
         `<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`,
     ],
-    ["when", `מתי לטוס ל${nm}`, bullets(g.when)],
-    ["getting", "איך מגיעים ואיך מתניידים", list(g.getting)],
+    ["when", `מתי לטוס ל${nm}`, bullets(g.when) + `<p class="g-more-links"><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p>`],
+    ["getting", "איך מגיעים ואיך מתניידים", list(g.getting) + `<p class="g-more-links"><a href="/getting-around-thailand/">תחבורה בכל יעדי תאילנד</a> · <a href="/transfers/">מעברים בין היעדים</a></p>`],
     [
       "areas",
       `איפה לישון ב${nm}`,
@@ -7793,7 +7793,7 @@ function guideContent(id) {
     [
       "kosher",
       d.chabad ? "כשר וחב״ד" : "כשר",
-      `<p class="g-lead">${esc(g.kosher)}</p><a class="btn ghost-dark" href="/#kosher">לרשימת הכשר המלאה</a>`,
+      `<p class="g-lead">${esc(g.kosher)}</p><a class="btn ghost-dark" href="/kosher/">לרשימת הכשר המלאה</a>`,
     ],
     [
       "hotels",
