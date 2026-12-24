@@ -35,10 +35,12 @@ const bundleCss = BUNDLE.map((n) => fs.readFileSync(path.join(ROOT, "css", `${n}
   .replace(/\n+/g, "\n");
 fs.writeFileSync(path.join(ROOT, "css", "pages.css"), bundleCss);
 const bundleVer = require("crypto").createHash("md5").update(bundleCss).digest("hex").slice(0, 10);
-// עמוד השגיאה (404.html) נכתב ביד ומשתמש באותו קובץ CSS מאוחד: מעדכנים בו את הגרסה בכל בנייה.
+// עמוד השגיאה (404.html) והצהרת הנגישות נכתבים ביד ומשתמש באותו קובץ CSS מאוחד: מעדכנים בו את הגרסה בכל בנייה.
 {
-  const f404 = path.join(ROOT, "404.html");
-  fs.writeFileSync(f404, fs.readFileSync(f404, "utf8").replace(/\/css\/pages\.css\?v=\w+/, `/css/pages.css?v=${bundleVer}`));
+  for (const f of ["404.html", "accessibility.html"]) {
+    const fp = path.join(ROOT, f);
+    fs.writeFileSync(fp, fs.readFileSync(fp, "utf8").replace(/\/css\/pages\.css\?v=\w+/, `/css/pages.css?v=${bundleVer}`));
+  }
 }
 // כל הקוד של העמוד הראשי מאוחד לקובץ אחד (js/home.bundle.js), כדי שהדפדפן יטען קובץ אחד במקום 23.
 // עורכים את הקבצים המקוריים ב־js/, וה־build מאחד אותם מחדש לפי הסדר שכאן ומעדכן את הגרסה ב־index.html.

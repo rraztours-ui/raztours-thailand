@@ -154,3 +154,7 @@ nav button[aria-pressed="true"] {
 .skip-link:focus{top:8px}
 :focus-visible{outline:3px solid #e8743b;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* מובייל: כפתורי הסינון במפה בגובה 44 פיקסלים לפחות, נוחים ללחיצה באגודל */
+nav button { min-height: 44px; }
+.skip-link { min-height: 44px; display: inline-flex; align-items: center; }
