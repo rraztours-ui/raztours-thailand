@@ -442,3 +442,6 @@ footer details > summary { color: #e4f3f1; }
 /* עמוד הבית, לשונית "כתבות": הכתבות מקובצות לפי נושא */
 #articles .guide-articles-title { margin: 22px 0 10px; font-size: 1.1rem; color: #0b4f4a; }
 #articles .guide-articles a { min-height: 44px; display: inline-flex; align-items: center; }
+/* שאלון: שאלה עם הרבה תשובות קצרות (למשל חודשים) מוצגת ברשת של 3 עמודות, במקום רשימה ארוכה */
+.opts.opts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opts.opts-grid .opt { justify-content: center; text-align: center; padding-inline: 6px; }

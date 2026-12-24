@@ -13,7 +13,7 @@ function renderQ() {
   if (q.budget) {
     body = `<div class="opts">${BUDGETS.map(([t], i) => `<button type="button" class="chip" data-bud="${i}" aria-pressed="${budgetPick === i}">${t}</button>`).join("")}</div><p class="scope-q">מה להכין לכם?</p><div class="opts">${SCOPES.map((t, i) => `<button type="button" class="chip" data-scope="${i}" aria-pressed="${tripScope === i}">${t}</button>`).join("")}</div><label class="trip-notes">משהו חשוב שנדע? <span>חג, סדר יעדים, טיסות, גילאי הילדים (לא חובה)</span><textarea id="trip-notes" rows="3" maxlength="600">${esc(tripNotes)}</textarea></label>`;
   } else {
-    body = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
+    body = `<div class="opts${q.o.length >= 8 ? " opts-grid" : ""}">${q.o.map((t, i) => `<button class="opt" data-i="${i}" aria-pressed="${q.multi ? (a || []).includes(i) : a === i}">${t}</button>`).join("")}</div>`;
   }
   if (step === 0) {
     const group = travelers ?? { adults: "", children: "0", rooms: "" };
