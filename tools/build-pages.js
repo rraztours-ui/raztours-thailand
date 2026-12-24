@@ -93,7 +93,15 @@ fs.writeFileSync(
 );
 const head = fs
   .readFileSync(path.join(ROOT, "tools", "page-head.html"), "utf8")
-  .replace(/(\s*<link rel="stylesheet" href="\/css\/(?:fonts|guide|premium|destination|vivid)\.css[^"]*" \/>)+/, `\n    <link rel="stylesheet" href="/css/pages.css?v=${bundleVer}" />`);
+  .replace(/(\s*<link rel="stylesheet" href="\/css\/(?:fonts|guide|premium|destination|vivid)\.css[^"]*" \/>)+/, `\n    <link rel="stylesheet" href="/css/pages.css?v=${bundleVer}" />`)
+  // קובצי ה־JS של העמודים מקבלים גרסה לפי התוכן, כדי ששינוי בקוד יגיע מיד לכל הגולשים
+  .replace(/src="\/js\/([\w-]+)\.js\?v=\w+"/g, (m, name) => `src="/js/${name}.js?v=${require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "js", `${name}.js`))).digest("hex").slice(0, 10)}"`);
+// המפה המאוירת (thailand-map.html) נכתבת ביד: גם בה הגרסה של map.css נקבעת לפי התוכן
+{
+  const fm = path.join(ROOT, "thailand-map.html");
+  const mapVer = require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "css", "map.css"))).digest("hex").slice(0, 10);
+  fs.writeFileSync(fm, fs.readFileSync(fm, "utf8").replace(/css\/map\.css\?v=\w+/, `css/map.css?v=${mapVer}`));
+}
 
 const urls = [`${SITE}/`];
 const { D: DATA, AREAS: AREA_DATA } = vm.runInContext("({ D, AREAS })", ctx);
