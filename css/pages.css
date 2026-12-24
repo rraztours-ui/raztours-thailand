@@ -2413,8 +2413,10 @@ background: linear-gradient(145deg, #0a8f96, #0b6b7d);
 footer {
 background: linear-gradient(160deg, #0a6f7c, #07525c);
 }
-.g-cta {
+.g-cta,
+.g-sec.g-cta:nth-of-type(n) {
 background: linear-gradient(160deg, #0a7f8a, #086a78);
+color: #fff;
 }
 .sea .q-wa {
 color: #fff;

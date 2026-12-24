@@ -188,8 +188,11 @@ body {
 footer {
   background: linear-gradient(160deg, #0a6f7c, #07525c);
 }
-.g-cta {
+.g-cta,
+.g-sec.g-cta:nth-of-type(n) {
+  /* חייב לגבור על הרקע הלבן של כרטיסים זוגיים, אחרת הטקסט הלבן נעלם */
   background: linear-gradient(160deg, #0a7f8a, #086a78);
+  color: #fff;
 }
 .sea .q-wa {
   color: #fff;
