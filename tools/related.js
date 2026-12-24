@@ -2,6 +2,7 @@
  * מוסיפים כאן כתבה חדשה, והיא מקושרת מכל שאר העמודים בבנייה הבאה. */
 const PAGES = [
   ["thailand-first-time", "תאילנד בפעם הראשונה"],
+  ["what-to-pack-for-thailand", "מה לארוז לתאילנד"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["thailand-passover", "תאילנד בפסח"],
   ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
