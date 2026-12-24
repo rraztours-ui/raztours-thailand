@@ -439,3 +439,6 @@ footer details > summary { color: #e4f3f1; }
 /* חדשות במובייל: תקציר של 4 שורות עד שלוחצים "להמשך הקריאה" (js/page.js) */
 .news-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .news-more { min-height: 44px; margin: 2px 0 8px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #0a7f8a; background: #fff; color: #0a6470; font: inherit; font-weight: 700; cursor: pointer; }
+/* עמוד הבית, לשונית "כתבות": הכתבות מקובצות לפי נושא */
+#articles .guide-articles-title { margin: 22px 0 10px; font-size: 1.1rem; color: #0b4f4a; }
+#articles .guide-articles a { min-height: 44px; display: inline-flex; align-items: center; }
