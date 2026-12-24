@@ -87,6 +87,8 @@ fs.writeFileSync(
   fs
     .readFileSync(indexFile, "utf8")
     .replace(/\/js\/home\.bundle\.js\?v=\w+/, `/js/home.bundle.js?v=${homeVer}`)
+    // כל קובץ CSS בעמוד הראשי מקבל גרסה לפי התוכן שלו, כדי שדפדפנים לא יציגו עיצוב ישן אחרי שינוי
+    .replace(/(href="\/?css\/)([\w-]+)\.css\?v=\w+/g, (m, pre, name) => `${pre}${name}.css?v=${require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "css", `${name}.css`))).digest("hex").slice(0, 10)}`)
     .replace(/<!--news:start-->[\s\S]*?<!--news:end-->/, () => `<!--news:start-->\n${homeNews}\n<!--news:end-->`),
 );
 const head = fs
