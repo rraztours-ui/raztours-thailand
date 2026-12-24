@@ -401,3 +401,10 @@ table.info-weather{font-size:clamp(.75rem,2.9vw,1rem)}
   .g-sec .activity-card { padding-inline: 12px; }
 }
 footer details > summary { color: #e4f3f1; }
+
+/* כרטיס "רוצים את היעד בטיול שלכם?" בראש מדריכי היעדים: טורקיז לגונה במקום כמעט שחור */
+.g-plan {
+  background:
+    radial-gradient(90% 80% at 0% 100%, rgb(67 211 198 / 18%), transparent 60%),
+    linear-gradient(135deg, #0a7f8a, #086a78);
+}
