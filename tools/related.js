@@ -41,11 +41,18 @@ const PAGES = [
   ["info", "מידע שימושי"],
 ];
 
-// בלוק קישורים לשאר עמודי המדריך, בלי העמוד הנוכחי
+// בלוק קישורים לשאר עמודי המדריך, בלי העמוד הנוכחי. מקובץ לפי נושא, כדי שבטלפון הוא יהיה קצר ונוח:
+// שתי הקבוצות הראשונות פתוחות, והשאר נפתחות בלחיצה (הקישורים נשארים בעמוד גם כשהקבוצה מקופלת).
+const MORE_HUBS = ["thailand-islands", "andaman-coast", "gulf-islands", "northern-thailand", "day-trips-from-bangkok"];
+const MORE_PLAN = ["thailand-first-time", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost"];
+const MORE_WHEN = ["best-time-to-visit-thailand", "thailand-passover", "thailand-summer-vacation", "thailand-sukkot", "thailand-hanukkah"];
+const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : 4);
+const MORE_TITLES = ["מדריכי אזור", "מתכננים טיול", "איזה יעד לבחור", "מתי לטוס וחגים", "מידע מעשי"];
 const related = (current) =>
-  `<section class="g-sec" id="more-guide"><h2>עוד במדריך תאילנד</h2><p>${PAGES.filter(([s]) => s !== current)
-    .map(([s, n]) => `<a href="/${s}/">${n}</a>`)
-    .join(" · ")}</p></section>`;
+  `<section class="g-sec" id="more-guide"><h2>עוד במדריך תאילנד</h2>${MORE_TITLES.map((title, g) => {
+    const links = PAGES.filter(([s]) => s !== current && moreGroup(s) === g);
+    return links.length ? `<details class="more-group"${g < 2 ? " open" : ""}><summary>${title} <span class="more-n">(${links.length})</span></summary><p>${links.map(([s, n]) => `<a href="/${s}/">${n}</a>`).join(" · ")}</p></details>` : "";
+  }).join("")}</section>`;
 
 // נתונים מובנים של פירורי לחם: מדריך תאילנד ← העמוד
 const breadcrumb = (site, url, name) => ({

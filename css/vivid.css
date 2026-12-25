@@ -474,3 +474,14 @@ footer details > summary { color: #e4f3f1; }
 .hub-card .hub-s{font-size:.88rem;color:#3d5f62;padding:0 12px 12px;line-height:1.4}
 .hub-card:hover,.hub-card:focus-visible{border-color:#0a7f8a;box-shadow:0 6px 18px rgba(8,106,120,.18)}
 @media (max-width:900px){.hub-cards{grid-template-columns:repeat(2,1fr)}.hub-card:first-child{grid-column:1/-1}.hub-card:first-child img{aspect-ratio:16/8}}
+
+/* "עוד במדריך": קבוצות מתקפלות לפי נושא */
+#more-guide .more-group{border-top:1px solid #d5e9e6;padding:2px 0}
+#more-guide .more-group:first-of-type{border-top:0}
+#more-guide .more-group summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:1.05rem;color:#0f3b3f;list-style:none}
+#more-guide .more-group summary::-webkit-details-marker{display:none}
+#more-guide .more-group summary::after{content:"";width:10px;height:10px;border-right:2px solid #0a7f8a;border-bottom:2px solid #0a7f8a;transform:rotate(45deg);margin:0 12px 4px 6px;transition:transform .2s}
+#more-guide .more-group[open] summary::after{transform:rotate(-135deg)}
+#more-guide .more-group .more-n{font-weight:500;color:#3d5f62;font-size:.92rem;margin-inline-start:6px;margin-inline-end:auto}
+#more-guide .more-group p{margin:4px 0 12px}
+@media (prefers-reduced-motion:reduce){#more-guide .more-group summary::after{transition:none}}
