@@ -2654,6 +2654,13 @@ linear-gradient(160deg, #087480, #065f6b);
 .route-card .rc-head .rc-remove { color: #e8f6f4; }
 .route-card .rc-head .rc-wa-alt { color: #fff; }
 .route-card .rc-head .rc-choice { border-color: #fff1cc; }
+.hub-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 22px}
+.hub-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d5e9e6;border-radius:16px;overflow:hidden;text-decoration:none;color:#0f3b3f;box-shadow:0 4px 14px rgba(8,106,120,.08)}
+.hub-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.hub-card .hub-t{font-weight:800;font-size:1.02rem;padding:10px 12px 2px}
+.hub-card .hub-s{font-size:.88rem;color:#3d5f62;padding:0 12px 12px;line-height:1.4}
+.hub-card:hover,.hub-card:focus-visible{border-color:#0a7f8a;box-shadow:0 6px 18px rgba(8,106,120,.18)}
+@media (max-width:900px){.hub-cards{grid-template-columns:repeat(2,1fr)}.hub-card:first-child{grid-column:1/-1}.hub-card:first-child img{aspect-ratio:16/8}}
 .info-weather { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(.71rem, 2.7vw, 1rem); }
 .info-weather th, .info-weather td { border: 1px solid #c7dfd8; padding: .45em; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .info-weather thead { background: #e6f4ed; color: #14352e; }
