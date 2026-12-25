@@ -4031,6 +4031,16 @@ udo: "udon-thani",
 ubo: "ubon-ratchathani",
 };
 const guideUrl = (id) => `/${GUIDE_SLUGS[id]}/`;
+// קישורים מכל מדריך יעד לכתבות הגג של האזור שלו (איים, צפון, סביבת בנגקוק)
+const GUIDE_HUBS = [
+[["hkt", "phi", "lan", "yao", "lip", "sam", "pha", "tao", "sme", "kol", "cha", "kud"], "/thailand-islands/", "האיים בתאילנד: איזה אי לבחור"],
+[["cmi", "cri", "pai", "skt"], "/northern-thailand/", "צפון תאילנד: יעדים ומסלול"],
+[["bkk", "ayu", "kan", "hua", "pty", "sme"], "/day-trips-from-bangkok/", "טיולי יום מבנגקוק ויעדים קרובים"],
+];
+const hubLinks = (id) => {
+const links = GUIDE_HUBS.filter(([ids]) => ids.includes(id)).map(([, href, text]) => `<a href="${href}">${text}</a>`);
+return links.length ? `<p class="g-more-links">${links.join(" · ")}</p>` : "";
+};
 function guideContent(id) {
 const d = byId[id];
 const g = GUIDES[id];
@@ -4081,7 +4091,8 @@ const sections = [
 "overview",
 "סקירה",
 g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
-`<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`,
+`<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
+hubLinks(id),
 ],
 ["when", `מתי לטוס ל${nm}`, bullets(g.when) + `<p class="g-more-links"><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p>`],
 ["getting", "איך מגיעים ואיך מתניידים", list(g.getting) + `<p class="g-more-links"><a href="/getting-around-thailand/">תחבורה בכל יעדי תאילנד</a> · <a href="/transfers/">מעברים בין היעדים</a></p>`],
@@ -4093,9 +4104,9 @@ areas
 : "",
 ],
 ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`)],
-["families", "למשפחות עם ילדים", list(g.families, photos.families)],
-["couples", "לזוגות", list(g.couples, photos.couples)],
-["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips)],
+["families", "למשפחות עם ילדים", list(g.families, photos.families) + ((g.families || []).length ? `<p class="g-more-links"><a href="/thailand-with-kids/">תאילנד עם ילדים: המדריך המלא</a></p>` : "")],
+["couples", "לזוגות", list(g.couples, photos.couples) + ((g.couples || []).length ? `<p class="g-more-links"><a href="/thailand-for-couples/">תאילנד לזוגות: המדריך המלא</a></p>` : "")],
+["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips) + (id === "bkk" ? `<p class="g-more-links"><a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק: כל הפרטים</a></p>` : "")],
 [
 "tickets",
 "אטרקציות בתשלום",
