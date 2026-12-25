@@ -536,3 +536,10 @@ table.vs-table.hub-table.days-table tr{grid-template-columns:1fr;padding:4px 0 1
 table.vs-table.hub-table.days-table td.t-n{grid-column:1;grid-row:2;justify-self:right;width:max-content}
 table.vs-table.hub-table.days-table td:not(.t-n){display:none}
 }
+/* סעיף מתקפל בטלפון: הכותרת בשורה אחת, התווית מתחתיה, והחץ בצד. כך תווית ארוכה לא נדחסת ולא עולה על החץ. */
+@media (max-width:560px){
+details.month-fold > summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+details.month-fold > summary h2{grid-column:1;grid-row:1}
+details.month-fold > summary .month-top{grid-column:1;grid-row:2}
+details.month-fold > summary::after{grid-column:2;grid-row:1 / span 2}
+}
