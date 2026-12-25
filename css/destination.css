@@ -310,3 +310,7 @@ body:has(.g-dock.is-hidden) .cookie-bar{bottom:12px}
   color: #fff;
   text-underline-offset: 3px;
 }
+/* עוד לפני שהסקריפט רץ, הפרקים המתקפלים במובייל כבר סגורים: כך התמונות שבתוכם לא נטענות מראש והעמוד לא קופץ. בלי JS הכול נשאר פתוח (noscript בראש העמוד). */
+@media (max-width:760px){
+  .g-fold:not(.is-ready)>.g-sec[id]:not(#overview):not(#more-guide)>:not(h2){display:none}
+}

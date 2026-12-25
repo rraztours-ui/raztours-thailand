@@ -197,6 +197,7 @@ ${head
   .replace("{{IMAGE}}", `${SITE}/${g.image}`)
   .replace("{{OGTITLE}}", attr(`מדריך ${g.name} | RAZ TOURS`))}
     <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(SITE, url, `מדריך ${g.name}`), faqLd])}</script>
+  <noscript><style>.g-fold > .g-sec > *{display:revert !important}</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>

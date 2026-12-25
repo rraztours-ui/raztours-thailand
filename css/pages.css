@@ -2248,6 +2248,9 @@ line-height: 24px;
 color: #fff;
 text-underline-offset: 3px;
 }
+@media (max-width:760px){
+.g-fold:not(.is-ready)>.g-sec[id]:not(#overview):not(#more-guide)>:not(h2){display:none}
+}
 :root {
 --sand: light-dark(#f2fafb, #0c2427);
 --card: light-dark(#ffffff, #123236);
