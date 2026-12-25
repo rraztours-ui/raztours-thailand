@@ -4,6 +4,7 @@ const PAGES = [
   ["thailand-first-time", "תאילנד בפעם הראשונה"],
   ["what-to-pack-for-thailand", "מה לארוז לתאילנד"],
   ["getting-around-thailand", "תחבורה בתאילנד"],
+  ["thailand-1-week", "תאילנד לשבוע"],
   ["thailand-10-days", "מסלול תאילנד ל־10 ימים"],
   ["bangkok-or-chiang-mai", "בנגקוק או צ׳יאנג מאי"],
   ["thailand-islands", "האיים בתאילנד: איזה אי לבחור"],

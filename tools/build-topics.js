@@ -990,5 +990,49 @@ ${norRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 <section class="g-sec" id="tips"><h2>טיפים לצפון</h2><ul>${[...(GUIDES.cmi.tips || []), (GUIDES.cri.tips || [])[1], (GUIDES.pai.tips || [])[0], (GUIDES.skt.tips || [])[0] && `בסוקוטאי ${GUIDES.skt.tips[0]}`].filter(Boolean).map((x) => `<li>${attr(x)}</li>`).join("")}</ul></section>`;
   const norToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים בצפון</a>${NOR_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a><a href="#tips">טיפים</a>`;
   urls.push(page(north, norBody, norToc));
+  // כתבה: תאילנד לשבוע (7 לילות). אותו מנגנון כמו מסלול 10 הימים.
+  const WK = 7;
+  const wkRoutes = [["bkk", "hkt"], ["bkk", "sam"], ["bkk", "cmi"], ["bkk", "hua"], ["bkk", "pty"], ["bkk", "cha"]]
+    .map((ids) => {
+      const r = D.routes.find(([x]) => x.join() === ids.join());
+      const st = r && allocate(ids, WK);
+      return r && st ? { ids, txt: r[1], st } : null;
+    })
+    .filter(Boolean);
+  const wk = {
+    slug: "thailand-1-week",
+    h1: "תאילנד לשבוע: מסלולים מומלצים",
+    title: "תאילנד לשבוע: מסלולים ל־7 לילות עם חלוקת לילות ומעברים | RAZ TOURS",
+    description: "שבוע בתאילנד: מסלולים ל־7 לילות שמשלבים את בנגקוק עם פוקט, קוסמוי, צ׳יאנג מאי, הואה הין, פטאיה או קו צ׳אנג. לכל מסלול חלוקת לילות, מעבר ועונה מתאימה.",
+    tagline: "מסלולים ל־7 לילות, עם חלוקת לילות, מעבר ועונה מתאימה",
+    image: "photos/destination-sam.jpg",
+  };
+  const wkBlocks = wkRoutes
+    .map((r, i) => {
+      const reg = byId[r.ids[1]].reg;
+      let night = 1;
+      const stops = r.st
+        .map((x, k) => {
+          const d = byId[x.id], g = GUIDES[x.id] || {};
+          const from = night, to = night + x.n - 1;
+          night += x.n;
+          const how = k === 0 ? "טיסה מישראל לבנגקוק" : conn(r.ids[k - 1], x.id) || d.acc;
+          const ideas = (i > 0 && k === 0 ? [] : g.itinerary || []).slice(0, Math.min(k === 0 ? 2 : 3, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
+          return `<div><h4>${attr(d.name)} · ${x.n} לילות (לילות ${from}–${to})</h4>${how ? `<p><b>איך מגיעים:</b> ${attr(how)}</p>` : ""}${ideas ? `<ul>${ideas}</ul>` : ""}<p><a href="/${GUIDE_SLUGS[x.id]}/">למדריך ${attr(d.name)}</a>${AREAS[x.id] ? ` · <a href="/where-to-stay/#${GUIDE_SLUGS[x.id]}">איפה לישון</a>` : ""}</p></div>`;
+        })
+        .join("");
+      return `<section class="g-sec" id="route-${i + 1}"><h2>מסלול ${i + 1}: ${attr(names(r.ids))}</h2>${picture(IMG[r.ids[1]], byId[r.ids[1]].name)}<p class="g-lead">${attr(r.txt)}</p><p><b>למי מתאים:</b> ${attr(byId[r.ids[1]].aud)}.</p><p><b>העונה המתאימה (${attr(D.regions[reg])}):</b> ${attr(S[reg][0])}. ${attr(S[reg][1].replace(" · ", ": "))}${/[.]$/.test(S[reg][1]) ? "" : "."}</p><div class="g-list">${stops}</div></section>`;
+    })
+    .join("");
+  const wkToc = `<a href="#short">בקצרה</a>` + wkRoutes.map((r, i) => `<a href="#route-${i + 1}">${attr(short(r.ids[1]))}</a>`).join("");
+  const wkBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בשבוע בתאילנד מספיקים שני יעדים: בנגקוק ועוד יעד אחד. כל מעבר נוסף לוקח חלק מיום, ובשבוע זה מורגש.</li>
+<li>כל המסלולים כאן הם ל־${WK} לילות ומתחילים בבנגקוק. חלוקת הלילות היא המלצה, ואפשר לשנות אותה.</li>
+<li>את היעד השני בוחרים לפי העונה: חוף אנדמן (פוקט) בעיקר בחורף, איי המפרץ (קוסמוי) גם בקיץ.</li>
+<li>רוצים לחסוך טיסת פנים? הואה הין ופטאיה נמצאות בנסיעה מבנגקוק.</li>
+<li>יש לכם יותר זמן? ראו <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>.</li>
+</ul><div class="g-list">${wkRoutes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${r.st.map((x) => `${attr(short(x.id))} ${x.n} לילות`).join(", ")}. ${attr(r.txt)}</p></div>`).join("")}</div><p>רוצים מסלול שמותאם לתאריכים ולהרכב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${wkBlocks}`;
+  urls.push(page(wk, wkBody, wkToc));
   return urls;
 };
