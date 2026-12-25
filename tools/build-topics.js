@@ -1502,5 +1502,41 @@ ${SHP_IDS.map((id, i) => { const d = byId[id], slug = GUIDE_SLUGS[id]; return `<
   const shpToc = `<a href="#short">בקצרה</a>${SHP_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a>`;
   shp.list = SHP_IDS;
   urls.push(page(shp, shpBody, shpToc));
+  // כתבה: אוכל בתאילנד. נבנית מפרק המסעדות (food) של כל מדריך יעד, כך שהיא מתעדכנת איתם.
+  const fod = {
+    slug: "food-in-thailand",
+    h1: "אוכל בתאילנד: מה אוכלים ואיפה, בכל יעד",
+    title: "אוכל בתאילנד: מנות, אוכל רחוב ומסעדות בכל יעד | RAZ TOURS",
+    description: "מה אוכלים בתאילנד: פאד תאי, טום יאם וקאו סוי, אוכל רחוב ושווקי לילה, מסעדות מוכרות בבנגקוק, בצ׳יאנג מאי, בפוקט ובאיים, ואיפה אוכלים כשר.",
+    tagline: "מנות, אוכל רחוב ומסעדות, לפי יעד",
+    image: "photos/cmi.jpg",
+    plan: "רוצים מסלול שבנוי גם סביב האוכל? נבנה לכם אותו.",
+  };
+  const FOD_FIRST = ["bkk", "cmi", "hkt", "sam", "kbi", "pty", "hua", "pha", "cri"];
+  const FOD_IDS = FOD_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !FOD_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].food || []).length);
+  const fodBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>האוכל הוא חלק גדול מהחוויה בתאילנד: אוכל רחוב, שווקי לילה, מסעדות דגים על החוף ומתחמי אוכל ממוזגים בקניונים.</li>
+<li>המנות שכדאי להכיר: פאד תאי, טום יאם ואורז עם מנגו. בצפון אוכלים קאו סוי, ובצפון־מזרח סום טאם, לארב ואורז דביק.</li>
+<li>באוכל רחוב בוחרים דוכנים עמוסים, עם תחלופה גבוהה ואוכל שמבושל מולכם.</li>
+<li>המסעדות שבכתבה אינן כשרות. מסעדות כשרות ובתי חב״ד: <a href="/kosher/">כשר ובתי חב״ד</a> ו<a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</li>
+</ul></section>
+<section class="g-sec" id="dishes"><h2>מנות לפי אזור</h2><div class="g-list">
+<div><h3>בכל תאילנד</h3><p>פאד תאי, טום יאם, אורז עם מנגו ומיץ פירות טרי מהדוכן. בחופים ובאיים: דגים ומאכלי ים טריים, שבוחרים מהתצוגה.</p></div>
+<div><h3>הצפון</h3><p>קאו סוי, מרק קארי עם אטריות, הוא המנה של <a href="/chiang-mai/#food">צ׳יאנג מאי</a> ושל <a href="/chiang-rai/#food">צ׳יאנג ראי</a>. ב<a href="/sukhothai/#food">סוקוטאי</a> אוכלים נודלס סוקוטאי, מרק אטריות עם שעועית ירוקה ובוטנים.</p></div>
+<div><h3>הצפון־מזרח (איסאן)</h3><p>סום טאם, לארב, עוף בגריל ואורז דביק. האוכל חריף, ואפשר לבקש פחות. טועמים ב<a href="/udon-thani/#food">אודון תאני</a> וב<a href="/ubon-ratchathani/#food">אובון רצ׳תאני</a>.</p></div>
+<div><h3>סביב בנגקוק</h3><p>ב<a href="/ayutthaya/#food">איותאיה</a> טועמים רוטי סאי מאי, ממתק של חוטי סוכר בתוך בצק דק. ב<a href="/hua-hin/#food">הואה הין</a> וב<a href="/pattaya/#food">פטאיה</a> הולכים על דגים ומאכלי ים.</p></div>
+</div></section>
+${FOD_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>אוכל ב${attr(short(id))}</h2><span class="month-top">${attr(D.regions[byId[id].reg] || "")}</span></summary><ul>${GUIDES[id].food.map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/#food">עוד על מסעדות במדריך ${attr(short(id))}</a>${GUIDES[id].kosher ? ` · <a href="/${slug}/#kosher">כשר ב${attr(short(id))}</a>` : ""}</p></details>`; }).join("")}
+<section class="g-sec" id="tips"><h2>טיפים לאוכל בתאילנד</h2><ul>
+<li>בדוכני רחוב בוחרים מקום עמוס, שבו האוכל מבושל מולכם.</li>
+<li>מתחמי האוכל בקניונים נקיים וממוזגים, ונוחים במיוחד למשפחות.</li>
+<li>האוכל התאילנדי חריף. אפשר לבקש מנה פחות חריפה.</li>
+<li>למסעדות קטנות ומבוקשות כדאי להזמין מקום מראש.</li>
+<li>שווקי הלילה הם מקום טוב לטעום הרבה מנות קטנות. ראו <a href="/shopping-in-thailand/">שופינג בתאילנד: שווקים וקניונים</a>.</li>
+<li>שומרים כשרות? כל המסעדות הכשרות ובתי חב״ד נמצאים בעמוד <a href="/kosher/">כשר ובתי חב״ד</a>.</li>
+</ul></section>`;
+  const fodToc = `<a href="#short">בקצרה</a><a href="#dishes">מנות לפי אזור</a>${FOD_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a>`;
+  fod.list = FOD_IDS;
+  urls.push(page(fod, fodBody, fodToc));
   return urls;
 };
