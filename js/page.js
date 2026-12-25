@@ -75,3 +75,31 @@ if (window.matchMedia("(max-width: 700px)").matches) {
     p.after(b);
   });
 }
+
+// כפתור "חזרה למעלה" בעמודים ארוכים: מופיע אחרי גלילה של כשני מסכים, מעל פס הכפתורים התחתון
+if (document.documentElement.scrollHeight > innerHeight * 3) {
+  const top = document.createElement("button");
+  top.type = "button";
+  top.className = "to-top";
+  top.hidden = true;
+  top.setAttribute("aria-label", "חזרה לראש העמוד");
+  top.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  top.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    (document.querySelector(".skip-link") || document.body).focus?.();
+  });
+  document.body.append(top);
+  let ticking = false;
+  addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        top.hidden = scrollY < innerHeight * 2;
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+}
