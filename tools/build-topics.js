@@ -1163,5 +1163,38 @@ ${DT_STAY.map((id) => dtCard(id, `${byId[id].lo}–${byId[id].hi} לילות`)).
 </ul></section>`;
   const dtToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים הקרובים</a>${DT_DAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#markets">השווקים</a><a href="#beach">חוף קרוב</a>${DT_STAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">תכנון</a>`;
   urls.push(page(dayTrips, dtBody, dtToc));
+  // כתבה: חוף אנדמן. נבנית מנתוני היעדים והמדריכים של פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק, קאו סוק, קו יאו נוי וקו ליפה.
+  const andm = {
+    slug: "andaman-coast",
+    h1: "חוף אנדמן: יעדים, מסלול ומתי לנסוע",
+    title: "חוף אנדמן בתאילנד: פוקט, קראבי, קו פי פי, קו לנטה וקאו לאק – מסלול, עונה ומעברים | RAZ TOURS",
+    description: "מדריך לחוף אנדמן בדרום תאילנד: פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק, קאו סוק, קו יאו נוי וקו ליפה. מה יש בכל יעד, כמה לילות, מתי העונה ואיך עוברים ביניהם.",
+    tagline: "פוקט, קראבי, קו פי פי, קו לנטה ועוד: מה יש בכל יעד ואיך משלבים",
+    image: "photos/destination-lan.jpg",
+    plan: "רוצים מסלול בחוף אנדמן? נבנה לכם אותו.",
+  };
+  const AND_IDS = ["hkt", "kbi", "phi", "lan", "lak", "sok", "yao", "lip"].filter((id) => byId[id] && GUIDE_SLUGS[id] && GUIDES[id]);
+  const andHow = (id) => D.conn[id] || ({ phi: "מעבורת או סירה מפוקט או מקראבי", lan: "נסיעה מנמל התעופה של קראבי, כולל מעבר קצר לאי", lak: "טיסה לפוקט והסעה צפונה, כשעה עד שעה וחצי", sok: conn("bkk", "sok") })[id] || byId[id].acc;
+  const andTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th><th scope="col">איך מגיעים</th></tr></thead><tbody>${AND_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="כמה לילות">${byId[id].lo}–${byId[id].hi} לילות</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td><td data-label="איך מגיעים">${attr(andHow(id))}</td></tr>`).join("")}</tbody></table>`;
+  const andRoutes = [["bkk", "hkt"], ["bkk", "hkt", "kbi"], ["bkk", "kbi", "lan"], ["bkk", "hkt", "phi", "kbi"]].map((ids) => D.routes.find(([x]) => x.join() === ids.join())).filter(Boolean);
+  const andLegs = [["hkt", "kbi"], ["hkt", "phi"], ["phi", "kbi"], ["kbi", "lan"], ["hkt", "lak"], ["lak", "sok"], ["hkt", "yao"], ["kbi", "yao"], ["lan", "lip"]].filter(([a, b]) => byId[a] && byId[b] && conn(a, b));
+  const andBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>חוף אנדמן הוא הצד המערבי של דרום תאילנד: צוקי גיר, מים צלולים ואיים שעוברים ביניהם בסירה.</li>
+<li>העונה המומלצת: ${attr(S.and[0])}. ${attr(S.and[1].replace(" · ", ": "))}.</li>
+<li>שני שערי הכניסה הם פוקט וקראבי, ולשניהם יש טיסות פנים מבנגקוק. לפוקט יש גם טיסות ישירות מישראל.</li>
+<li>בוחרים שניים או שלושה יעדים קרובים, ועוברים ביניהם בסירה או בכביש. ראו <a href="#moves">מעברים</a>.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>היעדים בחוף אנדמן: לילות, קהל והגעה</h2>${andTable}</section>
+${AND_IDS.map((id) => { const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה רואים</h3><div class="g-list">${(g.mustSee || []).slice(0, 4).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; }).join("")}
+<section class="g-sec" id="moves"><h2>מעברים בין היעדים בחוף אנדמן</h2><ul>
+${andLegs.map(([a, b]) => `<li><b>${attr(short(a))} ← ${attr(short(b))}:</b> ${attr(conn(a, b))}</li>`).join("\n")}
+<li>כל המעברים: <a href="/transfers/">מעברים בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="combine"><h2>מסלולים בחוף אנדמן</h2><div class="g-list">
+${andRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}
+</div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>. מתלבטים בין יעדים? ראו <a href="/krabi-or-phuket/">קראבי או פוקט</a>, <a href="/koh-phi-phi-or-krabi/">קו פי פי או קראבי</a>, <a href="/koh-lanta-or-koh-phi-phi/">קו לנטה או קו פי פי</a>, <a href="/khao-lak-or-phuket/">קאו לאק או פוקט</a> ו<a href="/koh-lipe-or-koh-lanta/">קו ליפה או קו לנטה</a>.</p></section>
+<section class="g-sec" id="summer"><h2>ומה בקיץ?</h2><p class="g-lead">${attr(S.and[1].replace(" · ", ": "))}. בקיץ מתאימים יותר איי המפרץ: ${attr(S.gulf[0])}.</p><p><a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a> · <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
+  const andToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${AND_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">מסלולים</a><a href="#summer">ומה בקיץ?</a>`;
+  urls.push(page(andm, andBody, andToc));
   return urls;
 };

@@ -8,6 +8,7 @@ const PAGES = [
   ["thailand-10-days", "מסלול תאילנד ל־10 ימים"],
   ["bangkok-or-chiang-mai", "בנגקוק או צ׳יאנג מאי"],
   ["thailand-islands", "האיים בתאילנד: איזה אי לבחור"],
+  ["andaman-coast", "חוף אנדמן: יעדים ומסלול"],
   ["northern-thailand", "צפון תאילנד"],
   ["day-trips-from-bangkok", "טיולי יום מבנגקוק"],
   ["money-in-thailand", "כסף בתאילנד"],
