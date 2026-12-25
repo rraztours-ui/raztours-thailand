@@ -6,6 +6,7 @@ const PAGES = [
   ["getting-around-thailand", "תחבורה בתאילנד"],
   ["thailand-10-days", "מסלול תאילנד ל־10 ימים"],
   ["bangkok-or-chiang-mai", "בנגקוק או צ׳יאנג מאי"],
+  ["thailand-islands", "האיים בתאילנד: איזה אי לבחור"],
   ["money-in-thailand", "כסף בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
   ["pattaya-or-hua-hin", "פטאיה או הואה הין"],

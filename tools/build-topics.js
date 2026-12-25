@@ -909,5 +909,52 @@ ${tenBlocks}`;
 </ul></section>
 <section class="g-sec" id="cash"><h2>מזומן בנחיתה</h2><p>רשויות ההגירה רשאיות לבקש להציג 20,000 באט לאדם או 40,000 באט למשפחה, או סכום שווה ערך במטבע זר. הבדיקה אקראית, אבל כדאי שהסכום יהיה איתכם בזמן הנחיתה. הפרטים ב<a href="/entry/">עמוד הכניסה לתאילנד</a>.</p><p>עוד לפני הטיסה: <a href="/what-to-pack-for-thailand/">מה לארוז לתאילנד</a> · <a href="/thailand-trip-cost/">ממה מורכב המחיר של טיול לתאילנד</a>.</p></section>`;
   urls.push(page(money, moBody, moToc));
+  // כתבה: האיים בתאילנד. נבנית כולה מנתוני היעדים (תקציר, למי מתאים, לילות, עונה והגעה), כך שהיא מתעדכנת איתם.
+  const isl = {
+    slug: "thailand-islands",
+    h1: "האיים בתאילנד: איזה אי לבחור",
+    title: "האיים בתאילנד: איזה אי לבחור, מתי העונה ואיך מגיעים | RAZ TOURS",
+    description: "כל האיים בתאילנד במקום אחד: פוקט, קוסמוי, קופנגן, קו טאו, קו פי פי, קו לנטה, קו ליפה, קו צ׳אנג, קו קוד וקו סמט. למי כל אי מתאים, מתי העונה, כמה לילות ואיך מגיעים.",
+    tagline: "למי כל אי מתאים, מתי העונה ואיך מגיעים",
+    image: "photos/hero-krabi.jpg",
+    plan: "מתלבטים בין האיים? נבנה לכם מסלול שמתאים לעונה.",
+  };
+  const ISL_GROUPS = [
+    ["and", "andaman", "איי חוף אנדמן", ["hkt", "phi", "lan", "yao", "lip"]],
+    ["gulf", "gulf", "איי המפרץ", ["sam", "pha", "tao"]],
+    ["east", "east", "איי המזרח, קרוב לבנגקוק", ["sme", "kol", "cha", "kud"]],
+  ].map(([reg, anchor, title, ids]) => [reg, anchor, title, ids.filter((id) => byId[id] && GUIDE_SLUGS[id])]);
+  const islIds = ISL_GROUPS.flatMap((g) => g[3]);
+  const short = (id) => byId[id].name.split(" · ")[0];
+  const islHow = (id) => D.conn[id] || byId[id].acc || "";
+  const islNights = (d) => (d.hi ? `${d.lo}–${d.hi} לילות` : "טיול יום מפטאיה");
+  const islLinks = (ids) => ids.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join(", ");
+  const pick = (fn) => islIds.filter((id) => fn(byId[id]));
+  const islFor = [
+    ["למשפחות עם ילדים", pick((d) => /משפחות עם ילדים(?! גדולים)/.test(d.aud))],
+    ["לזוגות ולמי שמחפש שקט", pick((d) => (d.tags || []).includes("שקט"))],
+    ["לחיי לילה ולצעירים", pick((d) => (d.tags || []).includes("חיי לילה"))],
+    ["לקיץ ולחופש הגדול", ISL_GROUPS[1][3]],
+    ["לחורף ולחנוכה", ISL_GROUPS[0][3]],
+    ["לכמה ימי חוף קרוב לבנגקוק", pick((d) => (d.tags || []).includes("קרוב לבנגקוק")).concat(byId.kol ? ["kol"] : []).filter((v, i, a) => a.indexOf(v) === i)],
+  ].filter(([, ids]) => ids.length);
+  const islTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">אי</th><th scope="col">העונה המומלצת</th><th scope="col">כמה לילות</th><th scope="col">איך מגיעים</th></tr></thead><tbody>${islIds.map((id) => { const d = byId[id]; return `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="העונה המומלצת">${attr(S[d.reg][0].split(". ")[0])}</td><td data-label="כמה לילות">${attr(islNights(d))}</td><td data-label="איך מגיעים">${attr(islHow(id) || "—")}</td></tr>`; }).join("")}</tbody></table>`;
+  const islBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>האיים בתאילנד מתחלקים לשלושה אזורים: חוף אנדמן במערב, איי המפרץ, ואיי המזרח שקרובים לבנגקוק.</li>
+<li>קודם בוחרים צד לפי העונה, ורק אחר כך אי. בחוף אנדמן העונה המומלצת היא ${attr(S.and[0])}. באיי המפרץ: ${attr(S.gulf[0])}.</li>
+<li>עדיף שניים או שלושה איים באותו צד מאשר לקפוץ בין הצדדים: כל מעבר לוקח חלק מהיום.</li>
+<li>לא בטוחים? <a href="/#quiz">ענו על כמה שאלות וקבלו מסלול אישי</a>.</li>
+</ul></section>
+<section class="g-sec" id="who"><h2>איזה אי מתאים למי</h2><div class="g-list">${islFor.map(([t, ids]) => `<div><h3>${t}</h3><p>${islLinks(ids)}</p></div>`).join("")}</div></section>
+<section class="g-sec" id="compare"><h2>טבלת האיים: עונה, לילות והגעה</h2>${islTable}</section>
+${ISL_GROUPS.map(([reg, anchor, title, ids]) => `<section class="g-sec" id="${anchor}"><h2>${title}</h2><p class="g-lead">העונה המומלצת: ${attr(S[reg][0])}. ${attr(S[reg][1].replace(" · ", ": "))}${/[.!]$/.test(S[reg][1]) ? "" : "."}</p></section>${ids.map((id) => { const d = byId[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><ul><li><b>מתאים ל:</b> ${attr(d.aud)}</li><li><b>כמה לילות:</b> ${attr(islNights(d))}</li>${islHow(id) ? `<li><b>איך מגיעים:</b> ${attr(islHow(id))}</li>` : ""}${(d.hl || []).length ? `<li><b>מה רואים:</b> ${attr(d.hl.slice(0, 4).join(", "))}</li>` : ""}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; }).join("")}`).join("")}
+<section class="g-sec" id="combine"><h2>איך משלבים בין איים</h2><ul>
+<li>בחוף אנדמן: ${[["hkt", "phi"], ["phi", "lan"], ["hkt", "yao"], ["lan", "lip"]].filter(([a, b]) => conn(a, b)).map(([a, b]) => `${attr(short(a))} ← ${attr(short(b))}: ${attr(conn(a, b))}`).join("; ")}.</li>
+<li>באיי המפרץ: ${[["sam", "pha"], ["pha", "tao"]].filter(([a, b]) => conn(a, b)).map(([a, b]) => `${attr(short(a))} ← ${attr(short(b))}: ${attr(conn(a, b))}`).join("; ")}.</li>
+<li>במזרח: ${[["pty", "sme"], ["cha", "kud"]].filter(([a, b]) => conn(a, b)).map(([a, b]) => `${attr(short(a))} ← ${attr(short(b))}: ${attr(conn(a, b))}`).join("; ")}.</li>
+<li>כל המעברים בין היעדים: <a href="/transfers/">מעברים בתאילנד</a>. מתלבטים בין שני איים? ראו <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a>, <a href="/koh-phangan-or-koh-samui/">קופנגן או קוסמוי</a>, <a href="/koh-lanta-or-koh-phi-phi/">קו לנטה או קו פי פי</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>.</li>
+</ul></section>`;
+  const islToc = `<a href="#short">בקצרה</a><a href="#who">איזה אי למי</a><a href="#compare">טבלת האיים</a>${ISL_GROUPS.map(([, a, t]) => `<a href="#${a}">${t}</a>`).join("")}<a href="#combine">שילוב בין איים</a>`;
+  urls.push(page(isl, islBody, islToc));
   return urls;
 };
