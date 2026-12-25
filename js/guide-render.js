@@ -83,6 +83,7 @@ const GUIDE_THEMES = [
   ["snorkeling-and-diving-in-thailand", "שנורקלינג ב", ["koh-tao", "koh-lipe", "koh-phi-phi", "koh-lanta", "phuket", "khao-lak", "krabi", "koh-samui", "koh-phangan", "koh-chang", "koh-larn", "koh-samet", "koh-kood"]],
   ["beaches-in-thailand", "החופים ב", ["phuket", "koh-phi-phi", "krabi", "koh-lipe", "koh-lanta", "koh-samui", "koh-phangan", "koh-tao", "koh-chang", "koh-kood", "koh-samet", "koh-larn", "koh-yao-noi"]],
   ["markets-in-thailand", "שווקים ב", ["bangkok", "chiang-mai", "hua-hin", "phuket", "krabi", "pattaya", "chiang-rai", "koh-phangan", "udon-thani", "ayutthaya", "khao-lak", "koh-lipe"]],
+  ["sunsets-and-viewpoints-in-thailand", "שקיעות ותצפיות ב", ["phuket", "koh-phi-phi", "koh-tao", "koh-phangan", "pai", "koh-lipe", "pattaya", "koh-samui", "krabi", "koh-lanta", "koh-chang", "kanchanaburi", "ubon-ratchathani", "udon-thani", "ayutthaya", "khao-lak", "koh-samet", "koh-kood", "sukhothai"]],
   ["nightlife-in-thailand", "חיי לילה ב", ["bangkok", "phuket", "koh-phangan", "pattaya", "koh-samui", "koh-phi-phi", "koh-tao", "chiang-mai", "krabi", "koh-chang", "chiang-rai", "hua-hin", "pai", "ubon-ratchathani", "khao-lak", "koh-samet", "koh-lipe"]],
 ];
 const themeLinks = (id, nm) => {
