@@ -63,8 +63,9 @@ const PAGES = [
 const MORE_HUBS = ["thailand-islands", "andaman-coast", "gulf-islands", "northern-thailand", "eastern-thailand", "day-trips-from-bangkok"];
 const MORE_PLAN = ["thailand-first-time", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "thailand-3-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost", "how-many-days-in-thailand"];
 const MORE_WHEN = ["best-time-to-visit-thailand", "thailand-passover", "thailand-summer-vacation", "thailand-sukkot", "thailand-hanukkah"];
-const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : 4);
-const MORE_TITLES = ["מדריכי אזור", "מתכננים טיול", "איזה יעד לבחור", "מתי לטוס וחגים", "מידע מעשי"];
+const MORE_DO = ["things-to-do-in-thailand", "day-trips-in-thailand", "food-in-thailand", "shopping-in-thailand", "thailand-travel-tips", "thailand-customs-and-etiquette"];
+const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : MORE_DO.includes(slug) ? 5 : 4);
+const MORE_TITLES = ["מדריכי אזור", "מתכננים טיול", "איזה יעד לבחור", "מתי לטוס וחגים", "מידע מעשי", "מה עושים בתאילנד"];
 const related = (current) =>
   `<section class="g-sec" id="more-guide"><h2>עוד במדריך תאילנד</h2>${MORE_TITLES.map((title, g) => {
     const links = PAGES.filter(([s]) => s !== current && moreGroup(s) === g);

@@ -1838,24 +1838,24 @@ ${TPS_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
     image: "photos/destination-lip.jpg",
     plan: "לא מצאתם תשובה? דברו איתנו ונבנה לכם מסלול.",
   };
-  const FQ_IDS = ["faq-areas", "faq-plan", "faq-choose", "faq-when", "faq-practical"];
+  const FQ_IDS = ["faq-areas", "faq-plan", "faq-choose", "faq-when", "faq-practical", "faq-do"];
   const fqGroups = MORE_TITLES.map((title, g) => [title, PAGES.filter(([sl]) => moreGroup(sl) === g && sl !== "thailand-faq" && (FAQ[sl] || []).length)]).map(([title, pgs], g) => [title, pgs, pgs.reduce((x, [sl]) => x + FAQ[sl].length, 0), FQ_IDS[g]]).filter(([, pgs]) => pgs.length);
-  const fqOrder = [1, 3, 4, 2, 0].map((g) => fqGroups.find(([, , , id]) => id === FQ_IDS[g])).filter(Boolean);
+  const fqOrder = [1, 3, 4, 5, 2, 0].map((g) => fqGroups.find(([, , , id]) => id === FQ_IDS[g])).filter(Boolean);
   // שאלות שמוצגות בכתבות דרך faqSchema (אטרקציות, טיסות, טיולי יום, חודשים) נאספות ב-page() לתוך EXTRA_FAQ.
   const fqExtra = EXTRA_FAQ.filter(([sl]) => !sl.startsWith("thailand-in-") && sl !== "thailand-first-time");
   const fqMonths = EXTRA_FAQ.filter(([sl]) => sl.startsWith("thailand-in-"));
-  const fqPractical = fqOrder.find(([, , , id]) => id === "faq-practical");
-  const fqExtraHtml = fqExtra.map(([sl, nm, qa]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${qa.map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("");
+  const fqExtraOf = (gid) => fqExtra.filter(([sl]) => FQ_IDS[moreGroup(sl)] === gid);
+  const fqExtraHtml = (gid) => fqExtraOf(gid).map(([sl, nm, qa]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${qa.map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("");
   const fqMonthsCnt = fqMonths.reduce((x, [, , qa]) => x + qa.length, 0);
   const fqMonthsHtml = fqMonths.length ? `<details class="g-sec month-fold stay-fold" id="faq-months"><summary><h2>תאילנד לפי חודש</h2><span class="month-top">${fqMonthsCnt} שאלות</span></summary>${fqMonths.map(([sl, nm, qa]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${qa.map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("")}</details>` : "";
-  if (fqPractical) fqPractical[2] += fqExtra.reduce((x, [, , qa]) => x + qa.length, 0);
+  fqOrder.forEach((g) => { g[2] += fqExtraOf(g[3]).reduce((x, [, , qa]) => x + qa.length, 0); });
   const fqTotal = fqOrder.reduce((x, [, , c]) => x + c, 0) + fqMonthsCnt;
   const fqBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>בעמוד ${fqTotal} שאלות ותשובות מכל הכתבות במדריך, מחולקות לפי נושא.</li>
 <li>בוחרים נושא, לוחצים ורואים את התשובות. מתחת לכל קבוצת שאלות יש קישור לכתבה המלאה.</li>
 <li>לא מצאתם תשובה? התקשרו: <a class="nw" href="tel:+972505192599">050-519-2599</a>, או <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a>.</li>
 </ul></section>
-${fqOrder.map(([title, pgs, cnt, id], i) => `<details class="g-sec month-fold stay-fold" id="${id}"${i === 0 ? " open" : ""}><summary><h2>${title}</h2><span class="month-top">${cnt} שאלות</span></summary>${pgs.map(([sl, nm]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${FAQ[sl].map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("")}${id === "faq-practical" ? fqExtraHtml : ""}</details>`).join("")}${fqMonthsHtml}`;
+${fqOrder.map(([title, pgs, cnt, id], i) => `<details class="g-sec month-fold stay-fold" id="${id}"${i === 0 ? " open" : ""}><summary><h2>${title}</h2><span class="month-top">${cnt} שאלות</span></summary>${pgs.map(([sl, nm]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${FAQ[sl].map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("")}${fqExtraHtml(id)}</details>`).join("")}${fqMonthsHtml}`;
   const fqToc = `<a href="#short">בקצרה</a>${fqOrder.map(([title, , , id]) => `<a href="#${id}">${title}</a>`).join("")}${fqMonths.length ? `<a href="#faq-months">לפי חודש</a>` : ""}`;
   urls.push(page(fq, fqBody, fqToc));
   return urls;
