@@ -48,6 +48,18 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const faq = FAQ[t.slug];
+    // t.fold = { ids, open: [ids] }: סעיפי היעדים בכתבה הופכים למתקפלים (נוח במובייל), והפתוחים הם אלה שב-open.
+    if (t.fold) {
+      t.fold.ids.forEach((id) => {
+        const fs = GUIDE_SLUGS[id], fd = byId[id];
+        const head = `<section class="g-sec" id="${fs}"><h2>`;
+        const a = body.indexOf(head);
+        if (a < 0) return;
+        const hEnd = body.indexOf("</h2>", a), b = body.indexOf("</section>", a);
+        const top = fd.hi ? `${fd.lo}–${fd.hi} לילות` : "טיול יום";
+        body = body.slice(0, a) + `<details class="g-sec month-fold stay-fold" id="${fs}"${(t.fold.open || []).includes(id) ? " open" : ""}><summary><h2>` + body.slice(a + head.length, hEnd) + `</h2><span class="month-top">${top}</span></summary>` + body.slice(hEnd + 5, b) + "</details>" + body.slice(b + 10);
+      });
+    }
     if (faq) {
       body += `<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${faq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
       if (toc) toc += `<a href="#faq">שאלות נפוצות</a>`;
@@ -1088,6 +1100,7 @@ ${ISL_GROUPS.map(([reg, anchor, title, ids]) => `<section class="g-sec" id="${an
 </ul></section>`;
   const islToc = `<a href="#short">בקצרה</a><a href="#who">איזה אי למי</a><a href="#compare">טבלת האיים</a>${ISL_GROUPS.map(([, a, t]) => `<a href="#${a}">${t}</a>`).join("")}<a href="#combine">שילוב בין איים</a>`;
     isl.list = islIds;
+  isl.fold = { ids: islIds, open: ["hkt", "sam", "sme"] };
   urls.push(page(isl, islBody, islToc));
   // כתבה: צפון תאילנד. נבנית מנתוני היעדים והמדריכים של צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי.
   const north = {
@@ -1123,6 +1136,7 @@ ${norRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 <section class="g-sec" id="tips"><h2>טיפים לצפון</h2><ul>${[...(GUIDES.cmi.tips || []), (GUIDES.cri.tips || [])[1], (GUIDES.pai.tips || [])[0], (GUIDES.skt.tips || [])[0] && `בסוקוטאי ${GUIDES.skt.tips[0]}`].filter(Boolean).map((x) => `<li>${attr(x)}</li>`).join("")}</ul></section>`;
   const norToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים בצפון</a>${NOR_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a><a href="#tips">טיפים</a>`;
     north.list = NOR_IDS;
+  north.fold = { ids: NOR_IDS, open: ["cmi"] };
   urls.push(page(north, norBody, norToc));
   // כתבה: תאילנד לשבוע (7 לילות). אותו מנגנון כמו מסלול 10 הימים.
   const WK = 7;
@@ -1236,6 +1250,7 @@ ${DT_STAY.map((id) => dtCard(id, `${byId[id].lo}–${byId[id].hi} לילות`)).
 </ul></section>`;
   const dtToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים הקרובים</a>${DT_DAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#markets">השווקים</a><a href="#beach">חוף קרוב</a>${DT_STAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">תכנון</a>`;
     dayTrips.list = [...DT_DAY, ...DT_STAY];
+  dayTrips.fold = { ids: [...DT_DAY, ...DT_STAY], open: ["ayu"] };
   urls.push(page(dayTrips, dtBody, dtToc));
   // כתבה: חוף אנדמן. נבנית מנתוני היעדים והמדריכים של פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק, קאו סוק, קו יאו נוי וקו ליפה.
   const andm = {
@@ -1270,6 +1285,7 @@ ${andRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 <section class="g-sec" id="summer"><h2>ומה בקיץ?</h2><p class="g-lead">${attr(S.and[1].replace(" · ", ": "))}. בקיץ מתאימים יותר איי המפרץ: ${attr(S.gulf[0])}.</p><p><a href="/gulf-islands/">איי המפרץ: קוסמוי, קופנגן וקו טאו</a> · <a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a> · <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const andToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${AND_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">מסלולים</a><a href="#summer">ומה בקיץ?</a>`;
     andm.list = AND_IDS;
+  andm.fold = { ids: AND_IDS, open: ["hkt"] };
   urls.push(page(andm, andBody, andToc));
   // כתבה: איי המפרץ. נבנית מנתוני היעדים והמדריכים של קוסמוי, קופנגן וקו טאו.
   const gulf = {
@@ -1307,6 +1323,7 @@ ${gulfRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 <section class="g-sec" id="winter"><h2>ומה בחורף?</h2><p class="g-lead">${attr(S.gulf[1])} בתקופה הזו מתאים יותר חוף אנדמן: ${attr(S.and[0])}.</p><p><a href="/andaman-coast/">חוף אנדמן: יעדים ומסלול</a> · <a href="/thailand-summer-vacation/">תאילנד בחופש הגדול</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const gulfToc = `<a href="#short">בקצרה</a><a href="#compare">שלושת האיים</a>${GULF_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">הגעה ומעבורות</a><a href="#combine">מסלולים</a><a href="#winter">ומה בחורף?</a>`;
     gulf.list = GULF_IDS;
+  gulf.fold = { ids: GULF_IDS, open: ["sam"] };
   urls.push(page(gulf, gulfBody, gulfToc));
   // כתבה: החוף המזרחי. נבנית מנתוני היעדים והמדריכים של פטאיה, קו לאן, קו סמט, קו צ׳אנג וקו קוד.
   const east = {
@@ -1342,6 +1359,7 @@ ${eastRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 </div><p>חלוקת לילות: <a href="/thailand-1-week/">תאילנד לשבוע</a>. מתלבטים? ראו <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>. עוד יעדים קרובים לבנגקוק: <a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק</a>.</p></section>`;
   const eastToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${EAST_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a>`;
     east.list = EAST_IDS;
+  east.fold = { ids: EAST_IDS, open: ["pty"] };
   urls.push(page(east, eastBody, eastToc));
   // כתבה: תאילנד ל־3 שבועות (20 לילות). משלבת צפון ואיים. חלוקת הלילות באותו מנגנון (allocate) לפי הטווח המומלץ לכל יעד.
   const W3 = 20;
