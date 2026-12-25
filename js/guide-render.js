@@ -35,6 +35,7 @@ const GUIDE_HUBS = [
   [["hkt", "kbi", "phi", "lan", "lak", "sok", "yao", "lip"], "/andaman-coast/", "חוף אנדמן: יעדים ומסלול"],
   [["sam", "pha", "tao"], "/gulf-islands/", "איי המפרץ: קוסמוי, קופנגן וקו טאו"],
   [["cmi", "cri", "pai", "skt"], "/northern-thailand/", "צפון תאילנד: יעדים ומסלול"],
+  [["pty", "kol", "sme", "cha", "kud"], "/eastern-thailand/", "החוף המזרחי: פטאיה, קו סמט, קו צ׳אנג וקו קוד"],
   [["bkk", "ayu", "kan", "hua", "pty", "sme"], "/day-trips-from-bangkok/", "טיולי יום מבנגקוק ויעדים קרובים"],
 ];
 const hubLinks = (id) => {

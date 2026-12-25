@@ -1232,5 +1232,39 @@ ${gulfRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 <section class="g-sec" id="winter"><h2>ומה בחורף?</h2><p class="g-lead">${attr(S.gulf[1])} בתקופה הזו מתאים יותר חוף אנדמן: ${attr(S.and[0])}.</p><p><a href="/andaman-coast/">חוף אנדמן: יעדים ומסלול</a> · <a href="/thailand-summer-vacation/">תאילנד בחופש הגדול</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const gulfToc = `<a href="#short">בקצרה</a><a href="#compare">שלושת האיים</a>${GULF_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">הגעה ומעבורות</a><a href="#combine">מסלולים</a><a href="#winter">ומה בחורף?</a>`;
   urls.push(page(gulf, gulfBody, gulfToc));
+  // כתבה: החוף המזרחי. נבנית מנתוני היעדים והמדריכים של פטאיה, קו לאן, קו סמט, קו צ׳אנג וקו קוד.
+  const east = {
+    slug: "eastern-thailand",
+    h1: "החוף המזרחי: פטאיה, קו סמט, קו צ׳אנג וקו קוד",
+    title: "החוף המזרחי של תאילנד: פטאיה, קו סמט, קו צ׳אנג וקו קוד – חוף בלי טיסת פנים | RAZ TOURS",
+    description: "מדריך לחוף המזרחי של תאילנד: פטאיה, קו לאן, קו סמט, קו צ׳אנג וקו קוד. יעדי חוף שמגיעים אליהם מבנגקוק בנסיעה: מה יש בכל יעד, כמה לילות, מתי העונה ואיך מגיעים.",
+    tagline: "יעדי חוף שמגיעים אליהם מבנגקוק בנסיעה, ואיך משלבים ביניהם",
+    image: "photos/destination-cha.jpg",
+    plan: "רוצים חופשת חוף קרוב לבנגקוק? נבנה לכם מסלול.",
+  };
+  const EAST_IDS = ["pty", "kol", "sme", "cha", "kud"].filter((id) => byId[id] && GUIDE_SLUGS[id] && GUIDES[id]);
+  const eastHow = (id) => ((GUIDES[id].getting || []).find(([k]) => k === "מבנגקוק" || k === "מפטאיה") || [])[1] || D.conn[id] || byId[id].acc;
+  const eastNights = (id) => (byId[id].hi ? `${byId[id].lo}–${byId[id].hi} לילות` : "טיול יום מפטאיה");
+  const eastTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th><th scope="col">איך מגיעים</th></tr></thead><tbody>${EAST_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="כמה לילות">${eastNights(id)}</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td><td data-label="איך מגיעים">${attr(eastHow(id))}</td></tr>`).join("")}</tbody></table>`;
+  const eastRoutes = [["bkk", "pty"], ["bkk", "cha"]].map((ids) => D.routes.find(([x]) => x.join() === ids.join())).filter(Boolean);
+  const eastBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>החוף המזרחי הוא יעדי החוף הקרובים לבנגקוק. מגיעים אליהם בנסיעה, ולאיים ממשיכים במעבורת.</li>
+<li>העונה: ${attr(S.east[0])}. ${attr(S.east[1])}.</li>
+<li>פטאיה וקו סמט מתאימות לכמה ימי חוף קצרים. קו צ׳אנג וקו קוד רחוקים יותר, ומתאימים לחופשה שקטה וארוכה יותר.</li>
+<li>לקו קוד אפשר להגיע גם בטיסת פנים לטראט.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>היעדים בחוף המזרחי: לילות, קהל והגעה</h2>${eastTable}</section>
+${EAST_IDS.map((id) => { const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה רואים</h3><div class="g-list">${(g.mustSee || []).slice(0, 4).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; }).join("")}
+<section class="g-sec" id="moves"><h2>מעברים בין היעדים</h2><ul>
+${[["pty", "sme"], ["cha", "kud"]].filter(([a, b]) => conn(a, b)).map(([a, b]) => `<li><b>${attr(short(a))} ← ${attr(short(b))}:</b> ${attr(conn(a, b))}</li>`).join("\n")}
+<li><b>פטאיה ← קו לאן:</b> ${attr(((GUIDES.kol.getting || []).find(([k]) => k === "מפטאיה") || [])[1] || byId.kol.acc)}</li>
+<li>כל המעברים: <a href="/transfers/">מעברים בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="combine"><h2>איך משלבים במסלול</h2><div class="g-list">
+${eastRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}
+<div><h3>קו צ׳אנג ← קו קוד</h3><p>שני איים שקטים באותו אזור: ${attr(conn("cha", "kud"))}.</p></div>
+</div><p>חלוקת לילות: <a href="/thailand-1-week/">תאילנד לשבוע</a>. מתלבטים? ראו <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>. עוד יעדים קרובים לבנגקוק: <a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק</a>.</p></section>`;
+  const eastToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${EAST_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a>`;
+  urls.push(page(east, eastBody, eastToc));
   return urls;
 };
