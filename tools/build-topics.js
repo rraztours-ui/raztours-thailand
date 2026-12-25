@@ -1868,6 +1868,77 @@ ${NLF_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
 <section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${nlfFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
   const nlfToc = `<a href="#short">בקצרה</a>${NLF_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
   urls.push(page(nlf, nlfBody, nlfToc));
+  // כתבות נושא שנבנות מסינון האטרקציות (mustSee) של כל המדריכים לפי שם האטרקציה: מקדשים ואתרים היסטוריים, טבע ופארקים.
+  const thmJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ו${a[a.length - 1]}` : a[0] || "");
+  const themePage = (cfg) => {
+    const items = (id) => (GUIDES[id].mustSee || []).filter(([nm]) => cfg.re.test(nm) && !(cfg.not && cfg.not.test(nm)));
+    const ids = cfg.first.concat(D.dest.map((d) => d.id).filter((id) => !cfg.first.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && items(id).length);
+    const total = ids.reduce((x, id) => x + items(id).length, 0);
+    const faq = cfg.faqIds.filter((id) => ids.includes(id)).map((id) => [cfg.q(short(id)), `${thmJoin(items(id).map(([nm]) => nm))}.`]);
+    const t = { slug: cfg.slug, h1: cfg.h1, title: cfg.title, description: cfg.description, tagline: cfg.tagline, image: cfg.image, plan: cfg.plan, faqSchema: faq, list: ids };
+    const body = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בכתבה ${total} ${cfg.noun} ב־${ids.length} יעדים, עם קישור למדריך המלא של כל יעד.</li>
+${cfg.short.map((x) => `<li>${x}</li>`).join("\n")}
+</ul></section>
+${ids.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>${cfg.secTitle(attr(short(id)))}</h2><span class="month-top">${attr(D.regions[byId[id].reg] || "")}</span></summary><div class="g-list">${items(id).map(([nm, x]) => `<div><h3>${attr(nm)}</h3><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/#see">כל האטרקציות במדריך ${attr(short(id))}</a></p></details>`; }).join("")}
+<section class="g-sec" id="tips"><h2>טיפים</h2><ul>${cfg.tips.map((x) => `<li>${x}</li>`).join("")}</ul></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${faq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+    const toc = `<a href="#short">בקצרה</a>${ids.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
+    urls.push(page(t, body, toc));
+  };
+  themePage({
+    slug: "temples-in-thailand",
+    h1: "מקדשים ואתרים היסטוריים בתאילנד",
+    title: "מקדשים ואתרים היסטוריים בתאילנד, לפי יעד | RAZ TOURS",
+    description: "המקדשים והאתרים ההיסטוריים של תאילנד לפי יעד: הארמון המלכותי וואט פו בבנגקוק, המקדש הלבן בצ׳יאנג ראי, דוי סוטפ בצ׳יאנג מאי, איותאיה וסוקוטאי.",
+    tagline: "מקדשים, ארמונות וערים עתיקות, לפי יעד",
+    image: "photos/destination-ayu.jpg",
+    plan: "רוצים מסלול שמשלב תרבות והיסטוריה? נבנה לכם אותו.",
+    re: /מקדש|ואט |וואט |ארמון|בודהה|היסטורי|העתיקה|חורבות/,
+    first: ["bkk", "cmi", "cri", "ayu", "skt", "hkt", "sam", "kbi"],
+    faqIds: ["bkk", "cmi", "cri", "ayu"],
+    q: (nm) => `אילו מקדשים כדאי לראות ב${nm}?`,
+    noun: "מקדשים ואתרים היסטוריים",
+    secTitle: (nm) => `מקדשים ואתרים ב${nm}`,
+    short: [
+      "המקדשים המפורסמים נמצאים בבנגקוק ובצפון. הערים העתיקות איותאיה וסוקוטאי הן אתרי המורשת הגדולים.",
+      "למקדשים מגיעים עם כתפיים וברכיים מכוסות, וחולצים נעליים כשמתבקשים.",
+      `כללי ההתנהגות המלאים: <a href="/thailand-customs-and-etiquette/#temples">מנהגים ונימוסים בתאילנד</a>.`,
+    ],
+    tips: [
+      "לאתרים המבוקשים מגיעים בבוקר, לפני החום והעומס.",
+      "המקדשים הם מקומות תפילה פעילים: שומרים על שקט ומתנהגים בכבוד.",
+      `מה לארוז לביקור במקדשים: <a href="/what-to-pack-for-thailand/">מה לארוז לתאילנד</a>.`,
+      `הצפון כולו במקום אחד: <a href="/northern-thailand/">צפון תאילנד</a>. איותאיה כטיול יום: <a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק</a>.`,
+    ],
+  });
+  themePage({
+    slug: "nature-in-thailand",
+    h1: "טבע בתאילנד: מפלים, פארקים לאומיים ואגמים",
+    title: "טבע בתאילנד: מפלים, פארקים לאומיים ואגמים | RAZ TOURS",
+    description: "הטבע של תאילנד לפי יעד: יער קאו סוק ואגם צ׳או לאן, מפלי אראוואן בקנצ׳נבורי, דוי אינתנון בצ׳יאנג מאי, קניון פאי, ומפלים באיים קוסמוי, קופנגן וקו צ׳אנג.",
+    tagline: "מפלים, יערות, אגמים ופארקים לאומיים, לפי יעד",
+    image: "photos/destination-kan.jpg",
+    plan: "רוצים מסלול עם ימי טבע? נבנה לכם אותו.",
+    not: /ואט|מקדש|פארק המים|ההיסטורי/,
+    re: /פארק|מפל|מערת|מערה|שמורת|יער |אגם|קניון פאי|גרנד קניון|דוי |מעיינות|נהר|מקלט פילים|סם פאן בוק/,
+    first: ["sok", "kan", "cmi", "pai", "kbi", "sam", "pha", "cha"],
+    faqIds: ["sok", "kan", "cmi", "pai"],
+    q: (nm) => `מה רואים בטבע של ${nm}?`,
+    noun: "אתרי טבע",
+    secTitle: (nm) => `טבע ב${nm}`,
+    short: [
+      "יעדי הטבע המרכזיים: קאו סוק בדרום, קנצ׳נבורי ליד בנגקוק, וצ׳יאנג מאי ופאי בצפון.",
+      "גם באיים יש מפלים ויערות, לצד החופים.",
+      `במקלטי פילים בוחרים מקום שלא מציע רכיבה או מופעים.`,
+    ],
+    tips: [
+      "לטיולי טבע נועלים נעליים סגורות ולוקחים מים.",
+      "לאתרים מחוץ לעיר נוח לצאת עם נהג פרטי או בסיור מאורגן.",
+      `בוחרים תאריך לפי העונה: <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.`,
+      `עוד רעיונות ליום מחוץ למלון: <a href="/day-trips-in-thailand/">טיולי יום בתאילנד</a> ו<a href="/things-to-do-in-thailand/">אטרקציות בתאילנד</a>.`,
+    ],
+  });
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",
