@@ -19,6 +19,7 @@ const PAGES = [
   ["things-to-do-in-thailand", "אטרקציות בתאילנד"],
   ["day-trips-in-thailand", "טיולי יום בתאילנד"],
   ["how-many-days-in-thailand", "כמה ימים בכל יעד"],
+  ["thailand-travel-tips", "טיפים לתאילנד"],
   ["flights-to-thailand", "טיסות לתאילנד"],
   ["thailand-faq", "שאלות נפוצות על תאילנד"],
   ["food-in-thailand", "אוכל בתאילנד"],

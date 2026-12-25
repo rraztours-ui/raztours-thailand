@@ -4136,7 +4136,7 @@ d.hotels.length
 : "",
 ],
 ["plan", "מסלול מומלץ", list(g.itinerary) + `<p class="g-more-links"><a href="/how-many-days-in-thailand/">כמה ימים צריך בכל יעד בתאילנד</a></p>`],
-["tips", "טיפים חשובים", bullets(g.tips) + warning],
+["tips", "טיפים חשובים", bullets(g.tips) + warning + `<p class="g-more-links"><a href="/thailand-travel-tips/">טיפים לתאילנד: מה חשוב לדעת בכל יעד</a></p>`],
 ].filter(([, , b]) => b);
 const c = D.credits[id];
 return {

@@ -1783,7 +1783,7 @@ ${TRP_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
   const dysFaq = ["bkk", "hkt", "sam", "cmi", "kbi"].filter((id) => DYS_IDS.includes(id)).map((id) => [`כמה ימים צריך ב${short(id)}?`, `ב${short(id)} מומלץ להישאר ${dysN(id)}. תוכנית לדוגמה: ${GUIDES[id].itinerary.map(([day, x]) => `${day}: ${x.replace(/\.$/, "")}`).join(". ")}.`]);
   dys.faqSchema = dysFaq;
   dys.list = DYS_IDS;
-  const dysTable = `<table class="info-weather vs-table hub-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th></tr></thead><tbody>${DYS_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td class="t-n" data-label="כמה לילות">${dysN(id)}</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td></tr>`).join("")}</tbody></table>`;
+  const dysTable = `<table class="info-weather vs-table hub-table days-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th></tr></thead><tbody>${DYS_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td class="t-n" data-label="כמה לילות">${dysN(id)}</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td></tr>`).join("")}</tbody></table>`;
   const dysBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
 <li>לכל יעד יש מספר לילות מומלץ. פחות מזה מרגיש כמו ריצה, ויותר מזה מתאים למי שרוצה לנוח.</li>
 <li>${["bkk", "hkt", "sam", "cmi"].filter((id) => DYS_IDS.includes(id)).map((id) => `${attr(short(id))}: ${dysN(id)}`).join(". ")}.</li>
@@ -1795,6 +1795,39 @@ ${DYS_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
 <section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${dysFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
   const dysToc = `<a href="#short">בקצרה</a><a href="#compare">כמה לילות בכל יעד</a>${DYS_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#faq">שאלות נפוצות</a>`;
   urls.push(page(dys, dysBody, dysToc));
+  // כתבה: טיפים לתאילנד. נבנית מפרק הטיפים (tips) של כל מדריך יעד.
+  const tps = {
+    slug: "thailand-travel-tips",
+    h1: "טיפים לתאילנד: מה חשוב לדעת בכל יעד",
+    title: "טיפים לתאילנד: מה חשוב לדעת לפני הטיול ובכל יעד | RAZ TOURS",
+    description: "טיפים לטיול בתאילנד: לבוש במקדשים, עקיצות מוכרות, מעבורות ומזג אוויר, שחייה בעונת הגשמים, ומה חשוב לדעת בבנגקוק, בפוקט, בקוסמוי, בקראבי ובצ׳יאנג מאי.",
+    tagline: "מה שכדאי לדעת מראש, לפי יעד",
+    image: "photos/destination-pai.jpg",
+    plan: "רוצים טיול בלי הפתעות? נבנה לכם מסלול מסודר.",
+  };
+  const TPS_FIRST = ["bkk", "hkt", "sam", "kbi", "cmi", "pha", "phi", "pty"];
+  const TPS_IDS = TPS_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !TPS_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].tips || []).length);
+  const tpsFaq = ["bkk", "hkt", "sam"].filter((id) => TPS_IDS.includes(id)).map((id) => [`מה חשוב לדעת לפני שמגיעים ל${short(id)}?`, GUIDES[id].tips.slice(0, 3).join(" ")]);
+  tps.faqSchema = tpsFaq;
+  tps.list = TPS_IDS;
+  const tpsBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בכתבה ${TPS_IDS.reduce((x, id) => x + GUIDES[id].tips.length, 0)} טיפים מ־${TPS_IDS.length} יעדים: מה שכדאי לדעת מראש בכל מקום.</li>
+<li>למקדשים מגיעים עם כתפיים וברכיים מכוסות. ראו <a href="/thailand-customs-and-etiquette/">מנהגים ונימוסים בתאילנד</a>.</li>
+<li>מעבורות ושיט תלויים במזג האוויר, ולכן משאירים מרווח ביום שלפני הטיסה הביתה.</li>
+<li>ימים ושעות פתיחה של אתרים ושווקים יכולים להשתנות. בודקים לפני שמגיעים.</li>
+</ul></section>
+<section class="g-sec" id="before"><h2>לפני הטיסה</h2><ul>
+<li>מה צריך בכניסה: <a href="/entry/">כניסה לתאילנד לישראלים</a>.</li>
+<li>איך משלמים ואיפה ממירים: <a href="/money-in-thailand/">כסף בתאילנד</a>.</li>
+<li>גלישה ומפות מהרגע הראשון: <a href="/internet-and-sim-in-thailand/">אינטרנט וסים בתאילנד</a>.</li>
+<li>מה לקחת: <a href="/what-to-pack-for-thailand/">מה לארוז לתאילנד</a>.</li>
+<li>איך בוחרים תאריך: <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
+<li>טיול ראשון? <a href="/thailand-first-time/">תאילנד בפעם הראשונה</a>.</li>
+</ul></section>
+${TPS_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>טיפים ל${attr(short(id))}</h2><span class="month-top">${GUIDES[id].tips.length} טיפים</span></summary><ul>${GUIDES[id].tips.map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a></p></details>`; }).join("")}
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${tpsFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+  const tpsToc = `<a href="#short">בקצרה</a><a href="#before">לפני הטיסה</a>${TPS_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#faq">שאלות נפוצות</a>`;
+  urls.push(page(tps, tpsBody, tpsToc));
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",

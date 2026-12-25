@@ -529,3 +529,10 @@ table.vs-table.hub-table td.t-n::before{content:none}
 .g-sec .g-list h3 > a:only-child{display:inline-block;padding:2px 0;min-width:48px;min-height:44px;line-height:40px}
 .faq-src{margin:22px 0 10px;font-size:1.1rem}.g-sec .faq-src a{display:inline-block;padding-block:13px;min-height:44px}
 .nw{white-space:nowrap}
+/* טבלת "כמה לילות בכל יעד" בטלפון: שני יעדים בשורה, שם ולילות בלבד (הפירוט נמצא בכרטיסי היעדים שמתחת) */
+@media (max-width:640px){
+table.vs-table.hub-table.days-table tbody{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+table.vs-table.hub-table.days-table tr{grid-template-columns:1fr;padding:4px 0 10px}
+table.vs-table.hub-table.days-table td.t-n{grid-column:1;grid-row:2;justify-self:right;width:max-content}
+table.vs-table.hub-table.days-table td:not(.t-n){display:none}
+}
