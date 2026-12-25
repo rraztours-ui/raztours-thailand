@@ -19,6 +19,7 @@ const PAGES = [
   ["thailand-passover", "תאילנד בפסח"],
   ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
   ["thailand-sukkot", "תאילנד בסוכות"],
+  ["thailand-hanukkah", "תאילנד בחנוכה"],
   ["phuket-or-koh-samui", "פוקט או קוסמוי"],
   ["krabi-or-phuket", "קראבי או פוקט"],
   ["koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],

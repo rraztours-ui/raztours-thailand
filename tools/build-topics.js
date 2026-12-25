@@ -306,7 +306,7 @@ ${tBlocks}
       return `<section class="g-sec" id="month-${i + 1}"><h2>תאילנד ב${m}</h2><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></section>`;
     })
     .join("");
-  const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12]]];
+  const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12], "/thailand-hanukkah/"]];
   const holidayBlocks = HOLIDAYS.map(([n, ms, link]) => `<div><h4>${n} (${ms.map((x) => info.months[x - 1]).join("–")})</h4>${link ? `<p><a href="${link}">המדריך המלא: תאילנד ב${n.replace(/^ה/, "")}</a></p>` : ""}${ms.map((x) => `<p><a href="#month-${x}">${info.months[x - 1]}</a>: ${W_REGIONS.map(([, r], k) => `${r} ${W_LABELS[info.weather[x - 1][k]]}`).join(" · ")}</p>`).join("")}</div>`).join("");
   const wTable = `<table class="info-weather"><thead><tr><th scope="col">חודש</th>${W_REGIONS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>${info.months.map((m, i) => `<tr><th scope="row"><a href="#month-${i + 1}">${m}</a></th>${info.weather[i].map((v) => `<td>${W_LABELS[v]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const wToc = `<a href="#short">בקצרה</a><a href="#table">טבלה לפי חודש</a><a href="#holidays">לפי חגים</a>` + info.months.map((m, i) => `<a href="#month-${i + 1}">${m}</a>`).join("");
@@ -1034,5 +1034,37 @@ ${norRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 </ul><div class="g-list">${wkRoutes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${r.st.map((x) => `${attr(short(x.id))} ${x.n} לילות`).join(", ")}. ${attr(r.txt)}</p></div>`).join("")}</div><p>רוצים מסלול שמותאם לתאריכים ולהרכב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${wkBlocks}`;
   urls.push(page(wk, wkBody, wkToc));
+  // כתבה: תאילנד בחנוכה. דצמבר: הדירוג מגיע מ־info.weather[11].
+  const DEC = info.weather[11];
+  const hanukkah = {
+    slug: "thailand-hanukkah",
+    h1: "תאילנד בחנוכה",
+    title: "תאילנד בחנוכה 2027: לאן נוסעים ומה מזג האוויר בדצמבר | RAZ TOURS",
+    description: "טסים לתאילנד בחנוכה? מזג האוויר בדצמבר בכל אזור, למה חוף אנדמן והצפון מתאימים במיוחד, מה עם קוסמוי, הדלקת נרות בבתי חב״ד ומה חשוב לסגור מוקדם.",
+    tagline: "מזג האוויר בדצמבר, לאן נוסעים, והדלקת נרות בבתי חב״ד",
+    image: "photos/destination-kbi.jpg",
+  };
+  const hkToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#gulf">ומה עם קוסמוי?</a><a href="#candles">הדלקת נרות</a><a href="#plan">איך מתכננים</a>`;
+  const hkBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בשנת 2027 נר ראשון של חנוכה מדליקים ביום שישי, 24 בדצמבר, והחג מסתיים בשבת, 1 בינואר 2028.</li>
+<li>בדצמבר חוף אנדמן (פוקט, קראבי, קאו לאק) מדורג "${W_LABELS[DEC[1]]}" והצפון מדורג "${W_LABELS[DEC[0]]}". איי המפרץ מדורגים "${W_LABELS[DEC[2]]}".</li>
+<li>לכן בחנוכה בונים את הטיול סביב חוף אנדמן, בנגקוק והצפון.</li>
+<li>סוף דצמבר הוא שיא העונה בתאילנד, והמקומות בטיסות ובמלונות מתמלאים מוקדם.</li>
+</ul><p>רוצים מסלול לחנוכה? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בחנוכה</h2><div class="g-list">
+<div><h3>חוף אנדמן: פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}, ודצמבר נמצא בלב העונה. זה הזמן לימי חוף ולשיט בין האיים.</p><p>${regLinks("and")}</p></div>
+<div><h3>צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי</h3><p>${attr(S.north[0])}. בערבים ובבקרים קריר, וכדאי לקחת שכבה חמה. ראו <a href="/northern-thailand/">צפון תאילנד: יעדים ומסלול</a>.</p><p>${regLinks("north")}</p></div>
+<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. בנגקוק משתלבת בתחילת הטיול או בסופו.</p><p>${regLinks("center")}</p></div>
+<div><h3>איי המזרח: קו סמט, קו צ׳אנג, קו קוד</h3><p>${attr(S.east[0])}. מתאים למי שרוצה חוף בנסיעה מבנגקוק, בלי טיסת פנים.</p><p>${regLinks("east")}</p></div>
+</div><p><a href="/best-time-to-visit-thailand/#month-12">תאילנד בדצמבר: הדירוג המלא</a></p></section>
+<section class="g-sec" id="gulf"><h2>ומה עם קוסמוי וקופנגן?</h2><p class="g-lead">${attr(S.gulf[1])}</p><p>מי שרוצה בכל זאת את איי המפרץ בחנוכה בוחר יעד ופעילויות לפי התחזית. ברוב המקרים חוף אנדמן מתאים יותר בתקופה הזו. ראו <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> ו<a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a>.</p><p>${regLinks("gulf")}</p></section>
+<section class="g-sec" id="candles"><h2>הדלקת נרות חנוכה בתאילנד</h2><p class="g-lead">בתי חב״ד פועלים ב${attr(D.dest.filter((d) => d.chabad).map((d) => d.name.split(" · ")[0]).join(", "))}. כדאי לבדוק מראש מול הבית ביעד שלכם את מועדי הדלקת הנרות ואירועי החג.</p><p><a href="https://chabadthailand.co.il/shabbat/">להרשמה לשבתות וחגים באתר חב״ד תאילנד</a> · <a href="/kosher/">רשימת הכשר ובתי חב״ד לפי יעד</a></p><p>בשנת 2027 נר ראשון ונר שמיני חלים בערבי שבת. מי ששומר שבת מתאים את מועדי הטיסות והמעברים. ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</p></section>
+<section class="g-sec" id="plan"><h2>איך מתכננים טיול לתאילנד בחנוכה</h2><ul>
+<li>סוגרים טיסות ומלונות מוקדם. חנוכה 2027 חל בסוף דצמבר, יחד עם חופשות סוף השנה בעולם, והביקוש גבוה במיוחד.</li>
+<li>בוחרים את חוף אנדמן לימי החוף, ומשלבים בנגקוק או את הצפון.</li>
+<li>לטיול משפחתי: ראו <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.</li>
+<li>כמה ימים יש לכם? ראו <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>.</li>
+</ul></section>`;
+  urls.push(page(hanukkah, hkBody, hkToc));
   return urls;
 };
