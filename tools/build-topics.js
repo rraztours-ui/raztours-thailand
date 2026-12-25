@@ -71,7 +71,7 @@ ${head
   .replaceAll("{{URL}}", url)
   .replace("{{IMAGE}}", `${site}/${t.image}`)
   .replace("{{OGTITLE}}", attr(t.title))}
-    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)].concat(faq ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []))}</script>
+    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)].concat(faq || t.faqSchema ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (faq || t.faqSchema).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []))}</script>
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
@@ -751,6 +751,8 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 <div><h4>שומרי כשרות</h4><p>ראו <a href="/thailand-kosher-trip/">תאילנד לשומרי כשרות</a>.</p></div>
 </div></section>
 <section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${homeFaq.map(([q, t]) => `<div><h3>${q}</h3><p>${t}</p></div>`).join("")}</div><p>רוצים שנבנה לכם מסלול ראשון? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>`;
+  // השאלות הנפוצות בכתבה הזו נלקחות מדף הבית ומוצגות בגוף העמוד, ולכן נכנסות לנתונים המובנים בנפרד (טקסט נקי, בלי HTML)
+  first.faqSchema = homeFaq.map(([q, a]) => [q.replace(/<[^>]+>/g, ""), a.replace(/<[^>]+>/g, "")]);
   urls.push(page(first, fBody, `<a href="#short">בקצרה</a><a href="#routes">מסלולים לדוגמה</a><a href="#when">מתי לטוס</a><a href="#plan">איך בונים מסלול</a><a href="#faq">שאלות נפוצות</a>`));
   // כתבה: מה לארוז לתאילנד. חשמל ושקעים, לבוש למקדשים, מה אסור להכניס ומה עושים עם תרופות.
   const pack = {
