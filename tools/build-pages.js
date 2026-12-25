@@ -70,7 +70,9 @@ const HOME_JS = [
   "hero-logo.js",
   "effects.js",
 ];
-const homeJs = HOME_JS.map((f) => `/* ${f} */\n${fs.readFileSync(path.join(ROOT, "js", f), "utf8").trim()}\n`).join(";\n");
+// כיווץ קל: מסירים הערות בלוק והזחות בתחילת שורה (בלי לגעת בתוכן השורות), כדי שהקובץ ייטען וינותח מהר יותר במובייל
+const lite = (src) => src.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*$/gm, "").split("\n").map((l) => l.trimStart()).filter((l) => l).join("\n");
+const homeJs = HOME_JS.map((f) => `${lite(fs.readFileSync(path.join(ROOT, "js", f), "utf8").trim())}\n`).join(";\n");
 fs.writeFileSync(path.join(ROOT, "js", "home.bundle.js"), homeJs);
 const homeVer = require("crypto").createHash("md5").update(homeJs).digest("hex").slice(0, 10);
 const indexFile = path.join(ROOT, "index.html");
