@@ -72,7 +72,28 @@ const HOME_JS = [
 ];
 // כיווץ קל: מסירים הערות בלוק והזחות בתחילת שורה (בלי לגעת בתוכן השורות), כדי שהקובץ ייטען וינותח מהר יותר במובייל
 const lite = (src) => src.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*$/gm, "").split("\n").map((l) => l.trimStart()).filter((l) => l).join("\n");
-const homeJs = HOME_JS.map((f) => `${lite(fs.readFileSync(path.join(ROOT, "js", f), "utf8").trim())}\n`).join(";\n");
+// עמוד הבית לא מציג את תוכן המדריכים המלא (הוא בעמודי היעד), ולכן במקום js/data/guides.js כולו נכנסת ל־bundle גרסה רזה:
+// רק מה שהקוד של עמוד הבית קורא – קיום מדריך לכל יעד, תיאורי האטרקציות בתשלום ותמונות כרטיסי האטרקציות.
+const slimGuides = vm.runInContext(
+  `(() => {
+    const G = {}, P = {};
+    for (const d of D.dest) {
+      const id = d.id;
+      if (GUIDES[id]) {
+        const pairs = Object.values(GUIDES[id]).flat().filter((x) => Array.isArray(x));
+        G[id] = TOURS[id] ? {} : { p: (PAID[id] || []).map((t) => pairs.find((x) => x[0] === t)).filter(Boolean).map((x) => [x[0], x[1]]) };
+      }
+      const rows = TOURS[id] || (PAID[id] || []).map((t) => [t]);
+      const shots = Object.assign({}, ...Object.values(GUIDE_PHOTOS[id] || {}));
+      const keep = {};
+      for (const [title, , , , photoPath] of rows) if (!photoPath && shots[title]) keep[title] = shots[title];
+      if (Object.keys(keep).length) P[id] = { t: keep };
+    }
+    return "const GUIDES = " + JSON.stringify(G) + ";" + String.fromCharCode(10) + "const GUIDE_PHOTOS = " + JSON.stringify(P) + ";";
+  })()`,
+  ctx,
+);
+const homeJs = HOME_JS.map((f) => `${f === "data/guides.js" ? slimGuides : lite(fs.readFileSync(path.join(ROOT, "js", f), "utf8").trim())}\n`).join(";\n");
 fs.writeFileSync(path.join(ROOT, "js", "home.bundle.js"), homeJs);
 const homeVer = require("crypto").createHash("md5").update(homeJs).digest("hex").slice(0, 10);
 const indexFile = path.join(ROOT, "index.html");
