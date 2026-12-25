@@ -2055,6 +2055,44 @@ ${cmpSecs.map(([anchor, title, vs]) => `<section class="g-sec" id="${anchor}"><h
 </ul></section>`;
   const cmpToc = `<a href="#short">בקצרה</a>${cmpSecs.map(([anchor, title]) => `<a href="#${anchor}">${title}</a>`).join("")}<a href="#more-help">עוד דרכים לבחור</a>`;
   urls.push(page(cmpHub, cmpBody, cmpToc));
+  // עמוד גג: כל המסלולים במקום אחד, לפי אורך הטיול ולפי אזור. נבנה מ-D.routes ומטווחי הלילות של היעדים.
+  const itHub = {
+    slug: "thailand-itineraries",
+    h1: "מסלולים לתאילנד: כל המסלולים לפי אורך הטיול",
+    title: "מסלולים לתאילנד: שבוע, 10 ימים, שבועיים ו־3 שבועות | RAZ TOURS",
+    description: "כל המסלולים לתאילנד במקום אחד: לשבוע, ל־10 ימים, לשבועיים ול־3 שבועות, ו־12 שילובי יעדים עם מספר הלילות המומלץ, המעברים והעונה המתאימה לכל מסלול.",
+    tagline: `מסלולים לפי אורך הטיול, ו־${D.routes.length} שילובי יעדים עם לילות, מעברים ועונה`,
+    image: "photos/destination-lan.jpg",
+    plan: "רוצים מסלול שמתאים בדיוק לכם? ספרו לנו כמה ימים יש לכם ומה אתם אוהבים.",
+  };
+  const itLens = [["thailand-1-week", "שבוע בתאילנד", 7, "בנגקוק ויעד חוף אחד, או בנגקוק והצפון. מעבר אחד בלבד, כדי שיישאר זמן לנוח."], ["thailand-10-days", "10 ימים בתאילנד", 9, "עיר ושני יעדים, או עיר ואי אחד בקצב רגוע."], ["thailand-2-weeks", "שבועיים בתאילנד", 14, "אורך נוח לטיול ראשון: בנגקוק ושניים עד שלושה יעדים באותו צד."], ["thailand-3-weeks", "3 שבועות בתאילנד", 20, "מספיק זמן לשלב את בנגקוק, הצפון והאיים באותו טיול."]];
+  const itRange = (ids) => [ids.reduce((t, id) => t + byId[id].lo, 0), ids.reduce((t, id) => t + byId[id].hi, 0)];
+  const itFit = (ids) => { const [lo, hi] = itRange(ids); return itLens.filter(([, , n]) => n >= lo && n <= hi); };
+  const itAll = D.routes.filter(([ids]) => ids.every((id) => byId[id] && GUIDE_SLUGS[id]));
+  const itRegs = [["and", "it-andaman", "מסלולים בחוף אנדמן"], ["gulf", "it-gulf", "מסלולים באיי המפרץ"], ["north", "it-north", "מסלולים בצפון תאילנד"], ["east", "it-east", "מסלולים קרובים לבנגקוק"]];
+  const itRegOf = (ids) => { const r = byId[ids[1]].reg; return r === "center" ? "east" : r; };
+  const itCard = ([ids, txt]) => {
+    const [lo, hi] = itRange(ids), fit = itFit(ids);
+    const legs = ids.slice(1).map((id, k) => `<li><b>${attr(short(ids[k]))} ← ${attr(short(id))}:</b> ${attr(conn(ids[k], id) || "מעבר יבשתי")}</li>`).join("");
+    return `<div><h3>${ids.map((id) => `<a href="/${GUIDE_SLUGS[id]}/">${attr(short(id))}</a>`).join(" ← ")}</h3><p>${attr(txt)}</p><p><b>כמה זמן:</b> <span class="nw">${lo}–${hi} לילות</span> (${ids.map((id) => `${attr(short(id))} ${nights(id)}`).join(", ")})</p><ul>${legs}</ul>${fit.length ? `<p><b>אורך מתאים:</b> ${fit.map(([sl, nm]) => `<a href="/${sl}/">${nm}</a>`).join(" · ")}</p>` : ""}</div>`;
+  };
+  const itSecs = itRegs.map(([reg, anchor, title]) => [reg, anchor, title, itAll.filter(([ids]) => itRegOf(ids) === reg)]).filter((x) => x[3].length);
+  const itBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>קודם קובעים כמה לילות יש, ואז בוחרים צד לפי העונה: חוף אנדמן או איי המפרץ. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
+<li>כמעט כל מסלול מתחיל בבנגקוק, וממנה ממשיכים בטיסת פנים או בנסיעה.</li>
+<li>עדיף מעט יעדים עם יותר לילות בכל אחד. ראו <a href="/how-many-days-in-thailand/">כמה ימים צריך בכל יעד</a>.</li>
+<li>מתלבטים בין שני יעדים? ראו את <a href="/thailand-comparisons/">כל ההשוואות בין היעדים</a>.</li>
+</ul></section>
+<section class="g-sec" id="by-length"><h2>מסלולים לפי אורך הטיול</h2><div class="g-list">${itLens.map(([sl, nm, n, txt]) => `<div><h3><a href="/${sl}/">${nm}</a></h3><p>${txt}</p><p><span class="nw">${n} לילות</span> · חלוקת לילות, מעברים ורעיונות לכל יום</p></div>`).join("")}</div><p>טיול ראשון? התחילו ב<a href="/thailand-first-time/">מדריך לטיול ראשון בתאילנד</a>.</p></section>
+${itSecs.map(([reg, anchor, title, rs]) => `<section class="g-sec" id="${anchor}"><h2>${title}</h2><p><b>העונה המתאימה:</b> ${attr(S[reg][0])}.</p><div class="g-list">${rs.map(itCard).join("")}</div><p class="reg-links"><b>מדריכי היעדים:</b> ${regLinks(reg)}</p></section>`).join("")}
+<section class="g-sec" id="how"><h2>איך בוחרים מסלול</h2><ul>
+<li><b>לפי העונה:</b> בכל חודש יש צד שמתאים יותר לחופים. בעמודי <a href="/best-time-to-visit-thailand/">מתי לטוס</a> יש פירוט לכל חודש.</li>
+<li><b>לפי מי נוסע:</b> <a href="/thailand-with-kids/">תאילנד עם ילדים</a> ו<a href="/thailand-for-couples/">תאילנד לזוגות ולירח דבש</a>.</li>
+<li><b>לפי המעברים:</b> כמה שפחות מעברים, יותר זמן בכל יעד. פירוט המעברים בעמוד <a href="/transfers/">מעברים בין היעדים</a>.</li>
+<li><b>מסלול אישי:</b> <a href="/#quiz">ענו על כמה שאלות</a> וקבלו מסלול עם חלוקת לילות.</li>
+</ul></section>`;
+  const itToc = `<a href="#short">בקצרה</a><a href="#by-length">לפי אורך הטיול</a>${itSecs.map(([, anchor, title]) => `<a href="#${anchor}">${title}</a>`).join("")}<a href="#how">איך בוחרים מסלול</a>`;
+  urls.push(page(itHub, itBody, itToc));
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",

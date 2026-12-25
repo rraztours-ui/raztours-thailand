@@ -544,3 +544,4 @@ details.month-fold > summary .month-top{grid-column:1;grid-row:2}
 details.month-fold > summary::after{grid-column:2;grid-row:1 / span 2}
 }
 .guide-articles a.all-link{background:#0b6e4f;border-color:#0b6e4f;color:#fff}
+.g-sec .g-list h3 > a:not(:only-child){display:inline-block;padding:10px 2px;min-width:44px;text-align:center}

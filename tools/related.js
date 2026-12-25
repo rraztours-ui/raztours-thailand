@@ -20,6 +20,7 @@ const PAGES = [
   ["day-trips-in-thailand", "טיולי יום בתאילנד"],
   ["how-many-days-in-thailand", "כמה ימים בכל יעד"],
   ["thailand-comparisons", "איזה יעד לבחור: כל ההשוואות"],
+  ["thailand-itineraries", "כל המסלולים לפי אורך הטיול"],
   ["thailand-travel-tips", "טיפים לתאילנד"],
   ["nightlife-in-thailand", "temples-in-thailand", "nature-in-thailand", "חיי לילה בתאילנד"],
   ["flights-to-thailand", "טיסות לתאילנד"],
@@ -67,7 +68,7 @@ const PAGES = [
 // בלוק קישורים לשאר עמודי המדריך, בלי העמוד הנוכחי. מקובץ לפי נושא, כדי שבטלפון הוא יהיה קצר ונוח:
 // שתי הקבוצות הראשונות פתוחות, והשאר נפתחות בלחיצה (הקישורים נשארים בעמוד גם כשהקבוצה מקופלת).
 const MORE_HUBS = ["thailand-islands", "andaman-coast", "gulf-islands", "northern-thailand", "eastern-thailand", "day-trips-from-bangkok"];
-const MORE_PLAN = ["thailand-first-time", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "thailand-3-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost", "how-many-days-in-thailand", "thailand-comparisons"];
+const MORE_PLAN = ["thailand-first-time", "thailand-itineraries", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "thailand-3-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost", "how-many-days-in-thailand", "thailand-comparisons"];
 const MORE_WHEN = ["best-time-to-visit-thailand", "thailand-passover", "thailand-summer-vacation", "thailand-sukkot", "thailand-hanukkah"];
 const MORE_DO = ["things-to-do-in-thailand", "day-trips-in-thailand", "nightlife-in-thailand", "food-in-thailand", "shopping-in-thailand", "thailand-travel-tips", "thailand-customs-and-etiquette"];
 const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : MORE_DO.includes(slug) ? 5 : 4);
