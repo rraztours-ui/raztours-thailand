@@ -100,7 +100,8 @@ const head = fs
 {
   const fm = path.join(ROOT, "thailand-map.html");
   const mapVer = require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "css", "map.css"))).digest("hex").slice(0, 10);
-  fs.writeFileSync(fm, fs.readFileSync(fm, "utf8").replace(/css\/map\.css\?v=\w+/, `css/map.css?v=${mapVer}`));
+  const mapJsVer = require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "js", "map.js"))).digest("hex").slice(0, 10);
+  fs.writeFileSync(fm, fs.readFileSync(fm, "utf8").replace(/css\/map\.css\?v=\w+/, `css/map.css?v=${mapVer}`).replace(/js\/map\.js\?v=\w+/, `js/map.js?v=${mapJsVer}`));
 }
 
 const urls = [`${SITE}/`];

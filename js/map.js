@@ -59,14 +59,14 @@ function render() {
   pins.innerHTML = visible
     .map(
       ([[name, x, y, r, dx, dy], i]) =>
-        `<g class="pin ${i === selected ? "active" : ""}" data-id="${i}" role="button" tabindex="0" aria-label="${name}"><circle cx="${x}" cy="${y}" r="5" fill="${colors[r]}" stroke="white" stroke-width="2"/><text text-anchor="${dx < 0 ? "end" : "start"}" x="${x + dx}" y="${y + dy}">${name}</text></g>`,
+        `<g class="pin ${i === selected ? "active" : ""}" data-id="${i}" role="button" tabindex="0" aria-label="${name}"><circle class="pin-hit" cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="5" fill="${colors[r]}" stroke="white" stroke-width="2"/><text text-anchor="${dx < 0 ? "end" : "start"}" x="${x + dx}" y="${y + dy}">${name}</text></g>`,
     )
     .join("");
   if (!region || region === crossingRegion) {
     pins.innerHTML += crossings
       .map(
         ([name, x, y], i) =>
-          `<g class="pin" data-crossing="${i}" role="button" tabindex="0" aria-label="${name}"><circle cx="${x}" cy="${y}" r="9" fill="transparent"/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="${i === selectedCrossing ? "#823314" : "#c9652d"}" stroke="white" stroke-width="1.5"/></g>`,
+          `<g class="pin" data-crossing="${i}" role="button" tabindex="0" aria-label="${name}"><circle class="pin-hit" cx="${x}" cy="${y}" r="16" fill="transparent"/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="${i === selectedCrossing ? "#823314" : "#c9652d"}" stroke="white" stroke-width="1.5"/></g>`,
       )
       .join("");
   }
