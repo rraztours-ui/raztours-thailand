@@ -17,6 +17,7 @@ const PAGES = [
   ["internet-and-sim-in-thailand", "אינטרנט וסים בתאילנד"],
   ["thailand-customs-and-etiquette", "מנהגים ונימוסים בתאילנד"],
   ["things-to-do-in-thailand", "אטרקציות בתאילנד"],
+  ["day-trips-in-thailand", "טיולי יום בתאילנד"],
   ["flights-to-thailand", "טיסות לתאילנד"],
   ["thailand-faq", "שאלות נפוצות על תאילנד"],
   ["food-in-thailand", "אוכל בתאילנד"],

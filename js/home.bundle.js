@@ -4109,7 +4109,7 @@ areas
 ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`) + `<p class="g-more-links"><a href="/things-to-do-in-thailand/">אטרקציות בתאילנד: מה חובה לראות בכל יעד</a></p>`],
 ["families", "למשפחות עם ילדים", list(g.families, photos.families) + ((g.families || []).length ? `<p class="g-more-links"><a href="/thailand-with-kids/">תאילנד עם ילדים: המדריך המלא</a></p>` : "")],
 ["couples", "לזוגות", list(g.couples, photos.couples) + ((g.couples || []).length ? `<p class="g-more-links"><a href="/thailand-for-couples/">תאילנד לזוגות: המדריך המלא</a></p>` : "")],
-["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips) + (id === "bkk" ? `<p class="g-more-links"><a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק: כל הפרטים</a></p>` : "")],
+["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips) + (id === "bkk" ? `<p class="g-more-links"><a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק: כל הפרטים</a></p>` : `<p class="g-more-links"><a href="/day-trips-in-thailand/">טיולי יום בתאילנד: לאן יוצאים מכל יעד</a></p>`)],
 [
 "tickets",
 "אטרקציות בתשלום",
