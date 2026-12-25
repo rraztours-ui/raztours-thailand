@@ -4135,7 +4135,7 @@ d.hotels.length
 ? `<p class="hotels-all"><b>אלה רק חלק מהאפשרויות.</b> אנחנו מזמינים כמעט כל מלון ב${esc(nm)} ובכל תאילנד. יש לכם מלון בראש? כתבו לנו ונבדוק עבורכם.</p><div class="g-hotels">${d.hotels.map((h) => `<article class="area-card">${h.photo ? `<img src="/${esc(h.photo)}" alt="${esc(h.n)}" loading="lazy">` : ""}<h3 dir="auto">${esc(h.n)}</h3><p>${esc(h.t)}</p>${h.stars ? `<p class="area-for">${h.stars} כוכבים</p>` : ""}<a href="${esc(hotelBookingUrl(h))}">${hotelLinkText(h)}</a></article>`).join("")}</div>`
 : "",
 ],
-["plan", "מסלול מומלץ", list(g.itinerary)],
+["plan", "מסלול מומלץ", list(g.itinerary) + `<p class="g-more-links"><a href="/how-many-days-in-thailand/">כמה ימים צריך בכל יעד בתאילנד</a></p>`],
 ["tips", "טיפים חשובים", bullets(g.tips) + warning],
 ].filter(([, , b]) => b);
 const c = D.credits[id];

@@ -1767,6 +1767,34 @@ ${TRP_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
 <section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${trpFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
   const trpToc = `<a href="#short">בקצרה</a>${TRP_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
   urls.push(page(trp, trpBody, trpToc));
+  // כתבה: כמה ימים בכל יעד. נבנית ממספר הלילות המומלץ (D.dest) ומהתוכנית היומית (itinerary) של כל מדריך יעד.
+  const dys = {
+    slug: "how-many-days-in-thailand",
+    h1: "כמה ימים צריך בכל יעד בתאילנד",
+    title: "כמה ימים צריך בכל יעד בתאילנד: תוכנית יום־יום | RAZ TOURS",
+    description: "כמה ימים צריך בבנגקוק, בפוקט, בקוסמוי, בקראבי ובצ׳יאנג מאי? מספר הלילות המומלץ בכל יעד בתאילנד, עם תוכנית יום־יום לדוגמה ומה מספיקים בכל יום.",
+    tagline: "מספר הלילות המומלץ ותוכנית יום־יום לכל יעד",
+    image: "photos/destination-lak.jpg",
+    plan: "רוצים שנחלק לכם את הלילות בין היעדים? מתחילים כאן.",
+  };
+  const DYS_FIRST = ["bkk", "hkt", "sam", "kbi", "cmi", "pha", "phi", "pty", "cri", "lan"];
+  const DYS_IDS = DYS_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !DYS_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].itinerary || []).length);
+  const dysN = (id) => (byId[id].hi ? `${byId[id].lo}–${byId[id].hi} לילות` : "טיול יום");
+  const dysFaq = ["bkk", "hkt", "sam", "cmi", "kbi"].filter((id) => DYS_IDS.includes(id)).map((id) => [`כמה ימים צריך ב${short(id)}?`, `ב${short(id)} מומלץ להישאר ${dysN(id)}. תוכנית לדוגמה: ${GUIDES[id].itinerary.map(([day, x]) => `${day}: ${x.replace(/\.$/, "")}`).join(". ")}.`]);
+  dys.faqSchema = dysFaq;
+  dys.list = DYS_IDS;
+  const dysTable = `<table class="info-weather vs-table hub-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th></tr></thead><tbody>${DYS_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td class="t-n" data-label="כמה לילות">${dysN(id)}</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td></tr>`).join("")}</tbody></table>`;
+  const dysBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>לכל יעד יש מספר לילות מומלץ. פחות מזה מרגיש כמו ריצה, ויותר מזה מתאים למי שרוצה לנוח.</li>
+<li>${["bkk", "hkt", "sam", "cmi"].filter((id) => DYS_IDS.includes(id)).map((id) => `${attr(short(id))}: ${dysN(id)}`).join(". ")}.</li>
+<li>כל מעבר בין יעדים לוקח חלק מהיום, ולכן עדיף פחות יעדים עם יותר לילות בכל אחד.</li>
+<li>לטיול ראשון מומלצים 10–14 ימים. מסלולים מוכנים עם חלוקת לילות: <a href="/thailand-1-week/">שבוע</a> · <a href="/thailand-10-days/">10 ימים</a> · <a href="/thailand-2-weeks/">שבועיים</a> · <a href="/thailand-3-weeks/">3 שבועות</a>.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>כמה לילות בכל יעד</h2>${dysTable}</section>
+${DYS_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 2 ? " open" : ""}><summary><h2>${attr(short(id))}: תוכנית יום־יום</h2><span class="month-top">${dysN(id)}</span></summary><div class="g-list">${GUIDES[id].itinerary.map(([day, x]) => `<div><h3>${attr(day)}</h3><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/#plan">התוכנית המלאה במדריך ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></details>`; }).join("")}
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${dysFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+  const dysToc = `<a href="#short">בקצרה</a><a href="#compare">כמה לילות בכל יעד</a>${DYS_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#faq">שאלות נפוצות</a>`;
+  urls.push(page(dys, dysBody, dysToc));
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",
