@@ -1828,6 +1828,46 @@ ${TPS_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
 <section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${tpsFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
   const tpsToc = `<a href="#short">בקצרה</a><a href="#before">לפני הטיסה</a>${TPS_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#faq">שאלות נפוצות</a>`;
   urls.push(page(tps, tpsBody, tpsToc));
+  // כתבה: חיי לילה וערבים בתאילנד. נבנית מהאטרקציות (mustSee) ומהרעיונות לזוגות (couples) שמתאימים לערב, בכל מדריך יעד.
+  const nlf = {
+    slug: "nightlife-in-thailand",
+    h1: "חיי לילה בתאילנד: מה עושים בערב בכל יעד",
+    title: "חיי לילה בתאילנד: מה עושים בערב בכל יעד | RAZ TOURS",
+    description: "חיי לילה וערבים בתאילנד לפי יעד: קאו סאן רואד וברי הגגות בבנגקוק, בנגלה רואד בפוקט, מסיבת הירח המלא בקופנגן, ווקינג סטריט בפטאיה, ושווקי הלילה בכל מקום.",
+    tagline: "מסיבות, ברים, מופעים ושווקי לילה, לפי יעד",
+    image: "photos/pty.jpg",
+    plan: "רוצים מסלול עם ערבים שמתאימים לכם? נבנה לכם אותו.",
+  };
+  const NLF_RE = /חיי ה?לילה|(^|[\s,])ברים|בר על|מסיב|קברט|מופעי אש|שוק ה?לילה|שיט ארוחת ערב|בזאר הלילה|שוק הרחוב|שוק רחוב|בערב|בלילה|לילית/;
+  const nlfItems = (id) => [...(GUIDES[id].mustSee || []), ...(GUIDES[id].couples || [])].filter(([a, b]) => NLF_RE.test(`${a} ${b}`));
+  const NLF_FIRST = ["bkk", "hkt", "pha", "pty", "sam", "phi", "tao", "cmi"];
+  const NLF_IDS = NLF_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !NLF_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && nlfItems(id).length);
+  const NLF_PARTY = D.dest.filter((d) => (d.tags || []).includes("חיי לילה") && NLF_IDS.includes(d.id)).map((d) => d.id);
+  const NLF_QUIET = D.dest.filter((d) => (d.tags || []).includes("שקט") && !(d.tags || []).includes("חיי לילה") && GUIDE_SLUGS[d.id]).map((d) => d.id);
+  const nlfJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ו${a[a.length - 1]}` : a[0] || "");
+  const nlfFaq = [
+    ["איפה יש חיי לילה בתאילנד?", `היעדים עם חיי הלילה הפעילים הם ${nlfJoin(NLF_PARTY.map((id) => short(id)))}.`],
+    ...["bkk", "hkt", "pha"].filter((id) => NLF_IDS.includes(id)).map((id) => [`מה עושים בערב ב${short(id)}?`, `${nlfJoin(nlfItems(id).map(([nm]) => nm))}.`]),
+    ["איפה שקט בערב?", `מי שמחפש ערבים שקטים יבחר ביעדים כמו ${nlfJoin(NLF_QUIET.slice(0, 6).map((id) => short(id)))}.`],
+  ];
+  nlf.faqSchema = nlfFaq;
+  nlf.list = NLF_IDS;
+  const nlfBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>חיי הלילה הפעילים בתאילנד נמצאים ב${NLF_PARTY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join(", ")}.</li>
+<li>כמעט בכל יעד יש שוק לילה או רחוב הולכי רגל, וזה הבילוי המשפחתי של הערב.</li>
+<li>מחפשים שקט? ${NLF_QUIET.slice(0, 6).map((id) => `<a href="/${GUIDE_SLUGS[id]}/">${attr(short(id))}</a>`).join(", ")} הם יעדים רגועים בערב.</li>
+<li>במסיבות שומרים על הכוס, לא מקבלים משקה מזרים ונשארים בקבוצה.</li>
+</ul></section>
+${NLF_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 4 ? " open" : ""}><summary><h2>ערב ב${attr(short(id))}</h2><span class="month-top">${NLF_PARTY.includes(id) ? "חיי לילה" : "ערבים רגועים"}</span></summary><div class="g-list">${nlfItems(id).map(([nm, x]) => `<div><h3>${attr(nm)}</h3><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/#see">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></details>`; }).join("")}
+<section class="g-sec" id="tips"><h2>טיפים לערב</h2><ul>
+<li>חוזרים למלון במונית מסודרת או באפליקציית הסעות, עם מחיר ידוע מראש.</li>
+<li>שווקי הלילה פועלים בחלק מהיעדים רק בימים מסוימים. הפירוט ב<a href="/shopping-in-thailand/">שופינג בתאילנד</a>.</li>
+<li>מה אוכלים בערב: <a href="/food-in-thailand/">אוכל בתאילנד</a>. לשומרי כשרות: <a href="/kosher/">כשר ובתי חב״ד</a>.</li>
+<li>איפה לישון קרוב לבילויים או רחוק מהם: <a href="/where-to-stay/">איפה לישון בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${nlfFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+  const nlfToc = `<a href="#short">בקצרה</a>${NLF_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
+  urls.push(page(nlf, nlfBody, nlfToc));
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",
