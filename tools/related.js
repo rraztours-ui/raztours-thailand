@@ -28,6 +28,8 @@ const PAGES = [
   ["khao-lak-or-phuket", "קאו לאק או פוקט"],
   ["koh-lipe-or-koh-lanta", "קו ליפה או קו לנטה"],
   ["koh-kood-or-koh-chang", "קו קוד או קו צ׳אנג"],
+  ["hua-hin-or-koh-samet", "הואה הין או קו סמט"],
+  ["koh-yao-noi-or-koh-lanta", "קו יאו נוי או קו לנטה"],
   ["koh-samui-or-krabi", "קוסמוי או קראבי"],
   ["pai-or-chiang-rai", "פאי או צ׳יאנג ראי"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
