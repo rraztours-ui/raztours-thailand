@@ -1473,5 +1473,34 @@ ${w3Blocks}
 <li>עוד הכנות לטיול: <a href="/thailand-first-time/">תאילנד בפעם הראשונה</a>, <a href="/entry/">כניסה לתאילנד</a> ו<a href="/money-in-thailand/">כסף בתאילנד</a>.</li>
 </ul></section>`;
   urls.push(page(etq, etqBody, etqToc));
+  // כתבה: שופינג בתאילנד. נבנית מפרק הקניות (shop) של כל מדריך יעד, כך שהיא מתעדכנת איתם.
+  const shp = {
+    slug: "shopping-in-thailand",
+    h1: "שופינג בתאילנד: שווקים וקניונים בכל יעד",
+    title: "שופינג בתאילנד: שווקים, שווקי לילה וקניונים בכל יעד | RAZ TOURS",
+    description: "איפה עושים קניות בתאילנד: שוק צ׳טוצ׳אק והקניונים בבנגקוק, שווקי הלילה בצ׳יאנג מאי, בפוקט, בפטאיה ובקוסמוי, ומה חשוב לדעת על תשלום והתמקחות.",
+    tagline: "שווקים, שווקי לילה וקניונים, לפי יעד",
+    image: "photos/bkk.jpg",
+    plan: "רוצים מסלול עם זמן לשופינג? נבנה לכם אותו.",
+  };
+  const SHP_FIRST = ["bkk", "cmi", "hkt", "pty", "sam", "kbi", "hua", "cri"];
+  const SHP_IDS = SHP_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !SHP_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].shop || []).length);
+  const shpBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בנגקוק היא בירת השופינג של תאילנד: שוק סוף השבוע צ׳טוצ׳אק, הקניונים באזור סיאם ו־ICONSIAM על הנהר.</li>
+<li>כמעט בכל יעד יש שוק לילה או רחוב הולכי רגל, עם אוכל רחוב, בגדים, מזכרות ומלאכת יד.</li>
+<li>חלק מהשווקים פועלים רק בימים מסוימים בשבוע. כדאי לתכנן לפיהם את הערבים.</li>
+<li>בשווקים משלמים במזומן, ובקניונים גם בכרטיס אשראי. ראו <a href="/money-in-thailand/">כסף בתאילנד</a>.</li>
+</ul></section>
+${SHP_IDS.map((id, i) => { const d = byId[id], slug = GUIDE_SLUGS[id]; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>שופינג ב${attr(short(id))}</h2><span class="month-top">${GUIDES[id].shop.length} מקומות</span></summary><ul>${GUIDES[id].shop.map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/#shop">עוד על קניות במדריך ${attr(short(id))}</a></p></details>`; }).join("")}
+<section class="g-sec" id="tips"><h2>טיפים לקניות</h2><ul>
+<li>בשווקים מקובל להתמקח, בחיוך. בקניונים המחירים קבועים.</li>
+<li>לשווקים מגיעים עם מזומן בשטרות קטנים.</li>
+<li>כשמשלמים באשראי בקניון, מבקשים חיוב בבאט ולא בשקלים.</li>
+<li>משאירים מקום במזוודה, ובודקים מראש את משקל הכבודה בטיסת הפנים ובטיסה חזרה. ראו <a href="/what-to-pack-for-thailand/">מה לארוז לתאילנד</a>.</li>
+<li>איך מגיעים לשווקים ולקניונים: <a href="/getting-around-thailand/">תחבורה בתאילנד</a>.</li>
+</ul></section>`;
+  const shpToc = `<a href="#short">בקצרה</a>${SHP_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a>`;
+  shp.list = SHP_IDS;
+  urls.push(page(shp, shpBody, shpToc));
   return urls;
 };

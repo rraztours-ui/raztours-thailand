@@ -120,7 +120,7 @@ function guideContent(id) {
         : "",
     ],
     ["food", "מסעדות", bullets(g.food) + (g.foodPhotos ? `<div class="g-food-photos">${g.foodPhotos.map((f) => `<figure><img src="/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" width="828" height="488"><figcaption>${esc(f.alt)}</figcaption></figure>`).join("")}</div>` : "") + (g.foodNav ? `<p class="g-food-nav"><b>${esc(g.foodNav.n)}: ניווט</b> <a class="btn ghost-dark" href="https://waze.com/ul?q=${encodeURIComponent(g.foodNav.q)}&navigate=yes" target="_blank" rel="noopener">Waze</a> <a class="btn ghost-dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.foodNav.q)}" target="_blank" rel="noopener">Google Maps</a>${g.foodNav.site ? ` <a class="btn ghost-dark" href="${esc(g.foodNav.site)}" target="_blank" rel="noopener">לאתר המסעדה</a>` : ""}</p>` : "")],
-    ["shop", "קניות", g.shop ? bullets(g.shop) : ""],
+    ["shop", "קניות", g.shop ? bullets(g.shop) + `<p class="g-more-links"><a href="/shopping-in-thailand/">שופינג בתאילנד: שווקים וקניונים בכל יעד</a></p>` : ""],
     [
       "kosher",
       d.chabad ? "כשר וחב״ד" : "כשר",
