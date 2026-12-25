@@ -43,6 +43,8 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const { D, AREAS, GUIDE_SLUGS, IMG, areaPhoto } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
   const FAQ = topicFaq({ D, AREAS, S: D.seasons, byId: Object.fromEntries(D.dest.map((d) => [d.id, d])) });
+  // שמות היעדים לפי מזהה, לנתונים המובנים של רשימות (ItemList) בכתבות הגג
+  const byIdList = Object.fromEntries(D.dest.map((d) => [d.id, d.name.split(" · ")[0]]));
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const faq = FAQ[t.slug];
@@ -71,7 +73,7 @@ ${head
   .replaceAll("{{URL}}", url)
   .replace("{{IMAGE}}", `${site}/${t.image}`)
   .replace("{{OGTITLE}}", attr(t.title))}
-    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)].concat(faq || t.faqSchema ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (faq || t.faqSchema).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []))}</script>
+    <script type="application/ld+json">${JSON.stringify([jsonld, breadcrumb(site, url, t.h1)].concat(t.list ? [{ "@context": "https://schema.org", "@type": "ItemList", name: t.h1, itemListElement: t.list.map((id, i) => ({ "@type": "ListItem", position: i + 1, name: byIdList[id], url: `${site}/${GUIDE_SLUGS[id]}/` })) }] : []).concat(faq || t.faqSchema ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (faq || t.faqSchema).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []))}</script>
   </head>
   <body>
     <a class="skip-link" href="#guide">דלגו לתוכן</a>
@@ -1081,12 +1083,13 @@ ${ISL_GROUPS.map(([reg, anchor, title, ids]) => `<section class="g-sec" id="${an
 <li>כל המעברים בין היעדים: <a href="/transfers/">מעברים בתאילנד</a>. מתלבטים בין שני איים? ראו <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a>, <a href="/koh-phangan-or-koh-samui/">קופנגן או קוסמוי</a>, <a href="/koh-lanta-or-koh-phi-phi/">קו לנטה או קו פי פי</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>.</li>
 </ul></section>`;
   const islToc = `<a href="#short">בקצרה</a><a href="#who">איזה אי למי</a><a href="#compare">טבלת האיים</a>${ISL_GROUPS.map(([, a, t]) => `<a href="#${a}">${t}</a>`).join("")}<a href="#combine">שילוב בין איים</a>`;
+    isl.list = islIds;
   urls.push(page(isl, islBody, islToc));
   // כתבה: צפון תאילנד. נבנית מנתוני היעדים והמדריכים של צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי.
   const north = {
     slug: "northern-thailand",
     h1: "צפון תאילנד: יעדים, מסלול ומתי לנסוע",
-    title: "צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי – מסלול, עונות ואיך מגיעים | RAZ TOURS",
+    title: "צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי | RAZ TOURS",
     description: "מדריך לצפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי. מה רואים בכל יעד, כמה לילות, מתי העונה, איך מגיעים ואיך משלבים את הצפון עם בנגקוק והאיים.",
     tagline: "צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי: מה רואים, מתי ואיך משלבים",
     image: "photos/destination-cmi.jpg",
@@ -1115,6 +1118,7 @@ ${norRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 </div><p>מתלבטים? ראו <a href="/bangkok-or-chiang-mai/">בנגקוק או צ׳יאנג מאי</a> ו<a href="/chiang-mai-or-chiang-rai/">צ׳יאנג מאי או צ׳יאנג ראי</a>, או <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a>.</p></section>
 <section class="g-sec" id="tips"><h2>טיפים לצפון</h2><ul>${[...(GUIDES.cmi.tips || []), (GUIDES.cri.tips || [])[1], (GUIDES.pai.tips || [])[0], (GUIDES.skt.tips || [])[0] && `בסוקוטאי ${GUIDES.skt.tips[0]}`].filter(Boolean).map((x) => `<li>${attr(x)}</li>`).join("")}</ul></section>`;
   const norToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים בצפון</a>${NOR_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a><a href="#tips">טיפים</a>`;
+    north.list = NOR_IDS;
   urls.push(page(north, norBody, norToc));
   // כתבה: תאילנד לשבוע (7 לילות). אותו מנגנון כמו מסלול 10 הימים.
   const WK = 7;
@@ -1200,7 +1204,7 @@ ${wkBlocks}`;
   const dayTrips = {
     slug: "day-trips-from-bangkok",
     h1: "טיולי יום מבנגקוק",
-    title: "טיולי יום מבנגקוק: איותאיה, קנצ׳נבורי, השווקים הצפים ויעדי חוף קרובים | RAZ TOURS",
+    title: "טיולי יום מבנגקוק: איותאיה, קנצ׳נבורי והשווקים | RAZ TOURS",
     description: "לאן יוצאים מבנגקוק ליום אחד או ללילה: איותאיה, קנצ׳נבורי והגשר על נהר הקוואי, השוק הצף ושוק הרכבת, וגם פטאיה, הואה הין וקו סמט. כמה זמן נסיעה ומה רואים.",
     tagline: "לאן יוצאים ליום אחד או ללילה, כמה זמן נוסעים ומה רואים",
     image: "photos/destination-ayu.jpg",
@@ -1227,12 +1231,13 @@ ${DT_STAY.map((id) => dtCard(id, `${byId[id].lo}–${byId[id].hi} לילות`)).
 <li>כמה לילות בבנגקוק ואיפה לישון: <a href="/bangkok/">מדריך בנגקוק</a> ו<a href="/where-to-stay/#bangkok">איפה לישון בבנגקוק</a>. ההמשך מבנגקוק: <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/thailand-1-week/">תאילנד לשבוע</a>.</li>
 </ul></section>`;
   const dtToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים הקרובים</a>${DT_DAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#markets">השווקים</a><a href="#beach">חוף קרוב</a>${DT_STAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">תכנון</a>`;
+    dayTrips.list = [...DT_DAY, ...DT_STAY];
   urls.push(page(dayTrips, dtBody, dtToc));
   // כתבה: חוף אנדמן. נבנית מנתוני היעדים והמדריכים של פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק, קאו סוק, קו יאו נוי וקו ליפה.
   const andm = {
     slug: "andaman-coast",
     h1: "חוף אנדמן: יעדים, מסלול ומתי לנסוע",
-    title: "חוף אנדמן בתאילנד: פוקט, קראבי, קו פי פי, קו לנטה וקאו לאק – מסלול, עונה ומעברים | RAZ TOURS",
+    title: "חוף אנדמן בתאילנד: פוקט, קראבי, קו פי פי ועוד | RAZ TOURS",
     description: "מדריך לחוף אנדמן בדרום תאילנד: פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק, קאו סוק, קו יאו נוי וקו ליפה. מה יש בכל יעד, כמה לילות, מתי העונה ואיך עוברים ביניהם.",
     tagline: "פוקט, קראבי, קו פי פי, קו לנטה ועוד: מה יש בכל יעד ואיך משלבים",
     image: "photos/destination-lan.jpg",
@@ -1260,12 +1265,13 @@ ${andRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)
 </div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>. מתלבטים בין יעדים? ראו <a href="/krabi-or-phuket/">קראבי או פוקט</a>, <a href="/koh-phi-phi-or-krabi/">קו פי פי או קראבי</a>, <a href="/koh-lanta-or-koh-phi-phi/">קו לנטה או קו פי פי</a>, <a href="/khao-lak-or-phuket/">קאו לאק או פוקט</a> ו<a href="/koh-lipe-or-koh-lanta/">קו ליפה או קו לנטה</a>.</p></section>
 <section class="g-sec" id="summer"><h2>ומה בקיץ?</h2><p class="g-lead">${attr(S.and[1].replace(" · ", ": "))}. בקיץ מתאימים יותר איי המפרץ: ${attr(S.gulf[0])}.</p><p><a href="/gulf-islands/">איי המפרץ: קוסמוי, קופנגן וקו טאו</a> · <a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a> · <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const andToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${AND_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">מסלולים</a><a href="#summer">ומה בקיץ?</a>`;
+    andm.list = AND_IDS;
   urls.push(page(andm, andBody, andToc));
   // כתבה: איי המפרץ. נבנית מנתוני היעדים והמדריכים של קוסמוי, קופנגן וקו טאו.
   const gulf = {
     slug: "gulf-islands",
     h1: "איי המפרץ: קוסמוי, קופנגן וקו טאו",
-    title: "איי המפרץ בתאילנד: קוסמוי, קופנגן וקו טאו – מסלול, עונה ומעבורות | RAZ TOURS",
+    title: "איי המפרץ בתאילנד: קוסמוי, קופנגן וקו טאו | RAZ TOURS",
     description: "מדריך לאיי מפרץ תאילנד: קוסמוי, קופנגן וקו טאו. מה יש בכל אי, כמה לילות, למה הם מתאימים במיוחד בקיץ, איך מגיעים ואיך עוברים ביניהם במעבורת.",
     tagline: "שלושה איים שכנים שמתאימים גם בקיץ, ואיך משלבים ביניהם",
     image: "photos/destination-pha.jpg",
@@ -1296,12 +1302,13 @@ ${gulfRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 </div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>. מתלבטים? ראו <a href="/koh-phangan-or-koh-samui/">קופנגן או קוסמוי</a>, <a href="/koh-tao-or-koh-phangan/">קו טאו או קופנגן</a> ו<a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a>.</p></section>
 <section class="g-sec" id="winter"><h2>ומה בחורף?</h2><p class="g-lead">${attr(S.gulf[1])} בתקופה הזו מתאים יותר חוף אנדמן: ${attr(S.and[0])}.</p><p><a href="/andaman-coast/">חוף אנדמן: יעדים ומסלול</a> · <a href="/thailand-summer-vacation/">תאילנד בחופש הגדול</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const gulfToc = `<a href="#short">בקצרה</a><a href="#compare">שלושת האיים</a>${GULF_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">הגעה ומעבורות</a><a href="#combine">מסלולים</a><a href="#winter">ומה בחורף?</a>`;
+    gulf.list = GULF_IDS;
   urls.push(page(gulf, gulfBody, gulfToc));
   // כתבה: החוף המזרחי. נבנית מנתוני היעדים והמדריכים של פטאיה, קו לאן, קו סמט, קו צ׳אנג וקו קוד.
   const east = {
     slug: "eastern-thailand",
     h1: "החוף המזרחי: פטאיה, קו סמט, קו צ׳אנג וקו קוד",
-    title: "החוף המזרחי של תאילנד: פטאיה, קו סמט, קו צ׳אנג וקו קוד – חוף בלי טיסת פנים | RAZ TOURS",
+    title: "החוף המזרחי של תאילנד: פטאיה, קו סמט, קו צ׳אנג | RAZ TOURS",
     description: "מדריך לחוף המזרחי של תאילנד: פטאיה, קו לאן, קו סמט, קו צ׳אנג וקו קוד. יעדי חוף שמגיעים אליהם מבנגקוק בנסיעה: מה יש בכל יעד, כמה לילות, מתי העונה ואיך מגיעים.",
     tagline: "יעדי חוף שמגיעים אליהם מבנגקוק בנסיעה, ואיך משלבים ביניהם",
     image: "photos/destination-cha.jpg",
@@ -1330,6 +1337,7 @@ ${eastRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 <div><h3>קו צ׳אנג ← קו קוד</h3><p>שני איים שקטים באותו אזור: ${attr(conn("cha", "kud"))}.</p></div>
 </div><p>חלוקת לילות: <a href="/thailand-1-week/">תאילנד לשבוע</a>. מתלבטים? ראו <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>. עוד יעדים קרובים לבנגקוק: <a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק</a>.</p></section>`;
   const eastToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${EAST_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a>`;
+    east.list = EAST_IDS;
   urls.push(page(east, eastBody, eastToc));
   // כתבה: תאילנד ל־3 שבועות (20 לילות). משלבת צפון ואיים. חלוקת הלילות באותו מנגנון (allocate) לפי הטווח המומלץ לכל יעד.
   const W3 = 20;
@@ -1345,7 +1353,7 @@ ${eastRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
   const w3 = {
     slug: "thailand-3-weeks",
     h1: "מסלול תאילנד ל־3 שבועות",
-    title: "מסלול תאילנד ל־3 שבועות: צפון ואיים, עם חלוקת לילות ומעברים | RAZ TOURS",
+    title: "מסלול תאילנד ל־3 שבועות: צפון ואיים, עם חלוקת לילות | RAZ TOURS",
     description: "מסלולים ל־3 שבועות בתאילנד שמשלבים את בנגקוק, צ׳יאנג מאי והאיים: חוף אנדמן בחורף או איי המפרץ בקיץ. לכל מסלול חלוקת לילות, מעברים בין היעדים והעונה המתאימה.",
     tagline: "מסלולים ל־20 לילות שמשלבים צפון ואיים, עם חלוקת לילות ומעברים",
     image: "photos/destination-cmi.jpg",

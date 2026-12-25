@@ -488,3 +488,11 @@ footer details > summary { color: #e4f3f1; }
 @media (prefers-reduced-motion:reduce){#more-guide .more-group summary::after{transition:none}}
 /* סרגל העוגיות בטלפון: שורה אחת קומפקטית (טקסט לצד הכפתורים), כדי שיסתיר פחות מהמסך */
 @media (max-width:560px){.cookie-bar{flex-wrap:nowrap;padding:8px 12px;gap:8px;font-size:12.5px;line-height:1.35}.cookie-bar p{flex:1 1 0;min-width:0}.cookie-bar button{flex:none;padding-inline:14px;white-space:nowrap}.cookie-bar button.ghost{padding-inline:6px}}
+
+/* פוטר: רשימת מדריכי היעדים מתקפלת, כדי שהפוטר יהיה קצר בטלפון */
+.g-foot .foot-guides{margin:10px auto;max-width:900px;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:0 14px}
+.g-foot .foot-guides summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;list-style:none}
+.g-foot .foot-guides summary::-webkit-details-marker{display:none}
+.g-foot .foot-guides summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-bottom:4px}
+.g-foot .foot-guides[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.g-foot .foot-guides p{margin:0 0 12px}

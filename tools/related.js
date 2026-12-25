@@ -72,7 +72,7 @@ const breadcrumb = (site, url, name) => ({
 // הפוטר של כל העמודים שנבנים. guides: רשימת [כתובת, שם] של מדריכי היעד
 const footer = (guides = []) =>
   `<footer class="g-foot">RAZ TOURS · סוכנות נסיעות · <a href="https://www.raztours.co.il/">www.raztours.co.il</a> · <a href="/accessibility.html">הצהרת נגישות</a> · <a href="https://www.raztours.co.il/takanon">תקנון</a> · <a href="https://www.raztours.co.il/privacy-info">מדיניות פרטיות</a><br />© ${new Date().getFullYear()} RAZ TOURS. כל הזכויות שמורות. התמונות שייכות לבעליהן ומשמשות לפי הרישיון המצוין בכל תמונה. תמונות המלונות באדיבות המלונות, דרך מערכת SKY 360.<br />המידע במדריך הוא מידע כללי לתכנון, נבדק בזמן הכתיבה ועשוי להשתנות. המחיר, הזמינות והתנאים הסופיים נקבעים בהצעה שתקבלו מאיתנו ובתקנון ההזמנה.<br /><a href="/">לעמוד הראשי של מדריך תאילנד</a>${
-    guides.length ? `<br /><b>מדריכי יעדים:</b> ${guides.map(([s, n]) => `<a href="/${s}/">${n}</a>`).join(" · ")}` : ""
+    guides.length ? `<details class="foot-guides"><summary>מדריכי יעדים (${guides.length})</summary><p>${guides.map(([s, n]) => `<a href="/${s}/">${n}</a>`).join(" · ")}</p></details>` : ""
   }<br />רז כהן – RAZ TOURS · עוסק מס׳ 204026389 · קריית אונו · <a href="tel:+972505192599">050-519-2599</a> · <a href="mailto:rraztours@gmail.com">rraztours@gmail.com</a></footer>`;
 
 const fs = require("fs");
