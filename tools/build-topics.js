@@ -153,15 +153,16 @@ ${head
   const isFam = (t) => /משפח/.test(t || "");
   const kidsToc = `<a href="#short">בקצרה</a><a href="#where">לאן נוסעים</a><a href="#when">מתי לטוס</a><a href="#tips">טיפים</a>` + kidIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("");
   const destBlocks = kidIds
-    .map((id) => {
+    .map((id, i) => {
       const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
       const areas = ((AREAS[id] || {}).areas || []).filter((a) => isFam(a.f));
       const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("family")).map((x) => x[0]);
-      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} עם ילדים</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
+      // כל יעד מתקפל (details), כדי שהעמוד יהיה קצר בטלפון. שלושת הראשונים פתוחים, ו־js/page.js פותח את היעד שבקישור.
+      return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>${attr(d.name)} עם ילדים</h2><span class="month-top">${(g.families || []).length ? `${g.families.length} רעיונות` : ""}</span></summary>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
 ${g.families && g.families.length ? `<h3>מה עושים עם ילדים</h3><div class="g-list">${g.families.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>` : ""}
 ${areas.length ? `<h3>איפה לישון עם ילדים</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
 ${tours.length ? `<p><b>אטרקציות למשפחות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
-<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></section>`;
+<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></details>`;
     })
     .join("");
   const S = D.seasons;
@@ -202,15 +203,16 @@ ${destBlocks}`;
   const cIds = ["hkt", "sam", "kbi", "pha", "phi", "lan", "lak", "cmi", "bkk"].filter((id) => GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].couples || []).length);
   const cToc = `<a href="#short">בקצרה</a><a href="#when">מתי לטוס</a>` + cIds.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("");
   const cBlocks = cIds
-    .map((id) => {
+    .map((id, i) => {
       const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id];
       const areas = ((AREAS[id] || {}).areas || []).filter((a) => isCouple(a.f));
       const tours = (TOURS[id] || []).filter((x) => (x[3] || []).includes("couples")).map((x) => x[0]);
-      return `<section class="g-sec" id="${slug}"><h2>${attr(d.name)} לזוגות</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
+      // כל יעד מתקפל (details). שלושת הראשונים פתוחים, ו־js/page.js פותח את היעד שבקישור.
+      return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>${attr(d.name)} לזוגות</h2><span class="month-top">${g.couples.length} חוויות</span></summary>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p>
 <h3>חוויות לזוגות</h3><div class="g-list">${g.couples.map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div>
 ${areas.length ? `<h3>איפה לישון</h3><div class="area-grid">${areas.map((a) => `<article class="area-card"><h3>${attr(a.n)}</h3><p>${attr(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(a.f)}</p></article>`).join("")}</div>` : ""}
 ${tours.length ? `<p><b>חוויות לזוגות שאפשר להזמין דרכנו:</b> ${tours.map(attr).join(" · ")}</p>` : ""}
-<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></section>`;
+<p><a href="/${slug}/">למדריך המלא של ${attr(d.name)}</a></p></details>`;
     })
     .join("");
   const seasonsBlock = `<div class="g-list">
