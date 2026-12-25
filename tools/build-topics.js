@@ -62,6 +62,9 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
         body = body.slice(0, a) + `<details class="g-sec month-fold stay-fold" id="${fs}"${(t.fold.open || []).includes(id) ? " open" : ""}><summary><h2>` + body.slice(a + head.length, hEnd) + `</h2><span class="month-top">${top}</span></summary>` + body.slice(hEnd + 5, b) + "</details>" + body.slice(b + 10);
       });
     }
+    // עמודי החגים מקשרים לעמודי החודשים שבהם הם חלים.
+    const holMonths = { "thailand-passover": [3, 4], "thailand-summer-vacation": [7, 8], "thailand-sukkot": [9, 10], "thailand-hanukkah": [12, 1] }[t.slug];
+    if (holMonths) body += `<section class="g-sec" id="by-month"><h2>מזג האוויר לפי חודש</h2><nav class="guide-articles" aria-label="תאילנד לפי חודש">${holMonths.map((x) => `<a href="/${MONTH_SLUGS[x - 1]}/">תאילנד ב${info.months[x - 1]}</a>`).join("")}<a href="/best-time-to-visit-thailand/">כל החודשים</a></nav></section>`;
     if (faq) {
       body += `<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${faq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
       if (toc) toc += `<a href="#faq">שאלות נפוצות</a>`;
@@ -325,7 +328,7 @@ ${tBlocks}
       const w = info.weather[i], best = Math.min(...w);
       const top = W_REGIONS.filter((_, k) => w[k] === best).map(([, n]) => n).join(" ו");
       // כל חודש מתקפל (details), כדי שהעמוד יהיה קצר בטלפון. js/page.js פותח את החודש שבקישור (#month-N) ואת החודש הנוכחי.
-      return `<details class="g-sec month-fold" id="month-${i + 1}"><summary><h2>תאילנד ב${m}</h2><span class="month-top">${best === 2 ? "עונה גשומה בכל האזורים" : `מומלץ: ${top}`}</span></summary><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div><p><a href="/${MONTH_SLUGS[i]}/">המדריך המלא: תאילנד ב${m}</a></p></details>`;
+      return `<details class="g-sec month-fold" id="month-${i + 1}"><summary><h2>תאילנד ב${m}</h2><span class="month-top">${best === 2 ? "עונה גשומה בכל האזורים" : `מומלץ: ${top}`}</span></summary><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p class="reg-links">${regLinks(reg)}</p></div>`).join("")}</div><p><a href="/${MONTH_SLUGS[i]}/">המדריך המלא: תאילנד ב${m}</a></p></details>`;
     })
     .join("");
   const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12], "/thailand-hanukkah/"]];
@@ -376,7 +379,7 @@ ${W_REGIONS.map(([reg, n], k) => `<li>${n}: ${W_LABELS[mw[k]]}.</li>`).join("\n"
 ${mHol.map(([n, , link]) => `<li>מתכננים טיול ב${n.replace(/^ה/, "")}? ראו <a href="${link}">תאילנד ב${n.replace(/^ה/, "")}</a>.</li>`).join("\n")}
 <li>הדירוג הוא הערכה עונתית לתכנון. לפני שסוגרים תאריכים בודקים תחזית עדכנית.</li>
 </ul></section>
-<section class="g-sec" id="regions"><h2>מזג האוויר בתאילנד ב${m}, לפי אזור</h2><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h3>${n} ב${m}: ${W_LABELS[mw[k]]}</h3><p>העונות באזור: ${attr(S[reg][0])}. ${attr(S[reg][1].replace(" · ", ": "))}${/[.!]$/.test(S[reg][1]) ? "" : "."}</p><p>${regLinks(reg)}</p></div>`).join("")}<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. ${attr(S.center[1])}.</p><p>${regLinks("center")}</p></div></div></section>
+<section class="g-sec" id="regions"><h2>מזג האוויר בתאילנד ב${m}, לפי אזור</h2><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h3>${n} ב${m}: ${W_LABELS[mw[k]]}</h3><p>העונות באזור: ${attr(S[reg][0])}. ${attr(S[reg][1].replace(" · ", ": "))}${/[.!]$/.test(S[reg][1]) ? "" : "."}</p><p class="reg-links">${regLinks(reg)}</p></div>`).join("")}<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. ${attr(S.center[1])}.</p><p class="reg-links">${regLinks("center")}</p></div></div></section>
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד ב${m}</h2><p class="g-lead">היעדים באזורים עם הדירוג הגבוה בחודש הזה: ${mTop}.</p><div class="g-list">${mDest.map((d) => `<div><h3><a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name.split(" · ")[0])}</a></h3><p>${attr(d.sum)}</p><p><b>מתאים ל:</b> ${attr(d.aud)} · <b>${d.lo}–${d.hi} לילות</b></p></div>`).join("")}</div></section>
 ${mRoutes.length ? `<section class="g-sec" id="routes"><h2>מסלולים שמתאימים ל${m}</h2><div class="g-list">${mRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}</div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">שבוע</a> · <a href="/thailand-10-days/">10 ימים</a> · <a href="/thailand-2-weeks/">שבועיים</a> · <a href="/thailand-3-weeks/">3 שבועות</a>. רוצים מסלול אישי? <a href="/#quiz">בנו מסלול בכמה קליקים</a>.</p></section>` : ""}
 <section class="g-sec" id="months"><h2>חודשים אחרים</h2><p><a href="/${MONTH_SLUGS[prev]}/">תאילנד ב${info.months[prev]}</a> · <a href="/${MONTH_SLUGS[next]}/">תאילנד ב${info.months[next]}</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p><nav class="guide-articles" aria-label="תאילנד לפי חודש">${info.months.map((x, j) => (j === i ? "" : `<a href="/${MONTH_SLUGS[j]}/">${x}</a>`)).join("")}</nav></section>
@@ -871,7 +874,7 @@ ${NEWS.map((n) => require("./news-card")(n, attr, IMG, GUIDE_SLUGS)).join("\n")}
 </ul><p>רוצים מסלול לסוכות? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בסוכות</h2><div class="g-list">
 <div><h3>צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי</h3><p>באוקטובר הצפון מדורג "${W_LABELS[OCT[0]]}", והוא היעד המתאים ביותר בתקופה הזו. מנובמבר מתחילה בצפון העונה הקרירה והנוחה ביותר.</p><p>${regLinks("north")}</p></div>
-<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[1])}, ואוקטובר הוא סוף התקופה הזו. בנגקוק משתלבת טוב עם הצפון, בתחילת הטיול או בסופו.</p><p>${regLinks("center")}</p></div>
+<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[1])}, ואוקטובר הוא סוף התקופה הזו. בנגקוק משתלבת טוב עם הצפון, בתחילת הטיול או בסופו.</p><p class="reg-links">${regLinks("center")}</p></div>
 </div><p><a href="/best-time-to-visit-thailand/#month-10">תאילנד באוקטובר: הדירוג המלא</a></p></section>
 <section class="g-sec" id="beach"><h2>ומה עם החוף?</h2><p class="g-lead">אפשר לשלב כמה ימי חוף, ובוחרים את היעד והפעילויות לפי התחזית.</p><div class="g-list">
 <div><h3>חוף אנדמן: פוקט, קראבי, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}. באוקטובר עדיין בעונת הגשמים: ${attr(S.and[1].split(" · ")[1] || "")}.</p><p>${regLinks("and")}</p></div>
@@ -1248,7 +1251,7 @@ ${wkBlocks}`;
 <section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד בחנוכה</h2><div class="g-list">
 <div><h3>חוף אנדמן: פוקט, קראבי, קו פי פי, קו לנטה, קאו לאק</h3><p>העונה המומלצת: ${attr(S.and[0])}, ודצמבר נמצא בלב העונה. זה הזמן לימי חוף ולשיט בין האיים.</p><p>${regLinks("and")}</p></div>
 <div><h3>צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי</h3><p>${attr(S.north[0])}. בערבים ובבקרים קריר, וכדאי לקחת שכבה חמה. ראו <a href="/northern-thailand/">צפון תאילנד: יעדים ומסלול</a>.</p><p>${regLinks("north")}</p></div>
-<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. בנגקוק משתלבת בתחילת הטיול או בסופו.</p><p>${regLinks("center")}</p></div>
+<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. בנגקוק משתלבת בתחילת הטיול או בסופו.</p><p class="reg-links">${regLinks("center")}</p></div>
 <div><h3>איי המזרח: קו סמט, קו צ׳אנג, קו קוד</h3><p>${attr(S.east[0])}. מתאים למי שרוצה חוף בנסיעה מבנגקוק, בלי טיסת פנים.</p><p>${regLinks("east")}</p></div>
 </div><p><a href="/best-time-to-visit-thailand/#month-12">תאילנד בדצמבר: הדירוג המלא</a></p></section>
 <section class="g-sec" id="gulf"><h2>ומה עם קוסמוי וקופנגן?</h2><p class="g-lead">${attr(S.gulf[1])}</p><p>מי שרוצה בכל זאת את איי המפרץ בחנוכה בוחר יעד ופעילויות לפי התחזית. ברוב המקרים חוף אנדמן מתאים יותר בתקופה הזו. ראו <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> ו<a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a>.</p><p>${regLinks("gulf")}</p></section>

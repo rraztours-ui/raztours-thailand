@@ -4097,7 +4097,7 @@ g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
 `<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
 hubLinks(id),
 ],
-["when", `מתי לטוס ל${nm}`, bullets(g.when) + `<p class="g-more-links"><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p>`],
+["when", `מתי לטוס ל${nm}`, bullets(g.when) + `<p class="g-more-links"><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p><nav class="guide-articles month-chips" aria-label="תאילנד לפי חודש"><a href="/thailand-in-january/">ינואר</a><a href="/thailand-in-february/">פברואר</a><a href="/thailand-in-march/">מרץ</a><a href="/thailand-in-april/">אפריל</a><a href="/thailand-in-may/">מאי</a><a href="/thailand-in-june/">יוני</a><a href="/thailand-in-july/">יולי</a><a href="/thailand-in-august/">אוגוסט</a><a href="/thailand-in-september/">ספטמבר</a><a href="/thailand-in-october/">אוקטובר</a><a href="/thailand-in-november/">נובמבר</a><a href="/thailand-in-december/">דצמבר</a></nav>`],
 ["getting", "איך מגיעים ואיך מתניידים", list(g.getting) + `<p class="g-more-links"><a href="/getting-around-thailand/">תחבורה בכל יעדי תאילנד</a> · <a href="/transfers/">מעברים בין היעדים</a></p>`],
 [
 "areas",
