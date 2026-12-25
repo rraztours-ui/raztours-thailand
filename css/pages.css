@@ -2724,6 +2724,7 @@ details.month-fold > summary::after{grid-column:2;grid-row:1 / span 2}
 .guide-articles a.all-link{background:#0b6e4f;border-color:#0b6e4f;color:#fff}
 .g-sec .g-list h3 > a:not(:only-child){display:inline-block;padding:10px 2px;min-width:44px;text-align:center}
 .g-vs-title{margin:18px 0 8px}.g-sec nav.g-vs{margin-top:0}
+.g-sec nav.g-themes{margin-top:14px}
 .info-weather { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(.71rem, 2.7vw, 1rem); }
 .info-weather th, .info-weather td { border: 1px solid #c7dfd8; padding: .45em; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .info-weather thead { background: #e6f4ed; color: #14352e; }

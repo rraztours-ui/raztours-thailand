@@ -76,6 +76,18 @@ const vsLinks = (id, nm) => {
   if (GUIDE_VS.some(([ids]) => ids.includes(id))) links.push(`<a href="/thailand-comparisons/">כל ההשוואות</a>`);
   return `<p class="g-vs-title"><b>מתלבטים?</b> השוואות ומסלולים עם ${nm}:</p><nav class="guide-articles g-vs" aria-label="השוואות ומסלולים עם ${nm}">${links.join("")}</nav>`;
 };
+// כתבות הנושא שבהן לכל יעד יש פרק משלו (לפי ה-slug של המדריך). כשיעד נוסף לכתבת נושא, מוסיפים אותו גם כאן.
+const GUIDE_THEMES = [
+  ["temples-in-thailand", "מקדשים ב", ["bangkok", "chiang-mai", "chiang-rai", "ayutthaya", "sukhothai", "phuket", "koh-samui", "krabi", "koh-lanta", "pattaya", "hua-hin", "pai", "ubon-ratchathani"]],
+  ["nature-in-thailand", "טבע ב", ["khao-sok", "kanchanaburi", "chiang-mai", "pai", "krabi", "koh-samui", "koh-phangan", "koh-chang", "koh-phi-phi", "koh-lanta", "ubon-ratchathani", "udon-thani", "khao-lak", "koh-kood"]],
+  ["nightlife-in-thailand", "חיי לילה ב", ["bangkok", "phuket", "koh-phangan", "pattaya", "koh-samui", "koh-phi-phi", "koh-tao", "chiang-mai", "krabi", "koh-chang", "chiang-rai", "hua-hin", "pai", "ubon-ratchathani", "khao-lak", "koh-samet", "koh-lipe"]],
+];
+const themeLinks = (id, nm) => {
+  const slug = GUIDE_SLUGS[id];
+  const links = GUIDE_THEMES.filter(([, , slugs]) => slugs.includes(slug)).map(([page, label]) => `<a href="/${page}/#${slug}">${label}${nm}</a>`);
+  links.push(`<a href="/day-trips-in-thailand/#${slug}">טיולי יום מ${nm}</a>`, `<a href="/things-to-do-in-thailand/">אטרקציות בכל תאילנד</a>`);
+  return `<nav class="guide-articles g-vs g-themes" aria-label="עוד על ${nm}">${links.join("")}</nav>`;
+};
 function guideContent(id) {
   const d = byId[id];
   const g = GUIDES[id];
@@ -139,7 +151,7 @@ function guideContent(id) {
         ? `<p class="g-lead">${esc(areas.intro)}</p><div class="area-grid">${areas.areas.map((a) => `<article class="area-card">${areaPhoto(a, nm)}<h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`).join("")}</div>`
         : "",
     ],
-    ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`) + `<p class="g-more-links"><a href="/things-to-do-in-thailand/">אטרקציות בתאילנד: מה חובה לראות בכל יעד</a></p>`],
+    ["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`) + themeLinks(id, esc(nm))],
     ["families", "למשפחות עם ילדים", list(g.families, photos.families) + ((g.families || []).length ? `<p class="g-more-links"><a href="/thailand-with-kids/">תאילנד עם ילדים: המדריך המלא</a></p>` : "")],
     ["couples", "לזוגות", list(g.couples, photos.couples) + ((g.couples || []).length ? `<p class="g-more-links"><a href="/thailand-for-couples/">תאילנד לזוגות: המדריך המלא</a></p>` : "")],
     ["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips) + (id === "bkk" ? `<p class="g-more-links"><a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק: כל הפרטים</a></p>` : `<p class="g-more-links"><a href="/day-trips-in-thailand/">טיולי יום בתאילנד: לאן יוצאים מכל יעד</a></p>`)],
