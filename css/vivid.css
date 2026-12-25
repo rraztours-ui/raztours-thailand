@@ -448,3 +448,20 @@ footer details > summary { color: #e4f3f1; }
 /* שאלון, שלב התקציב: אפשרויות התקציב בשתי עמודות, כדי שהשלב ייכנס במסך הטלפון */
 .opts:has(> .chip[data-bud]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .opts:has(> .chip[data-bud]) .chip { min-height: 48px; padding-inline: 4px; font-size: 14px; white-space: nowrap; }
+
+/* כרטיס המסלול שנבנה: הראש בטורקיז לגונה במקום כמעט שחור, והקישורים "שמרו כ־PDF"/"שתפו" בגובה 44 */
+.route-card .rc-head {
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgb(67 211 198 / 10%), transparent 60%),
+    linear-gradient(160deg, #087480, #065f6b);
+}
+.rc-link { min-height: 44px; display: inline-flex; align-items: center; color: #fff; }
+/* טקסטים בהירים בכרטיס המסלול: ניגודיות 4.5 ומעלה על הטורקיז */
+.route-card .rc-head .rc-eyebrow,
+.route-card .rc-head .rc-choice,
+.route-card .rc-head .rc-add { color: #fff1cc; }
+.route-card .rc-head small,
+.route-card .rc-head .rc-leg,
+.route-card .rc-head .rc-remove { color: #e8f6f4; }
+.route-card .rc-head .rc-wa-alt { color: #fff; }
+.route-card .rc-head .rc-choice { border-color: #fff1cc; }
