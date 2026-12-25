@@ -10,6 +10,7 @@ const PAGES = [
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
   ["pattaya-or-hua-hin", "פטאיה או הואה הין"],
   ["koh-lanta-or-koh-phi-phi", "קו לנטה או קו פי פי"],
+  ["koh-samet-or-koh-chang", "קו סמט או קו צ׳אנג"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["thailand-passover", "תאילנד בפסח"],
   ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
