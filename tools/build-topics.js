@@ -42,7 +42,7 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const { D, AREAS, GUIDE_SLUGS, IMG, areaPhoto } = ctx;
   const homeAnchors = /href="#(quiz|guides|dest|areas|transfers|info|entry|activities|stays|kosher|faq)"/g;
-  const FAQ = topicFaq({ D, S: D.seasons, byId: Object.fromEntries(D.dest.map((d) => [d.id, d])) });
+  const FAQ = topicFaq({ D, AREAS, S: D.seasons, byId: Object.fromEntries(D.dest.map((d) => [d.id, d])) });
   const page = (t, body, toc = "") => {
     const url = `${site}/${t.slug}/`;
     const faq = FAQ[t.slug];
