@@ -611,6 +611,8 @@ ${v.short.map((x) => `<li>${x}</li>`).join("\n")}
 ${v.choose.map(([h, x]) => `<div><h4>${h}</h4><p>${x}</p></div>`).join("\n")}
 </div><p>מתלבטים? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> ונבנה לכם מסלול, או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${vsBlocks}`;
+    // בכל השוואה: שאלה "איפה לישון" לכל אחד משני היעדים, מנתוני האזורים (רק אם עוד אין שאלה כזו)
+    FAQ[v.slug] = (FAQ[v.slug] || []).concat(v.ids.filter((id) => AREAS[id] && !(FAQ[v.slug] || []).some(([q]) => q.includes("לישון ב" + byId[id].name.split(" · ")[0]))).map((id) => [`איפה כדאי לישון ב${byId[id].name.split(" · ")[0]}?`, FAQ.__stay(id)]));
     urls.push(page(v, vsBody, `<a href="#short">בקצרה</a><a href="#compare">טבלת השוואה</a><a href="#choose">איך בוחרים</a>${v.ids.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(byId[id].name)}</a>`).join("")}`));
   }
 
