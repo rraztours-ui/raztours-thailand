@@ -24,6 +24,7 @@ const PAGES = [
   ["koh-lipe-or-koh-lanta", "קו ליפה או קו לנטה"],
   ["koh-kood-or-koh-chang", "קו קוד או קו צ׳אנג"],
   ["koh-samui-or-krabi", "קוסמוי או קראבי"],
+  ["pai-or-chiang-rai", "פאי או צ׳יאנג ראי"],
   ["best-time-to-visit-thailand", "מתי לטוס לתאילנד"],
   ["thailand-passover", "תאילנד בפסח"],
   ["thailand-summer-vacation", "תאילנד בחופש הגדול"],
