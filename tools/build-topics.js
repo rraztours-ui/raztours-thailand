@@ -1066,5 +1066,41 @@ ${wkBlocks}`;
 <li>כמה ימים יש לכם? ראו <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>.</li>
 </ul></section>`;
   urls.push(page(hanukkah, hkBody, hkToc));
+  // כתבה: טיולי יום מבנגקוק. נבנית מפרק טיולי היום במדריך בנגקוק ומנתוני היעדים הקרובים.
+  const dtFrom = (id) => ((GUIDES[id].getting || []).find(([k]) => k === "מבנגקוק") || [])[1] || D.conn[id] || byId[id].acc;
+  const DT_DAY = ["ayu", "kan"].filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id]);
+  const DT_STAY = ["pty", "hua", "sme"].filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id]);
+  const dtMarkets = (GUIDES.bkk.dayTrips || []).find(([k]) => k.includes("שוק"));
+  const dayTrips = {
+    slug: "day-trips-from-bangkok",
+    h1: "טיולי יום מבנגקוק",
+    title: "טיולי יום מבנגקוק: איותאיה, קנצ׳נבורי, השווקים הצפים ויעדי חוף קרובים | RAZ TOURS",
+    description: "לאן יוצאים מבנגקוק ליום אחד או ללילה: איותאיה, קנצ׳נבורי והגשר על נהר הקוואי, השוק הצף ושוק הרכבת, וגם פטאיה, הואה הין וקו סמט. כמה זמן נסיעה ומה רואים.",
+    tagline: "לאן יוצאים ליום אחד או ללילה, כמה זמן נוסעים ומה רואים",
+    image: "photos/destination-ayu.jpg",
+    plan: "רוצים לשלב טיול יום במסלול? נבנה לכם אותו.",
+  };
+  const dtCard = (id, extra) => { const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><ul><li><b>איך מגיעים מבנגקוק:</b> ${attr(dtFrom(id))}</li><li><b>כמה זמן:</b> ${attr(extra)}</li></ul><h3>מה רואים</h3><div class="g-list">${(g.mustSee || []).slice(0, 4).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; };
+  const dtTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">יעד</th><th scope="col">איך מגיעים מבנגקוק</th><th scope="col">כמה זמן להקדיש</th></tr></thead><tbody>${[...DT_DAY, ...DT_STAY].map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="איך מגיעים מבנגקוק">${attr(dtFrom(id))}</td><td data-label="כמה זמן להקדיש">${byId[id].lo}–${byId[id].hi} לילות${DT_DAY.includes(id) ? ", או טיול יום" : ""}</td></tr>`).join("")}</tbody></table>`;
+  const dtBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>מבנגקוק יוצאים בקלות ליום אחד: לאיותאיה, לשווקים הצפים או לקנצ׳נבורי.</li>
+<li>איותאיה היא הקרובה ביותר: ${attr(dtFrom("ayu"))}</li>
+<li>קנצ׳נבורי רחוקה יותר, ועדיף להקדיש לה לילה: ${attr(byId.kan.sum)}</li>
+<li>רוצים ים בלי טיסת פנים? פטאיה, הואה הין וקו סמט נמצאות בנסיעה מבנגקוק, ומתאימות ללילה או יותר.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>היעדים הקרובים לבנגקוק</h2>${dtTable}</section>
+${DT_DAY.map((id) => dtCard(id, id === "ayu" ? "יום אחד מספיק. מי שרוצה לטייל בקצב רגוע נשאר לילה." : "יום ארוך, או לילה אחד. למפלי אראוואן מקדישים יום נפרד.")).join("")}
+${dtMarkets ? `<section class="g-sec" id="markets"><h2>השוק הצף ושוק הרכבת</h2><p class="g-lead">${attr(dtMarkets[0])}: ${attr(dtMarkets[1])}</p><p>כדאי לצאת מוקדם בבוקר. <a href="/bangkok/#trips">עוד טיולי יום במדריך בנגקוק</a></p></section>` : ""}
+<section class="g-sec" id="beach"><h2>חוף קרוב לבנגקוק</h2><p class="g-lead">שלושה יעדי חוף שמגיעים אליהם מבנגקוק בנסיעה, בלי טיסת פנים. מתאימים ללילה אחד או יותר, ופחות לטיול של יום.</p></section>
+${DT_STAY.map((id) => dtCard(id, `${byId[id].lo}–${byId[id].hi} לילות`)).join("")}
+<section class="g-sec" id="tips"><h2>איך מתכננים טיול יום מבנגקוק</h2><ul>
+<li>יוצאים מוקדם בבוקר, לפני החום והפקקים.</li>
+<li>הכי נוח עם נהג פרטי ליום או בסיור מאורגן. לאיותאיה ולקנצ׳נבורי אפשר להגיע גם ברכבת.</li>
+<li>לא דוחסים שני יעדים רחוקים ליום אחד. את השוק הצף ואת שוק הרכבת כן אפשר לשלב באותו בוקר.</li>
+<li>למקדשים באיותאיה מגיעים עם כתפיים וברכיים מכוסות.</li>
+<li>כמה לילות בבנגקוק ואיפה לישון: <a href="/bangkok/">מדריך בנגקוק</a> ו<a href="/where-to-stay/#bangkok">איפה לישון בבנגקוק</a>. ההמשך מבנגקוק: <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/thailand-1-week/">תאילנד לשבוע</a>.</li>
+</ul></section>`;
+  const dtToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים הקרובים</a>${DT_DAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#markets">השווקים</a><a href="#beach">חוף קרוב</a>${DT_STAY.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">תכנון</a>`;
+  urls.push(page(dayTrips, dtBody, dtToc));
   return urls;
 };

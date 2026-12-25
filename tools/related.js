@@ -9,6 +9,7 @@ const PAGES = [
   ["bangkok-or-chiang-mai", "בנגקוק או צ׳יאנג מאי"],
   ["thailand-islands", "האיים בתאילנד: איזה אי לבחור"],
   ["northern-thailand", "צפון תאילנד"],
+  ["day-trips-from-bangkok", "טיולי יום מבנגקוק"],
   ["money-in-thailand", "כסף בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
   ["pattaya-or-hua-hin", "פטאיה או הואה הין"],
