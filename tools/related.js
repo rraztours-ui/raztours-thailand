@@ -34,6 +34,7 @@ const PAGES = [
   ["koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],
   ["thailand-trip-cost", "כמה עולה טיול לתאילנד"],
   ["thailand-2-weeks", "מסלול תאילנד לשבועיים"],
+  ["thailand-3-weeks", "מסלול תאילנד ל־3 שבועות"],
   ["thailand-with-kids", "תאילנד עם ילדים"],
   ["thailand-for-couples", "תאילנד לזוגות"],
   ["where-to-stay", "איפה לישון בתאילנד"],
@@ -47,7 +48,7 @@ const PAGES = [
 // בלוק קישורים לשאר עמודי המדריך, בלי העמוד הנוכחי. מקובץ לפי נושא, כדי שבטלפון הוא יהיה קצר ונוח:
 // שתי הקבוצות הראשונות פתוחות, והשאר נפתחות בלחיצה (הקישורים נשארים בעמוד גם כשהקבוצה מקופלת).
 const MORE_HUBS = ["thailand-islands", "andaman-coast", "gulf-islands", "northern-thailand", "eastern-thailand", "day-trips-from-bangkok"];
-const MORE_PLAN = ["thailand-first-time", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost"];
+const MORE_PLAN = ["thailand-first-time", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "thailand-3-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost"];
 const MORE_WHEN = ["best-time-to-visit-thailand", "thailand-passover", "thailand-summer-vacation", "thailand-sukkot", "thailand-hanukkah"];
 const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : 4);
 const MORE_TITLES = ["מדריכי אזור", "מתכננים טיול", "איזה יעד לבחור", "מתי לטוס וחגים", "מידע מעשי"];

@@ -1308,5 +1308,51 @@ ${eastRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt
 </div><p>חלוקת לילות: <a href="/thailand-1-week/">תאילנד לשבוע</a>. מתלבטים? ראו <a href="/pattaya-or-hua-hin/">פטאיה או הואה הין</a> ו<a href="/koh-samet-or-koh-chang/">קו סמט או קו צ׳אנג</a>. עוד יעדים קרובים לבנגקוק: <a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק</a>.</p></section>`;
   const eastToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${EAST_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a>`;
   urls.push(page(east, eastBody, eastToc));
+  // כתבה: תאילנד ל־3 שבועות (20 לילות). משלבת צפון ואיים. חלוקת הלילות באותו מנגנון (allocate) לפי הטווח המומלץ לכל יעד.
+  const W3 = 20;
+  const w3Conn = (a, b) => conn(a, b) || (a === "cmi" || b === "cmi" ? "טיסת פנים מצ׳יאנג מאי" : "");
+  const w3Routes = [
+    [["bkk", "cmi", "hkt", "kbi"], "צפון ואחריו חוף אנדמן: עיר, הרים ומקדשים, ואז שני בסיסי חוף עם מעבר יבשתי ביניהם.", "and"],
+    [["bkk", "cmi", "sam", "pha"], "צפון ואחריו איי המפרץ: מתאים במיוחד לקיץ ולחופש הגדול.", "gulf"],
+    [["bkk", "hkt", "phi", "kbi", "lan"], "חוף אנדמן לעומק: ארבעה יעדים עם שיט ביניהם, בקצב רגוע.", "and"],
+    [["bkk", "cmi", "sam", "pha", "tao"], "צפון ושלושת איי המפרץ, עם זמן לשנורקל בקו טאו.", "gulf"],
+  ]
+    .map(([ids, txt, reg]) => ({ ids, txt, reg, st: ids.every((id) => byId[id]) && allocate(ids, W3) }))
+    .filter((r) => r.st);
+  const w3 = {
+    slug: "thailand-3-weeks",
+    h1: "מסלול תאילנד ל־3 שבועות",
+    title: "מסלול תאילנד ל־3 שבועות: צפון ואיים, עם חלוקת לילות ומעברים | RAZ TOURS",
+    description: "מסלולים ל־3 שבועות בתאילנד שמשלבים את בנגקוק, צ׳יאנג מאי והאיים: חוף אנדמן בחורף או איי המפרץ בקיץ. לכל מסלול חלוקת לילות, מעברים בין היעדים והעונה המתאימה.",
+    tagline: "מסלולים ל־20 לילות שמשלבים צפון ואיים, עם חלוקת לילות ומעברים",
+    image: "photos/destination-cmi.jpg",
+  };
+  const w3Blocks = w3Routes
+    .map((r, i) => {
+      let night = 1;
+      const stops = r.st
+        .map((x, k) => {
+          const d = byId[x.id], g = GUIDES[x.id] || {};
+          const from = night, to = night + x.n - 1;
+          night += x.n;
+          const how = k === 0 ? "טיסה מישראל לבנגקוק" : w3Conn(r.ids[k - 1], x.id);
+          const ideas = (i > 0 && k === 0 ? [] : g.itinerary || []).slice(0, Math.min(3, x.n)).map(([, t]) => `<li>${attr(t)}</li>`).join("");
+          return `<div><h4>${attr(d.name)} · ${x.n} לילות (לילות ${from}–${to})</h4>${how ? `<p><b>איך מגיעים:</b> ${attr(how)}</p>` : ""}${ideas ? `<ul>${ideas}</ul>` : ""}<p><a href="/${GUIDE_SLUGS[x.id]}/">למדריך ${attr(d.name)}</a>${AREAS[x.id] ? ` · <a href="/where-to-stay/#${GUIDE_SLUGS[x.id]}">איפה לישון</a>` : ""}</p></div>`;
+        })
+        .join("");
+      return `<section class="g-sec" id="route-${i + 1}"><h2>מסלול ${i + 1}: ${attr(names(r.ids))}</h2>${picture(IMG[r.ids[r.ids.length - 1]], byId[r.ids[r.ids.length - 1]].name)}<p class="g-lead">${attr(r.txt)}</p><p><b>העונה המתאימה לחלק החוף (${attr(D.regions[r.reg])}):</b> ${attr(S[r.reg][0])}. ${attr(S[r.reg][1].replace(" · ", ": "))}${/[.]$/.test(S[r.reg][1]) ? "" : "."}</p><div class="g-list">${stops}</div></section>`;
+    })
+    .join("");
+  const w3Toc = `<a href="#short">בקצרה</a>` + w3Routes.map((r, i) => `<a href="#route-${i + 1}">מסלול ${i + 1}</a>`).join("") + `<a href="#north">מתי הצפון מתאים</a>`;
+  const w3Body = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בשלושה שבועות אפשר לשלב את בנגקוק, את הצפון ואת האיים בקצב נוח, בלי לרוץ.</li>
+<li>כל המסלולים כאן הם ל־${W3} לילות ומתחילים בבנגקוק. חלוקת הלילות היא המלצה, ואפשר לשנות אותה.</li>
+<li>את צד החוף בוחרים לפי העונה: חוף אנדמן בעיקר בחורף, איי המפרץ גם בקיץ.</li>
+<li>גם בשלושה שבועות עדיף צד אחד של החוף: כל מעבר לוקח חלק מהיום.</li>
+<li>יש לכם פחות זמן? ראו <a href="/thailand-2-weeks/">מסלול לשבועיים</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-1-week/">תאילנד לשבוע</a>.</li>
+</ul><div class="g-list">${w3Routes.map((r, i) => `<div><h4><a href="#route-${i + 1}">מסלול ${i + 1}: ${attr(names(r.ids))}</a></h4><p>${r.st.map((x) => `${attr(short(x.id))} ${x.n} לילות`).join(", ")}. ${attr(r.txt)}</p></div>`).join("")}</div><p>רוצים מסלול שמותאם לתאריכים ולהרכב שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
+${w3Blocks}
+<section class="g-sec" id="north"><h2>מתי הצפון מתאים</h2><p class="g-lead">${attr(S.north[0])}. ${attr(S.north[1])}</p><p>ראו <a href="/northern-thailand/">צפון תאילנד: יעדים ומסלול</a>, <a href="/andaman-coast/">חוף אנדמן</a> ו<a href="/gulf-islands/">איי המפרץ</a>.</p></section>`;
+  urls.push(page(w3, w3Body, w3Toc));
   return urls;
 };
