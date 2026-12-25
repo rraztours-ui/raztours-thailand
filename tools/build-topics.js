@@ -317,6 +317,7 @@ ${tBlocks}
     image: "photos/phi.jpg",
   };
   const W_LABELS = ["מאוד מומלץ", "טוב", "גשום"];
+  const MONTH_SLUGS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"].map((m) => `thailand-in-${m}`);
   const W_REGIONS = [["north", "צפון תאילנד"], ["and", "חוף אנדמן"], ["gulf", "איי המפרץ"]];
   const regLinks = (reg) => D.dest.filter((d) => d.reg === reg && GUIDE_SLUGS[d.id]).map((d) => `<a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name)}</a>`).join(" · ");
   const monthBlocks = info.months
@@ -324,7 +325,7 @@ ${tBlocks}
       const w = info.weather[i], best = Math.min(...w);
       const top = W_REGIONS.filter((_, k) => w[k] === best).map(([, n]) => n).join(" ו");
       // כל חודש מתקפל (details), כדי שהעמוד יהיה קצר בטלפון. js/page.js פותח את החודש שבקישור (#month-N) ואת החודש הנוכחי.
-      return `<details class="g-sec month-fold" id="month-${i + 1}"><summary><h2>תאילנד ב${m}</h2><span class="month-top">${best === 2 ? "עונה גשומה בכל האזורים" : `מומלץ: ${top}`}</span></summary><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></details>`;
+      return `<details class="g-sec month-fold" id="month-${i + 1}"><summary><h2>תאילנד ב${m}</h2><span class="month-top">${best === 2 ? "עונה גשומה בכל האזורים" : `מומלץ: ${top}`}</span></summary><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div><p><a href="/${MONTH_SLUGS[i]}/">המדריך המלא: תאילנד ב${m}</a></p></details>`;
     })
     .join("");
   const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12], "/thailand-hanukkah/"]];
@@ -340,6 +341,49 @@ ${tBlocks}
 <section class="g-sec" id="holidays"><h2>לאן נוסעים בכל חג</h2><p class="g-lead">הדירוג של כל אזור בחודשים שבהם חלים החגים והחופשות.</p><div class="g-list">${holidayBlocks}</div><p>רוצים מסלול לפי התאריכים שלכם? <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a> או התקשרו: <a href="tel:+972505192599">050-519-2599</a>.</p></section>
 ${monthBlocks}`;
   urls.push(page(when, wBody, wToc));
+  // עמוד לכל חודש ("תאילנד באוגוסט"): נבנה מטבלת מזג האוויר (info.weather), מתיאורי העונות (D.seasons), מהיעדים ומהמסלולים.
+  const MON_IMG = ["photos/phi.jpg", "photos/destination-kbi.jpg", "photos/destination-sam.jpg", "photos/destination-pha.jpg", "photos/tao.jpg", "photos/destination-sam.jpg", "photos/destination-pha.jpg", "photos/destination-sam.jpg", "photos/tao.jpg", "photos/destination-cmi.jpg", "photos/hkt.jpg", "photos/destination-lan.jpg"];
+  const monJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ו${a[a.length - 1]}` : a[0] || "");
+  info.months.forEach((m, i) => {
+    const mw = info.weather[i], mBest = Math.min(...mw);
+    const mTopRegs = W_REGIONS.filter((_, k) => mw[k] === mBest);
+    const mTop = mTopRegs.map(([, n]) => n).join(" ו");
+    const mRain = W_REGIONS.filter((_, k) => mw[k] === 2).map(([, n]) => n);
+    const mOk = W_REGIONS.filter((_, k) => mw[k] < 2).map(([r]) => r);
+    const mHol = HOLIDAYS.filter(([, ms]) => ms.includes(i + 1));
+    const mDest = D.dest.filter((d) => mTopRegs.some(([r]) => r === d.reg) && GUIDE_SLUGS[d.id] && d.hi);
+    const mRoutes = D.routes.filter(([ids]) => ids.every((id) => byId[id]) && ids.some((id) => mTopRegs.some(([r]) => r === byId[id].reg)) && ids.every((id) => byId[id].reg === "center" || mOk.includes(byId[id].reg))).slice(0, 3);
+    const prev = (i + 11) % 12, next = (i + 1) % 12;
+    const mPage = {
+      slug: MONTH_SLUGS[i],
+      h1: `תאילנד ב${m}: לאן נוסעים ומה מזג האוויר`,
+      title: `תאילנד ב${m}: מזג האוויר ולאן כדאי לנסוע | RAZ TOURS`,
+      description: `תאילנד ב${m}: הדירוג העונתי של צפון תאילנד, חוף אנדמן ואיי המפרץ, היעדים המומלצים בחודש הזה (${mTop}), מסלולים מתאימים ושאלות נפוצות.`,
+      tagline: `מומלץ ב${m}: ${mTop}`,
+      image: MON_IMG[i],
+      plan: `רוצים מסלול לתאילנד ב${m}? נבנה לכם אותו לפי העונה.`,
+    };
+    const mFaq = [
+      [`כדאי לטוס לתאילנד ב${m}?`, `כן. ב${m} הדירוג העונתי הגבוה הוא של ${mTop} (${W_LABELS[mBest]}), ובוחרים את היעדים בהתאם.`],
+      [`איפה הכי טוב בתאילנד ב${m}?`, `${mTop}. היעדים המרכזיים: ${monJoin(mDest.slice(0, 5).map((d) => d.name.split(" · ")[0]))}.`],
+      [`יורד גשם בתאילנד ב${m}?`, mRain.length ? `ב${m} הדירוג העונתי של ${monJoin(mRain)} הוא "גשום". ${mOk.length ? `האזורים הנוחים יותר בחודש הזה: ${monJoin(W_REGIONS.filter(([r]) => mOk.includes(r)).map(([, n]) => n))}.` : ""}` : `ב${m} אף אחד משלושת האזורים (הצפון, חוף אנדמן ואיי המפרץ) לא מדורג כגשום.`],
+    ];
+    mPage.faqSchema = mFaq;
+    mPage.list = mDest.map((d) => d.id);
+    const mBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>ב${m} הדירוג העונתי הגבוה הוא של ${mTop}: ${W_LABELS[mBest]}.</li>
+${W_REGIONS.map(([reg, n], k) => `<li>${n}: ${W_LABELS[mw[k]]}.</li>`).join("\n")}
+${mHol.map(([n, , link]) => `<li>מתכננים טיול ב${n.replace(/^ה/, "")}? ראו <a href="${link}">תאילנד ב${n.replace(/^ה/, "")}</a>.</li>`).join("\n")}
+<li>הדירוג הוא הערכה עונתית לתכנון. לפני שסוגרים תאריכים בודקים תחזית עדכנית.</li>
+</ul></section>
+<section class="g-sec" id="regions"><h2>מזג האוויר בתאילנד ב${m}, לפי אזור</h2><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h3>${n} ב${m}: ${W_LABELS[mw[k]]}</h3><p>העונות באזור: ${attr(S[reg][0])}. ${attr(S[reg][1].replace(" · ", ": "))}${/[.!]$/.test(S[reg][1]) ? "" : "."}</p><p>${regLinks(reg)}</p></div>`).join("")}<div><h3>בנגקוק והסביבה</h3><p>${attr(S.center[0])}. ${attr(S.center[1])}.</p><p>${regLinks("center")}</p></div></div></section>
+<section class="g-sec" id="where"><h2>לאן נוסעים בתאילנד ב${m}</h2><p class="g-lead">היעדים באזורים עם הדירוג הגבוה בחודש הזה: ${mTop}.</p><div class="g-list">${mDest.map((d) => `<div><h3><a href="/${GUIDE_SLUGS[d.id]}/">${attr(d.name.split(" · ")[0])}</a></h3><p>${attr(d.sum)}</p><p><b>מתאים ל:</b> ${attr(d.aud)} · <b>${d.lo}–${d.hi} לילות</b></p></div>`).join("")}</div></section>
+${mRoutes.length ? `<section class="g-sec" id="routes"><h2>מסלולים שמתאימים ל${m}</h2><div class="g-list">${mRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}</div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">שבוע</a> · <a href="/thailand-10-days/">10 ימים</a> · <a href="/thailand-2-weeks/">שבועיים</a> · <a href="/thailand-3-weeks/">3 שבועות</a>. רוצים מסלול אישי? <a href="/#quiz">בנו מסלול בכמה קליקים</a>.</p></section>` : ""}
+<section class="g-sec" id="months"><h2>חודשים אחרים</h2><p><a href="/${MONTH_SLUGS[prev]}/">תאילנד ב${info.months[prev]}</a> · <a href="/${MONTH_SLUGS[next]}/">תאילנד ב${info.months[next]}</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p><nav class="guide-articles" aria-label="תאילנד לפי חודש">${info.months.map((x, j) => (j === i ? "" : `<a href="/${MONTH_SLUGS[j]}/">${x}</a>`)).join("")}</nav></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${mFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+    const mToc = `<a href="#short">בקצרה</a><a href="#regions">מזג האוויר לפי אזור</a><a href="#where">לאן נוסעים</a>${mRoutes.length ? `<a href="#routes">מסלולים</a>` : ""}<a href="#months">חודשים אחרים</a><a href="#faq">שאלות נפוצות</a>`;
+    urls.push(page(mPage, mBody, mToc));
+  });
   // כתבה: כמה עולה טיול לתאילנד. בלי מחירים: מסבירה ממה המחיר מורכב ומה משפיע עליו, ומפנה להצעה אישית.
   const cost = {
     slug: "thailand-trip-cost",
