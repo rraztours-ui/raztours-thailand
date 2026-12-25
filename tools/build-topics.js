@@ -128,11 +128,12 @@ ${head
   const withAreas = D.dest.filter((d) => AREAS[d.id] && GUIDE_SLUGS[d.id]);
   const toc = withAreas.map((d) => `<a href="#${GUIDE_SLUGS[d.id]}">${attr(d.name)}</a>`).join("");
   const body = withAreas
-    .map((d) => {
+    .map((d, i) => {
       const a = AREAS[d.id];
-      return `<section class="g-sec" id="${GUIDE_SLUGS[d.id]}"><h2>איפה לישון ב${attr(d.name.split(" · ")[0])}</h2><p class="g-lead">${attr(a.intro)}</p><div class="area-grid">${a.areas
+      // כל יעד מתקפל (details), כדי שהעמוד יהיה קצר בטלפון. ארבעת היעדים הראשונים פתוחים, ו־js/page.js פותח את היעד שבקישור (#slug).
+      return `<details class="g-sec month-fold stay-fold" id="${GUIDE_SLUGS[d.id]}"${i < 4 ? " open" : ""}><summary><h2>איפה לישון ב${attr(d.name.split(" · ")[0])}</h2><span class="month-top">${a.areas.length} אזורים</span></summary><p class="g-lead">${attr(a.intro)}</p><div class="area-grid">${a.areas
         .map((x) => `<article class="area-card">${areaPhoto(x, d.name.split(" · ")[0])}<h3>${attr(x.n)}</h3><p>${attr(x.d)}</p><p class="area-for"><b>מתאים ל:</b> ${attr(x.f)}</p></article>`)
-        .join("")}</div><p><a href="/${GUIDE_SLUGS[d.id]}/#areas">למדריך המלא של ${attr(d.name)}: אזורים, מלונות ואטרקציות</a></p></section>`;
+        .join("")}</div><p><a href="/${GUIDE_SLUGS[d.id]}/#areas">למדריך המלא של ${attr(d.name)}: אזורים, מלונות ואטרקציות</a></p></details>`;
     })
     .join("");
   urls.push(page(stay, body, toc));

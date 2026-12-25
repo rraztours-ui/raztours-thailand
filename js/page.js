@@ -112,12 +112,15 @@ if (document.documentElement.scrollHeight > innerHeight * 3) {
       const el = location.hash && document.getElementById(location.hash.slice(1));
       if (el && el.matches("details.month-fold")) {
         el.open = true;
-        el.scrollIntoView();
+        // גוללים אחרי שהפריסה התעדכנה, ושוב אחרי שהתמונות נטענו (הן משנות את גובה העמוד)
+        requestAnimationFrame(() => el.scrollIntoView());
+        if (document.readyState !== "complete") addEventListener("load", () => el.scrollIntoView(), { once: true });
         return true;
       }
       return false;
     };
-    if (!openHash()) folds[new Date().getMonth()].open = true;
+    // בעמוד "מתי לטוס" (12 חודשים) נפתח החודש הנוכחי. בעמודים אחרים (למשל "איפה לישון") נשאר מה שפתוח מראש.
+    if (!openHash() && folds.length === 12 && !document.querySelector("details.stay-fold")) folds[new Date().getMonth()].open = true;
     addEventListener("hashchange", openHash);
   }
 }
