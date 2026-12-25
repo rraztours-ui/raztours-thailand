@@ -44,6 +44,8 @@ const hubLinks = (id) => {
 };
 // כתבות ההשוואה שכל יעד מופיע בהן. השוואה חדשה ב-tools/build-topics.js (versusPages) מוסיפים גם כאן.
 const GUIDE_VS = [
+  [["ayu", "kan"], "ayutthaya-or-kanchanaburi", "איותאיה או קנצ׳נבורי"],
+  [["sok", "lak"], "khao-sok-or-khao-lak", "קאו סוק או קאו לאק"],
   [["hkt", "sam"], "phuket-or-koh-samui", "פוקט או קוסמוי"],
   [["kbi", "hkt"], "krabi-or-phuket", "קראבי או פוקט"],
   [["pha", "sam"], "koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],

@@ -41,6 +41,8 @@ const PAGES = [
   ["koh-samui-or-koh-tao", "קוסמוי או קו טאו"],
   ["phuket-or-koh-phi-phi", "פוקט או קו פי פי"],
   ["chiang-mai-or-pai", "צ׳יאנג מאי או פאי"],
+  ["ayutthaya-or-kanchanaburi", "איותאיה או קנצ׳נבורי"],
+  ["khao-sok-or-khao-lak", "קאו סוק או קאו לאק"],
   ["koh-yao-noi-or-koh-lanta", "קו יאו נוי או קו לנטה"],
   ["koh-samui-or-krabi", "קוסמוי או קראבי"],
   ["pai-or-chiang-rai", "פאי או צ׳יאנג ראי"],
