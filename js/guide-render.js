@@ -33,6 +33,7 @@ const guideUrl = (id) => `/${GUIDE_SLUGS[id]}/`;
 const GUIDE_HUBS = [
   [["hkt", "phi", "lan", "yao", "lip", "sam", "pha", "tao", "sme", "kol", "cha", "kud"], "/thailand-islands/", "האיים בתאילנד: איזה אי לבחור"],
   [["hkt", "kbi", "phi", "lan", "lak", "sok", "yao", "lip"], "/andaman-coast/", "חוף אנדמן: יעדים ומסלול"],
+  [["sam", "pha", "tao"], "/gulf-islands/", "איי המפרץ: קוסמוי, קופנגן וקו טאו"],
   [["cmi", "cri", "pai", "skt"], "/northern-thailand/", "צפון תאילנד: יעדים ומסלול"],
   [["bkk", "ayu", "kan", "hua", "pty", "sme"], "/day-trips-from-bangkok/", "טיולי יום מבנגקוק ויעדים קרובים"],
 ];

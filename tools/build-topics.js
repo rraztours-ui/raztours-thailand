@@ -1193,8 +1193,44 @@ ${andLegs.map(([a, b]) => `<li><b>${attr(short(a))} ← ${attr(short(b))}:</b> $
 <section class="g-sec" id="combine"><h2>מסלולים בחוף אנדמן</h2><div class="g-list">
 ${andRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}
 </div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>. מתלבטים בין יעדים? ראו <a href="/krabi-or-phuket/">קראבי או פוקט</a>, <a href="/koh-phi-phi-or-krabi/">קו פי פי או קראבי</a>, <a href="/koh-lanta-or-koh-phi-phi/">קו לנטה או קו פי פי</a>, <a href="/khao-lak-or-phuket/">קאו לאק או פוקט</a> ו<a href="/koh-lipe-or-koh-lanta/">קו ליפה או קו לנטה</a>.</p></section>
-<section class="g-sec" id="summer"><h2>ומה בקיץ?</h2><p class="g-lead">${attr(S.and[1].replace(" · ", ": "))}. בקיץ מתאימים יותר איי המפרץ: ${attr(S.gulf[0])}.</p><p><a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a> · <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
+<section class="g-sec" id="summer"><h2>ומה בקיץ?</h2><p class="g-lead">${attr(S.and[1].replace(" · ", ": "))}. בקיץ מתאימים יותר איי המפרץ: ${attr(S.gulf[0])}.</p><p><a href="/gulf-islands/">איי המפרץ: קוסמוי, קופנגן וקו טאו</a> · <a href="/thailand-islands/">האיים בתאילנד: איזה אי לבחור</a> · <a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
   const andToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים</a>${AND_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">מסלולים</a><a href="#summer">ומה בקיץ?</a>`;
   urls.push(page(andm, andBody, andToc));
+  // כתבה: איי המפרץ. נבנית מנתוני היעדים והמדריכים של קוסמוי, קופנגן וקו טאו.
+  const gulf = {
+    slug: "gulf-islands",
+    h1: "איי המפרץ: קוסמוי, קופנגן וקו טאו",
+    title: "איי המפרץ בתאילנד: קוסמוי, קופנגן וקו טאו – מסלול, עונה ומעבורות | RAZ TOURS",
+    description: "מדריך לאיי מפרץ תאילנד: קוסמוי, קופנגן וקו טאו. מה יש בכל אי, כמה לילות, למה הם מתאימים במיוחד בקיץ, איך מגיעים ואיך עוברים ביניהם במעבורת.",
+    tagline: "שלושה איים שכנים שמתאימים גם בקיץ, ואיך משלבים ביניהם",
+    image: "photos/destination-pha.jpg",
+    plan: "רוצים מסלול באיי המפרץ? נבנה לכם אותו.",
+  };
+  const GULF_IDS = ["sam", "pha", "tao"].filter((id) => byId[id] && GUIDE_SLUGS[id] && GUIDES[id]);
+  const gulfHow = (id) => D.conn[id] || ({ pha: "מעבורת מקוסמוי", tao: "מעבורת מקוסמוי, מקופנגן או מצ׳ומפון" })[id] || byId[id].acc;
+  const gulfTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">אי</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th><th scope="col">איך מגיעים</th></tr></thead><tbody>${GULF_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="כמה לילות">${byId[id].lo}–${byId[id].hi} לילות</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td><td data-label="איך מגיעים">${attr(gulfHow(id))}</td></tr>`).join("")}</tbody></table>`;
+  const gulfRoutes = [["bkk", "sam"], ["bkk", "sam", "pha"], ["bkk", "sam", "pha", "tao"]].map((ids) => D.routes.find(([x]) => x.join() === ids.join())).filter(Boolean);
+  const gulfLeg = (id, key) => ((GUIDES[id].getting || []).find(([k]) => k.includes(key)) || [])[1];
+  const gulfBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>קוסמוי, קופנגן וקו טאו הם שלושה איים שכנים במפרץ תאילנד, ועוברים ביניהם במעבורת.</li>
+<li>העונה: ${attr(S.gulf[0])}. ${attr(S.gulf[1])}</li>
+<li>לכן הם הבחירה הטבעית לחופש הגדול, כשבחוף אנדמן הים גלי יותר.</li>
+<li>שער הכניסה הוא קוסמוי, שיש בו שדה תעופה. לקופנגן ולקו טאו ממשיכים במעבורת.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>שלושת האיים: לילות, קהל והגעה</h2>${gulfTable}</section>
+${GULF_IDS.map((id) => { const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה רואים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).filter((x) => !/מחירים/.test(x)).map((x) => `<li>${attr(x)}</li>`).join("")}</ul><p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; }).join("")}
+<section class="g-sec" id="moves"><h2>איך מגיעים ואיך עוברים בין האיים</h2><ul>
+<li><b>לקוסמוי:</b> ${attr((gulfLeg("sam", "מישראל") || D.conn.sam).replace("אין טיסה ישירה לקוסמוי. ", ""))}</li>
+${gulfLeg("pha", "מעבורת מקוסמוי") ? `<li><b>קוסמוי ← קופנגן:</b> מעבורת, ${attr(gulfLeg("pha", "מעבורת מקוסמוי"))}</li>` : ""}
+${gulfLeg("tao", "מקוסמוי") ? `<li><b>לקו טאו מקוסמוי ומקופנגן:</b> ${attr(gulfLeg("tao", "מקוסמוי"))}</li>` : ""}
+${gulfLeg("tao", "מבנגקוק") ? `<li><b>לקו טאו מבנגקוק:</b> ${attr(gulfLeg("tao", "מבנגקוק"))}</li>` : ""}
+<li>כל המעברים: <a href="/transfers/">מעברים בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="combine"><h2>מסלולים באיי המפרץ</h2><div class="g-list">
+${gulfRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}
+</div><p>חלוקת לילות לכל מסלול: <a href="/thailand-1-week/">תאילנד לשבוע</a>, <a href="/thailand-10-days/">מסלול ל־10 ימים</a> ו<a href="/thailand-2-weeks/">מסלול לשבועיים</a>. מתלבטים? ראו <a href="/koh-phangan-or-koh-samui/">קופנגן או קוסמוי</a>, <a href="/koh-tao-or-koh-phangan/">קו טאו או קופנגן</a> ו<a href="/phuket-or-koh-samui/">פוקט או קוסמוי</a>.</p></section>
+<section class="g-sec" id="winter"><h2>ומה בחורף?</h2><p class="g-lead">${attr(S.gulf[1])} בתקופה הזו מתאים יותר חוף אנדמן: ${attr(S.and[0])}.</p><p><a href="/andaman-coast/">חוף אנדמן: יעדים ומסלול</a> · <a href="/thailand-summer-vacation/">תאילנד בחופש הגדול</a> · <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a></p></section>`;
+  const gulfToc = `<a href="#short">בקצרה</a><a href="#compare">שלושת האיים</a>${GULF_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">הגעה ומעבורות</a><a href="#combine">מסלולים</a><a href="#winter">ומה בחורף?</a>`;
+  urls.push(page(gulf, gulfBody, gulfToc));
   return urls;
 };
