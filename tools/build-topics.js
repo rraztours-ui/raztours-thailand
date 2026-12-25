@@ -956,5 +956,39 @@ ${ISL_GROUPS.map(([reg, anchor, title, ids]) => `<section class="g-sec" id="${an
 </ul></section>`;
   const islToc = `<a href="#short">בקצרה</a><a href="#who">איזה אי למי</a><a href="#compare">טבלת האיים</a>${ISL_GROUPS.map(([, a, t]) => `<a href="#${a}">${t}</a>`).join("")}<a href="#combine">שילוב בין איים</a>`;
   urls.push(page(isl, islBody, islToc));
+  // כתבה: צפון תאילנד. נבנית מנתוני היעדים והמדריכים של צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי.
+  const north = {
+    slug: "northern-thailand",
+    h1: "צפון תאילנד: יעדים, מסלול ומתי לנסוע",
+    title: "צפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי – מסלול, עונות ואיך מגיעים | RAZ TOURS",
+    description: "מדריך לצפון תאילנד: צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי. מה רואים בכל יעד, כמה לילות, מתי העונה, איך מגיעים ואיך משלבים את הצפון עם בנגקוק והאיים.",
+    tagline: "צ׳יאנג מאי, צ׳יאנג ראי, פאי וסוקוטאי: מה רואים, מתי ואיך משלבים",
+    image: "photos/destination-cmi.jpg",
+    plan: "רוצים לשלב את הצפון במסלול? נבנה לכם אותו.",
+  };
+  const NOR_IDS = ["cmi", "cri", "pai", "skt"].filter((id) => byId[id] && GUIDE_SLUGS[id] && GUIDES[id]);
+  const norNights = (id) => `${byId[id].lo}–${byId[id].hi} לילות`;
+  const norTable = `<table class="info-weather vs-table"><thead><tr><th scope="col">יעד</th><th scope="col">כמה לילות</th><th scope="col">למי מתאים</th><th scope="col">איך מגיעים</th></tr></thead><tbody>${NOR_IDS.map((id) => `<tr><th scope="row"><a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a></th><td data-label="כמה לילות">${norNights(id)}</td><td data-label="למי מתאים">${attr(byId[id].aud)}</td><td data-label="איך מגיעים">${attr(D.conn[id] || byId[id].acc)}</td></tr>`).join("")}</tbody></table>`;
+  const norRoutes = [["bkk", "cmi"], ["bkk", "cmi", "cri"]].map((ids) => D.routes.find(([x]) => x.join() === ids.join())).filter(Boolean);
+  const norBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>צפון תאילנד הוא הרים, מקדשים, שווקים וטבע ירוק, בלי ים. הבסיס הנוח הוא צ׳יאנג מאי, וממנה ממשיכים לצ׳יאנג ראי ולפאי.</li>
+<li>הזמן המומלץ: ${attr(S.north[0])}. ${attr(S.north[1])}</li>
+<li>מבנגקוק מגיעים לצ׳יאנג מאי בטיסת פנים של כשעה או ברכבת לילה.</li>
+<li>רוב המטיילים משלבים את הצפון עם בנגקוק ועם כמה ימי חוף. ראו <a href="#combine">איך משלבים</a>.</li>
+</ul></section>
+<section class="g-sec" id="compare"><h2>היעדים בצפון: לילות, קהל והגעה</h2>${norTable}</section>
+${NOR_IDS.map((id) => { const d = byId[id], g = GUIDES[id], slug = GUIDE_SLUGS[id]; return `<section class="g-sec" id="${slug}"><h2>${attr(short(id))}</h2>${picture(IMG[id], d.name)}<p class="g-lead">${attr(d.sum)}</p><h3>מה רואים</h3><div class="g-list">${(g.mustSee || []).slice(0, 5).map(([n, x]) => `<div><h4>${attr(n)}</h4><p>${attr(x)}</p></div>`).join("")}</div><h3>מתי לנסוע</h3><ul>${(g.when || []).map((x) => `<li>${attr(x)}</li>`).join("")}</ul>${(g.families || []).length ? `<h3>עם ילדים</h3><ul>${g.families.map(([n, x]) => `<li><b>${attr(n)}:</b> ${attr(x)}</li>`).join("")}</ul>` : ""}<p><a href="/${slug}/">למדריך המלא של ${attr(short(id))}</a>${AREAS[id] ? ` · <a href="/where-to-stay/#${slug}">איפה לישון ב${attr(short(id))}</a>` : ""}</p></section>`; }).join("")}
+<section class="g-sec" id="moves"><h2>מעברים בין היעדים בצפון</h2><ul>
+${[["cmi", "cri"], ["cmi", "pai"], ["cmi", "skt"]].filter(([a, b]) => byId[a] && byId[b]).map(([a, b]) => { const leg = (GUIDES[b].getting || []).find(([k]) => k.includes("מצ׳יאנג מאי")); return `<li><b>${attr(short(a))} ← ${attr(short(b))}:</b> ${attr(leg ? leg[1] : conn(a, b))}</li>`; }).join("\n")}
+<li>כל המעברים: <a href="/transfers/">מעברים בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="combine"><h2>איך משלבים את הצפון במסלול</h2><div class="g-list">
+${norRoutes.map(([ids, txt]) => `<div><h3>${attr(names(ids))}</h3><p>${attr(txt)}</p></div>`).join("")}
+<div><h3>צפון ואחריו חוף</h3><p>מצ׳יאנג מאי יש טיסות גם לאיים, כך שאפשר לסיים את הטיול בחוף בלי לחזור דרך בנגקוק. את צד החוף בוחרים לפי העונה: <a href="/thailand-islands/">האיים בתאילנד</a>.</p></div>
+<div><h3>בנגקוק ← סוקוטאי ← צ׳יאנג מאי</h3><p>סוקוטאי נמצאת בדרך בין בנגקוק לצפון: ${attr(D.conn.skt)}, ומשם לצ׳יאנג מאי ${attr(conn("skt", "cmi"))}.</p></div>
+</div><p>מתלבטים? ראו <a href="/bangkok-or-chiang-mai/">בנגקוק או צ׳יאנג מאי</a> ו<a href="/chiang-mai-or-chiang-rai/">צ׳יאנג מאי או צ׳יאנג ראי</a>, או <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a>.</p></section>
+<section class="g-sec" id="tips"><h2>טיפים לצפון</h2><ul>${[...(GUIDES.cmi.tips || []), (GUIDES.cri.tips || [])[1], (GUIDES.pai.tips || [])[0], (GUIDES.skt.tips || [])[0] && `בסוקוטאי ${GUIDES.skt.tips[0]}`].filter(Boolean).map((x) => `<li>${attr(x)}</li>`).join("")}</ul></section>`;
+  const norToc = `<a href="#short">בקצרה</a><a href="#compare">היעדים בצפון</a>${NOR_IDS.map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#moves">מעברים</a><a href="#combine">שילוב במסלול</a><a href="#tips">טיפים</a>`;
+  urls.push(page(north, norBody, norToc));
   return urls;
 };
