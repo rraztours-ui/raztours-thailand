@@ -445,3 +445,6 @@ footer details > summary { color: #e4f3f1; }
 /* שאלון: שאלה עם הרבה תשובות קצרות (למשל חודשים) מוצגת ברשת של 3 עמודות, במקום רשימה ארוכה */
 .opts.opts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .opts.opts-grid .opt { justify-content: center; text-align: center; padding-inline: 6px; }
+/* שאלון, שלב התקציב: אפשרויות התקציב בשתי עמודות, כדי שהשלב ייכנס במסך הטלפון */
+.opts:has(> .chip[data-bud]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opts:has(> .chip[data-bud]) .chip { min-height: 48px; padding-inline: 4px; font-size: 14px; white-space: nowrap; }
