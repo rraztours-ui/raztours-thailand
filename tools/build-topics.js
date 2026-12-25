@@ -2027,6 +2027,34 @@ ${ids.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-s
       `עוד רעיונות ליום מחוץ למלון: <a href="/day-trips-in-thailand/">טיולי יום בתאילנד</a> ו<a href="/things-to-do-in-thailand/">אטרקציות בתאילנד</a>.`,
     ],
   });
+  // עמוד גג: כל כתבות ההשוואה במקום אחד, לפי אזור. נבנה מ-versusPages, ולכן השוואה חדשה נכנסת אליו לבד.
+  const cmpHub = {
+    slug: "thailand-comparisons",
+    h1: "איזה יעד לבחור בתאילנד: כל ההשוואות",
+    title: "איזה יעד לבחור בתאילנד: כל ההשוואות בין היעדים | RAZ TOURS",
+    description: "מתלבטים בין שני יעדים בתאילנד? כל ההשוואות במקום אחד: פוקט או קוסמוי, קראבי או פוקט, קופנגן או קוסמוי, בנגקוק או צ׳יאנג מאי ועוד, לפי אזור.",
+    tagline: `${versusPages.length} השוואות בין יעדים, לפי אזור`,
+    image: "photos/destination-cha.jpg",
+    plan: "עדיין מתלבטים? ספרו לנו מה חשוב לכם ונבנה מסלול.",
+  };
+  const cmpReg = (v) => { const rs = [...new Set(v.ids.map((id) => (v.ids.includes("bkk") ? byId[id].reg : byId[id].reg === "center" ? "east" : byId[id].reg)))]; return rs.length > 1 ? "mix" : rs[0]; };
+  const CMP_GROUPS = [["mix", "cmp-sides", "בין אזורים"], ["and", "cmp-andaman", "חוף אנדמן"], ["gulf", "cmp-gulf", "איי המפרץ"], ["east", "cmp-east", "המזרח וסביב בנגקוק"], ["center", "cmp-east", ""], ["north", "cmp-north", "צפון תאילנד"]];
+  const cmpBy = (anchor) => versusPages.filter((v) => CMP_GROUPS.some(([reg, a]) => a === anchor && reg === cmpReg(v)));
+  const cmpSecs = CMP_GROUPS.filter(([, , title]) => title).map(([, anchor, title]) => [anchor, title, cmpBy(anchor)]).filter(([, , vs]) => vs.length);
+  const cmpBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בעמוד ${versusPages.length} השוואות בין יעדים בתאילנד. בכל אחת: טבלת השוואה, איך בוחרים ושאלות נפוצות.</li>
+<li>קודם בוחרים צד לפי העונה, חוף אנדמן או איי המפרץ, ורק אחר כך יעד. ראו <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
+<li>ברוב המקרים אפשר גם לשלב את שני היעדים באותו טיול. ראו <a href="/how-many-days-in-thailand/">כמה ימים צריך בכל יעד</a>.</li>
+<li>לא בטוחים? <a href="/#quiz">ענו על כמה שאלות וקבלו מסלול אישי</a>.</li>
+</ul></section>
+${cmpSecs.map(([anchor, title, vs]) => `<section class="g-sec" id="${anchor}"><h2>${title}</h2><div class="g-list">${vs.map((v) => `<div><h3><a href="/${v.slug}/">${attr(v.h1)}</a></h3><p>${attr(v.tagline)}</p><p>${v.ids.map((id) => `${attr(short(id))}: ${nights(id)} לילות`).join(" · ")}</p></div>`).join("")}</div></section>`).join("")}
+<section class="g-sec" id="more-help"><h2>עוד דרכים לבחור</h2><ul>
+<li>לפי אזור: <a href="/thailand-islands/">האיים בתאילנד</a>, <a href="/andaman-coast/">חוף אנדמן</a>, <a href="/gulf-islands/">איי המפרץ</a>, <a href="/northern-thailand/">צפון תאילנד</a> ו<a href="/eastern-thailand/">החוף המזרחי</a>.</li>
+<li>לפי מי נוסע: <a href="/thailand-with-kids/">תאילנד עם ילדים</a> ו<a href="/thailand-for-couples/">תאילנד לזוגות ולירח דבש</a>.</li>
+<li>לפי מה שאוהבים: <a href="/temples-in-thailand/">מקדשים</a>, <a href="/nature-in-thailand/">טבע</a>, <a href="/nightlife-in-thailand/">חיי לילה</a> ו<a href="/shopping-in-thailand/">שופינג</a>.</li>
+</ul></section>`;
+  const cmpToc = `<a href="#short">בקצרה</a>${cmpSecs.map(([anchor, title]) => `<a href="#${anchor}">${title}</a>`).join("")}<a href="#more-help">עוד דרכים לבחור</a>`;
+  urls.push(page(cmpHub, cmpBody, cmpToc));
   // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
   const fq = {
     slug: "thailand-faq",
