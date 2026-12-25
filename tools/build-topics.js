@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const info = require("../js/data/info");
-const { related, breadcrumb, heroStyle, picture, footer, fixHeadings, AGENCY } = require("./related");
+const { related, breadcrumb, heroStyle, picture, footer, fixHeadings, AGENCY, PAGES, moreGroup, MORE_TITLES } = require("./related");
 const topicFaq = require("./topic-faq");
 
 const TOPICS = [
@@ -471,7 +471,7 @@ ${mRoutes.length ? `<section class="g-sec" id="routes"><h2>מסלולים שמת
     ["עונת גשמים", (d, g) => fact(g, "עונת גשמים")],
     ["כמה לילות", (d) => `${d.lo}–${d.hi} לילות`],
     ["איך מגיעים", (d) => (d.id === "hkt" ? "טיסה ישירה מישראל, או טיסת פנים מבנגקוק" : d.id === "kbi" ? "טיסה עם עצירה אחת מישראל (דרך דובאי או אבו דאבי), או טיסת פנים מבנגקוק" : D.conn[d.id]) || (d.id === "pha" ? "מעבורת מקוסמוי" : d.id === "bkk" ? "טיסות ישירות מישראל לנמל התעופה סוברנבומי" : d.id === "phi" ? "מעבורת או סירה מפוקט או מקראבי" : d.id === "lan" ? "נסיעה מנמל התעופה של קראבי, כולל מעבר קצר לאי" : d.id === "cri" ? "טיסת פנים מבנגקוק, או נסיעה מצ׳יאנג מאי" : d.id === "tao" ? "מעבורת מקוסמוי, מקופנגן או מצ׳ומפון" : d.id === "pai" ? "מצ׳יאנג מאי במיניבוס, כשלוש שעות" : d.id === "lak" ? "טיסה לפוקט והסעה צפונה, כשעה עד שעה וחצי" : "")],
-    ["לאן ממשיכים משם", (d) => Object.keys(D.conn).filter((k) => k.split("-").includes(d.id) && k.includes("-")).map((k) => byId[k.split("-").find((x) => x !== d.id)]).concat(d.id === "sam" ? [byId.tao] : []).filter(Boolean).map((x) => x.name).join(", ")],
+    ["לאן ממשיכים משם", (d) => Object.keys(D.conn).filter((k) => k.split("-").includes(d.id) && k.includes("-")).map((k) => byId[k.split("-").find((x) => x !== d.id)]).concat(d.id === "sam" ? [byId.tao] : []).filter(Boolean).map((x) => x.name).join(", ") || (D.conn[d.id] ? "בנגקוק" : "")],
     ["למי מתאים", (d) => d.aud],
     ["האזורים המרכזיים", (d) => ((AREAS[d.id] || {}).areas || []).map((x) => x.n).join(", ")],
     ["אוכל כשר", (d, g) => g.kosher],
@@ -1685,5 +1685,27 @@ ${ATT_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id], ms = GUIDES[id].mustSee
   const attToc = `<a href="#short">בקצרה</a>${ATT_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
   att.list = ATT_IDS;
   urls.push(page(att, attBody, attToc));
+  // עמוד שאלות נפוצות מרכזי: מאגד את השאלות של כל הכתבות (tools/topic-faq.js) לפי נושא, עם קישור לכתבה המלאה.
+  const fq = {
+    slug: "thailand-faq",
+    h1: "שאלות נפוצות על תאילנד",
+    title: "שאלות נפוצות על טיול לתאילנד: כל התשובות במקום אחד | RAZ TOURS",
+    description: "כל השאלות הנפוצות על טיול לתאילנד במקום אחד: מתי לטוס, כמה זמן צריך, איזה יעד לבחור, כסף, סים, כשר, ילדים, מעברים ואיפה לישון, עם קישור לכתבה המלאה.",
+    tagline: "תשובות קצרות לפי נושא, עם קישור לכתבה המלאה",
+    image: "photos/destination-lip.jpg",
+    plan: "לא מצאתם תשובה? דברו איתנו ונבנה לכם מסלול.",
+  };
+  const FQ_IDS = ["faq-areas", "faq-plan", "faq-choose", "faq-when", "faq-practical"];
+  const fqGroups = MORE_TITLES.map((title, g) => [title, PAGES.filter(([sl]) => moreGroup(sl) === g && sl !== "thailand-faq" && (FAQ[sl] || []).length)]).map(([title, pgs], g) => [title, pgs, pgs.reduce((x, [sl]) => x + FAQ[sl].length, 0), FQ_IDS[g]]).filter(([, pgs]) => pgs.length);
+  const fqOrder = [1, 3, 4, 2, 0].map((g) => fqGroups.find(([, , , id]) => id === FQ_IDS[g])).filter(Boolean);
+  const fqTotal = fqOrder.reduce((x, [, , c]) => x + c, 0);
+  const fqBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בעמוד ${fqTotal} שאלות ותשובות מכל הכתבות במדריך, מחולקות לפי נושא.</li>
+<li>בוחרים נושא, לוחצים ורואים את התשובות. מתחת לכל קבוצת שאלות יש קישור לכתבה המלאה.</li>
+<li>לא מצאתם תשובה? התקשרו: <a class="nw" href="tel:+972505192599">050-519-2599</a>, או <a href="/#quiz">בנו מסלול אישי בכמה קליקים</a>.</li>
+</ul></section>
+${fqOrder.map(([title, pgs, cnt, id], i) => `<details class="g-sec month-fold stay-fold" id="${id}"${i === 0 ? " open" : ""}><summary><h2>${title}</h2><span class="month-top">${cnt} שאלות</span></summary>${pgs.map(([sl, nm]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${FAQ[sl].map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("")}</details>`).join("")}`;
+  const fqToc = `<a href="#short">בקצרה</a>${fqOrder.map(([title, , , id]) => `<a href="#${id}">${title}</a>`).join("")}`;
+  urls.push(page(fq, fqBody, fqToc));
   return urls;
 };

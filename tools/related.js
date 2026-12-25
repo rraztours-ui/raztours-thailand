@@ -17,6 +17,7 @@ const PAGES = [
   ["internet-and-sim-in-thailand", "אינטרנט וסים בתאילנד"],
   ["thailand-customs-and-etiquette", "מנהגים ונימוסים בתאילנד"],
   ["things-to-do-in-thailand", "אטרקציות בתאילנד"],
+  ["thailand-faq", "שאלות נפוצות על תאילנד"],
   ["food-in-thailand", "אוכל בתאילנד"],
   ["shopping-in-thailand", "שופינג בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
@@ -112,4 +113,4 @@ const fixHeadings = (html) => {
 // פרטי הסוכנות לנתונים המובנים (גוגל). כתובת ברמת עיר בלבד.
 const AGENCY = { "@type": "TravelAgency", name: "RAZ TOURS", url: "https://www.raztours.co.il/", telephone: "+972505192599", image: "https://thailand.raztours.co.il/photos/logo.jpg", address: { "@type": "PostalAddress", addressLocality: "קריית אונו", addressCountry: "IL" } };
 
-module.exports = { AGENCY, PAGES, related, footer, fixHeadings, breadcrumb, heroStyle, picture };
+module.exports = { AGENCY, PAGES, moreGroup, MORE_TITLES, related, footer, fixHeadings, breadcrumb, heroStyle, picture };

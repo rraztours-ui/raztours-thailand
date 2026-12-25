@@ -527,3 +527,5 @@ table.vs-table.hub-table td.t-n::before{content:none}
 .g-sec .g-list p.reg-links a,.g-sec p.reg-links a{display:inline-block;padding:13px 6px;min-width:44px;text-align:center}
 @media (max-width:560px){.guide-articles.month-chips{display:grid;grid-template-columns:repeat(4,1fr)}.guide-articles.month-chips a{text-align:center;padding-inline:4px}}
 .g-sec .g-list h3 > a:only-child{display:inline-block;padding:2px 0;min-width:48px;min-height:44px;line-height:40px}
+.faq-src{margin:22px 0 10px;font-size:1.1rem}.g-sec .faq-src a{display:inline-block;padding-block:13px;min-height:44px}
+.nw{white-space:nowrap}
