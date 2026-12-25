@@ -80,6 +80,7 @@ const vsLinks = (id, nm) => {
 const GUIDE_THEMES = [
   ["temples-in-thailand", "מקדשים ב", ["bangkok", "chiang-mai", "chiang-rai", "ayutthaya", "sukhothai", "phuket", "koh-samui", "krabi", "koh-lanta", "pattaya", "hua-hin", "pai", "ubon-ratchathani"]],
   ["nature-in-thailand", "טבע ב", ["khao-sok", "kanchanaburi", "chiang-mai", "pai", "krabi", "koh-samui", "koh-phangan", "koh-chang", "koh-phi-phi", "koh-lanta", "ubon-ratchathani", "udon-thani", "khao-lak", "koh-kood"]],
+  ["snorkeling-and-diving-in-thailand", "שנורקלינג ב", ["koh-tao", "koh-lipe", "koh-phi-phi", "koh-lanta", "phuket", "khao-lak", "krabi", "koh-samui", "koh-phangan", "koh-chang", "koh-larn", "koh-samet", "koh-kood"]],
   ["nightlife-in-thailand", "חיי לילה ב", ["bangkok", "phuket", "koh-phangan", "pattaya", "koh-samui", "koh-phi-phi", "koh-tao", "chiang-mai", "krabi", "koh-chang", "chiang-rai", "hua-hin", "pai", "ubon-ratchathani", "khao-lak", "koh-samet", "koh-lipe"]],
 ];
 const themeLinks = (id, nm) => {

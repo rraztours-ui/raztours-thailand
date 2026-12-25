@@ -2003,7 +2003,16 @@ ${NLF_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
   // כתבות נושא שנבנות מסינון האטרקציות (mustSee) של כל המדריכים לפי שם האטרקציה: מקדשים ואתרים היסטוריים, טבע ופארקים.
   const thmJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ו${a[a.length - 1]}` : a[0] || "");
   const themePage = (cfg) => {
-    const items = (id) => (GUIDES[id].mustSee || []).filter(([nm]) => cfg.re.test(nm) && !(cfg.not && cfg.not.test(nm)));
+    // cfg.fields = שדות המדריך שמסננים (ברירת מחדל mustSee); cfg.desc = לסנן גם לפי התיאור. פריט שחוזר בכמה שדות מופיע פעם אחת.
+    const items = (id) => {
+      const seen = new Set();
+      return (cfg.fields || ["mustSee"]).flatMap((k) => GUIDES[id][k] || []).filter(([nm, x]) => {
+        const txt = cfg.desc ? `${nm} ${x}` : nm;
+        if (!cfg.re.test(txt) || (cfg.not && cfg.not.test(txt)) || seen.has(nm)) return false;
+        seen.add(nm);
+        return true;
+      });
+    };
     const ids = cfg.first.concat(D.dest.map((d) => d.id).filter((id) => !cfg.first.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && items(id).length);
     const total = ids.reduce((x, id) => x + items(id).length, 0);
     const faq = cfg.faqIds.filter((id) => ids.includes(id)).map((id) => [cfg.q(short(id)), `${thmJoin(items(id).map(([nm]) => nm))}.`]);
@@ -2069,6 +2078,36 @@ ${ids.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-s
       "לאתרים מחוץ לעיר נוח לצאת עם נהג פרטי או בסיור מאורגן.",
       `בוחרים תאריך לפי העונה: <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.`,
       `עוד רעיונות ליום מחוץ למלון: <a href="/day-trips-in-thailand/">טיולי יום בתאילנד</a> ו<a href="/things-to-do-in-thailand/">אטרקציות בתאילנד</a>.`,
+    ],
+  });
+  themePage({
+    slug: "snorkeling-and-diving-in-thailand",
+    h1: "שנורקלינג וצלילה בתאילנד: איפה הכי כדאי",
+    title: "שנורקלינג וצלילה בתאילנד: המקומות הכי טובים | RAZ TOURS",
+    description: "איפה עושים שנורקלינג וצלילה בתאילנד: קו טאו, קו ליפה, קו פי פי, איי סימילן, קו לנטה, פוקט, קוסמוי וקו צ׳אנג. לכל יעד המפרצים, האיים והשייטים, ומתי העונה.",
+    tagline: "המפרצים, האיים והשייטים לשנורקלינג ולצלילה, לפי יעד",
+    image: "photos/destination-lip.jpg",
+    plan: "רוצים מסלול עם ימי ים ושנורקלינג? נבנה לכם אותו.",
+    fields: ["mustSee", "dayTrips", "families", "couples"],
+    desc: true,
+    re: /שנורקל|צלילה|שוניות|כרישי שונית/,
+    first: ["tao", "lip", "phi", "lan", "hkt", "lak", "kbi", "sam", "pha", "cha"],
+    faqIds: ["lip", "phi", "hkt", "sam"],
+    q: (nm) => `לאן יוצאים לשנורקלינג ב${nm}?`,
+    noun: "מקומות ושייטים לשנורקלינג ולצלילה",
+    secTitle: (nm) => `שנורקלינג וצלילה ב${nm}`,
+    short: [
+      "קו טאו הוא אחד המקומות הפופולריים בעולם להוצאת רישיון צלילה, ויש בו גם מפרצי שנורקל קרובים לחוף.",
+      `בחוף אנדמן (פוקט, קראבי, קו פי פי, קו לנטה, קו ליפה, קאו לאק) העונה המומלצת היא ${attr(S.and[0])}.`,
+      "באיי המפרץ (קוסמוי, קופנגן, קו טאו) הים מתאים גם בקיץ, ולכן הם הבחירה ליולי ולאוגוסט.",
+      `איזה אי מתאים לכם: <a href="/thailand-islands/">האיים בתאילנד</a>.`,
+    ],
+    tips: [
+      "בוחרים צד לפי העונה: בחורף חוף אנדמן, בקיץ איי המפרץ. פירוט לכל חודש בעמוד <a href=\"/best-time-to-visit-thailand/\">מתי לטוס לתאילנד</a>.",
+      "לא נוגעים באלמוגים ולא מאכילים דגים. כך שומרים על השונית.",
+      "שייטי יום יוצאים בבוקר. כדאי להזמין מראש בעונת השיא.",
+      `עם ילדים מחפשים מפרצים מוגנים עם מים רדודים. ראו <a href="/thailand-with-kids/">תאילנד עם ילדים</a>.`,
+      `עוד רעיונות לימי ים: <a href="/day-trips-in-thailand/">טיולי יום בתאילנד</a>.`,
     ],
   });
   // עמוד גג: כל כתבות ההשוואה במקום אחד, לפי אזור. נבנה מ-versusPages, ולכן השוואה חדשה נכנסת אליו לבד.
