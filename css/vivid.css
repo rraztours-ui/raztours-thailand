@@ -514,3 +514,12 @@ details.month-fold[open] > summary::after{transform:rotate(-135deg);margin-botto
 details.month-fold[open] > summary{margin-bottom:10px}
 details.month-fold:not([open]){padding-block:10px}
 @media (max-width:560px){details.month-fold > summary h2{font-size:1.3rem}details.month-fold > summary .month-top{font-size:.86rem}}
+/* טבלת ההשוואה במדריכי האזור, בטלפון: שם היעד והלילות בשורה אחת, ושאר הפרטים בשורות קצרות מתחת */
+@media (max-width:640px){
+table.vs-table.hub-table tr{grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:6px 0 12px}
+table.vs-table.hub-table th[scope="row"]{grid-column:1;padding:0}
+table.vs-table.hub-table td{grid-column:1 / -1;margin-top:4px}
+table.vs-table.hub-table td::before{content:attr(data-label) ": ";display:inline;margin:0;font-size:14px}
+table.vs-table.hub-table td.t-n{grid-column:2;grid-row:1;margin:0;background:#e6f4ed;color:#14352e;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+table.vs-table.hub-table td.t-n::before{content:none}
+}

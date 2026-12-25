@@ -50,6 +50,8 @@ module.exports = function buildTopics(root, site, head, attr, ctx, guideList) {
     const faq = FAQ[t.slug];
     // t.fold = { ids, open: [ids] }: סעיפי היעדים בכתבה הופכים למתקפלים (נוח במובייל), והפתוחים הם אלה שב-open.
     if (t.fold) {
+      // טבלת ההשוואה של מדריכי האזור: במובייל שם היעד והלילות בשורה אחת, ושאר הפרטים מתחת (css: .hub-table).
+      body = body.replace('class="info-weather vs-table"', 'class="info-weather vs-table hub-table"').split('<td data-label="כמה לילות">').join('<td class="t-n" data-label="כמה לילות">');
       t.fold.ids.forEach((id) => {
         const fs = GUIDE_SLUGS[id], fd = byId[id];
         const head = `<section class="g-sec" id="${fs}"><h2>`;
