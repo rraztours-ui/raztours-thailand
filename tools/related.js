@@ -21,6 +21,8 @@ const PAGES = [
   ["how-many-days-in-thailand", "כמה ימים בכל יעד"],
   ["thailand-comparisons", "איזה יעד לבחור: כל ההשוואות"],
   ["snorkeling-and-diving-in-thailand", "שנורקלינג וצלילה בתאילנד"],
+  ["beaches-in-thailand", "החופים היפים בתאילנד"],
+  ["markets-in-thailand", "שווקים ושווקי לילה"],
   ["thailand-itineraries", "כל המסלולים לפי אורך הטיול"],
   ["thailand-travel-tips", "טיפים לתאילנד"],
   ["nightlife-in-thailand", "temples-in-thailand", "nature-in-thailand", "חיי לילה בתאילנד"],
@@ -73,7 +75,7 @@ const PAGES = [
 const MORE_HUBS = ["thailand-islands", "andaman-coast", "gulf-islands", "northern-thailand", "eastern-thailand", "day-trips-from-bangkok"];
 const MORE_PLAN = ["thailand-first-time", "thailand-itineraries", "thailand-1-week", "thailand-10-days", "thailand-2-weeks", "thailand-3-weeks", "where-to-stay", "thailand-with-kids", "thailand-for-couples", "thailand-trip-cost", "how-many-days-in-thailand", "thailand-comparisons"];
 const MORE_WHEN = ["best-time-to-visit-thailand", "thailand-passover", "thailand-summer-vacation", "thailand-sukkot", "thailand-hanukkah"];
-const MORE_DO = ["things-to-do-in-thailand", "day-trips-in-thailand", "nightlife-in-thailand", "food-in-thailand", "shopping-in-thailand", "thailand-travel-tips", "thailand-customs-and-etiquette", "snorkeling-and-diving-in-thailand"];
+const MORE_DO = ["things-to-do-in-thailand", "day-trips-in-thailand", "nightlife-in-thailand", "food-in-thailand", "shopping-in-thailand", "thailand-travel-tips", "thailand-customs-and-etiquette", "snorkeling-and-diving-in-thailand", "beaches-in-thailand", "markets-in-thailand"];
 const moreGroup = (slug) => (MORE_HUBS.includes(slug) ? 0 : MORE_PLAN.includes(slug) ? 1 : slug.includes("-or-") ? 2 : MORE_WHEN.includes(slug) ? 3 : MORE_DO.includes(slug) ? 5 : 4);
 const MORE_TITLES = ["מדריכי אזור", "מתכננים טיול", "איזה יעד לבחור", "מתי לטוס וחגים", "מידע מעשי", "מה עושים בתאילנד"];
 const related = (current) =>
