@@ -2011,7 +2011,7 @@ ${NLF_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
         if (!cfg.re.test(txt) || (cfg.not && cfg.not.test(txt)) || seen.has(nm)) return false;
         seen.add(nm);
         return true;
-      });
+      }).concat((cfg.extra ? cfg.extra(id) : []).filter(([nm]) => !seen.has(nm)));
     };
     const ids = cfg.first.concat(D.dest.map((d) => d.id).filter((id) => !cfg.first.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && items(id).length);
     const total = ids.reduce((x, id) => x + items(id).length, 0);
@@ -2114,22 +2114,27 @@ ${ids.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class="g-s
     slug: "beaches-in-thailand",
     h1: "החופים היפים בתאילנד, לפי יעד",
     title: "החופים היפים בתאילנד: חופים מומלצים לפי יעד | RAZ TOURS",
-    description: "החופים של תאילנד לפי יעד: מפרץ מאיה ולונג ביץ׳ בקו פי פי, ריילי בקראבי, קו ליפה, קו לנטה, קו צ׳אנג, קו קוד, קו סמט, קופנגן וקוסמוי, ומתי העונה בכל צד.",
+    description: "החופים של תאילנד לפי יעד: פאטונג, קארון וקאטה בפוקט, מפרץ מאיה בקו פי פי, ריילי בקראבי, קו ליפה, קו לנטה, קוסמוי, קו צ׳אנג וקו קוד, ומתי העונה בכל צד.",
     tagline: "החופים והמפרצים המומלצים בכל יעד, ומתי העונה",
     image: "photos/destination-kud.jpg",
     plan: "מחפשים חופשת חוף? ספרו לנו מתי אתם טסים ונתאים לכם יעד.",
     fields: ["mustSee", "families", "couples"],
+    // בפוקט, בקוסמוי ובקראבי החופים מתוארים באזורי הלינה (AREAS), ולכן מוסיפים אותם משם.
+    extra: (id) => {
+      const bchPick = { hkt: /פאטונג|קארון|קאטה|קמאלה|סורין|ראוואי|מאי קאו/, sam: /למאי|צ׳ונג מון|מאנאם|ליפה נוי/, kbi: /או נאנג|קלונג מואנג/ }[id];
+      return bchPick && AREAS[id] ? AREAS[id].areas.filter((x) => bchPick.test(x.n)).map((x) => [x.n, x.d]) : [];
+    },
     re: /חוף|מפרץ|ביץ׳|ריילי/,
     not: /שוק|שייט|מקדש|ארוחה|ארוחת|לינה|ריזורט|שנורקל|שקיעה|יום חוף|יום בחוף|פאנג נגה/,
-    first: ["phi", "kbi", "lip", "lan", "sam", "pha", "tao", "cha", "kud", "sme"],
-    faqIds: ["phi", "lip", "lan", "cha"],
+    first: ["hkt", "phi", "kbi", "lip", "lan", "sam", "pha", "tao", "cha", "kud", "sme"],
+    faqIds: ["hkt", "phi", "lip", "lan"],
     q: (nm) => `אילו חופים יש ב${nm}?`,
     noun: "חופים ומפרצים",
     secTitle: (nm) => `החופים ב${nm}`,
     short: [
       `בחוף אנדמן (קו פי פי, קראבי, קו לנטה, קו ליפה) העונה המומלצת היא ${attr(S.and[0])}.`,
       "באיי המפרץ (קוסמוי, קופנגן, קו טאו) הים מתאים גם ביולי ובאוגוסט.",
-      `בפוקט, בקוסמוי ובקראבי בוחרים חוף לפי אזור הלינה. הפירוט בעמוד <a href="/where-to-stay/">איפה לישון בתאילנד</a>.`,
+      `בפוקט, בקוסמוי ובקראבי החוף הוא גם אזור הלינה. איך בוחרים: <a href="/where-to-stay/">איפה לישון בתאילנד</a>.`,
       `איזה אי מתאים לכם: <a href="/thailand-islands/">האיים בתאילנד</a>.`,
     ],
     tips: [
