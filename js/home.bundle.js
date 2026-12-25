@@ -4044,6 +4044,38 @@ const hubLinks = (id) => {
 const links = GUIDE_HUBS.filter(([ids]) => ids.includes(id)).map(([, href, text]) => `<a href="${href}">${text}</a>`);
 return links.length ? `<p class="g-more-links">${links.join(" · ")}</p>` : "";
 };
+// כתבות ההשוואה שכל יעד מופיע בהן. השוואה חדשה ב-tools/build-topics.js (versusPages) מוסיפים גם כאן.
+const GUIDE_VS = [
+[["hkt", "sam"], "phuket-or-koh-samui", "פוקט או קוסמוי"],
+[["kbi", "hkt"], "krabi-or-phuket", "קראבי או פוקט"],
+[["pha", "sam"], "koh-phangan-or-koh-samui", "קופנגן או קוסמוי"],
+[["bkk", "cmi"], "bangkok-or-chiang-mai", "בנגקוק או צ׳יאנג מאי"],
+[["phi", "kbi"], "koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
+[["pty", "hua"], "pattaya-or-hua-hin", "פטאיה או הואה הין"],
+[["lan", "phi"], "koh-lanta-or-koh-phi-phi", "קו לנטה או קו פי פי"],
+[["sme", "cha"], "koh-samet-or-koh-chang", "קו סמט או קו צ׳אנג"],
+[["cmi", "cri"], "chiang-mai-or-chiang-rai", "צ׳יאנג מאי או צ׳יאנג ראי"],
+[["tao", "pha"], "koh-tao-or-koh-phangan", "קו טאו או קופנגן"],
+[["lak", "hkt"], "khao-lak-or-phuket", "קאו לאק או פוקט"],
+[["lip", "lan"], "koh-lipe-or-koh-lanta", "קו ליפה או קו לנטה"],
+[["kud", "cha"], "koh-kood-or-koh-chang", "קו קוד או קו צ׳אנג"],
+[["hua", "sme"], "hua-hin-or-koh-samet", "הואה הין או קו סמט"],
+[["yao", "lan"], "koh-yao-noi-or-koh-lanta", "קו יאו נוי או קו לנטה"],
+[["kbi", "lan"], "krabi-or-koh-lanta", "קראבי או קו לנטה"],
+[["sam", "tao"], "koh-samui-or-koh-tao", "קוסמוי או קו טאו"],
+[["hkt", "phi"], "phuket-or-koh-phi-phi", "פוקט או קו פי פי"],
+[["cmi", "pai"], "chiang-mai-or-pai", "צ׳יאנג מאי או פאי"],
+[["sam", "kbi"], "koh-samui-or-krabi", "קוסמוי או קראבי"],
+[["pai", "cri"], "pai-or-chiang-rai", "פאי או צ׳יאנג ראי"],
+];
+const GUIDE_ROUTE_IDS = ["bkk", "hkt", "kbi", "lan", "phi", "sam", "pha", "tao", "cmi", "cri", "hua", "pty", "cha"];
+const vsLinks = (id, nm) => {
+const links = GUIDE_VS.filter(([ids]) => ids.includes(id)).map(([, slug, text]) => `<a href="/${slug}/">${text}?</a>`);
+if (GUIDE_ROUTE_IDS.includes(id)) links.push(`<a href="/thailand-itineraries/">מסלולים עם ${nm}</a>`);
+if (!links.length) return "";
+if (GUIDE_VS.some(([ids]) => ids.includes(id))) links.push(`<a href="/thailand-comparisons/">כל ההשוואות</a>`);
+return `<p class="g-vs-title"><b>מתלבטים?</b> השוואות ומסלולים עם ${nm}:</p><nav class="guide-articles g-vs" aria-label="השוואות ומסלולים עם ${nm}">${links.join("")}</nav>`;
+};
 function guideContent(id) {
 const d = byId[id];
 const g = GUIDES[id];
@@ -4095,7 +4127,8 @@ const sections = [
 "סקירה",
 g.intro.map((p) => `<p class="g-lead">${esc(p)}</p>`).join("") +
 `<dl class="g-facts">${[["למי מתאים", d.aud], ...g.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
-hubLinks(id),
+hubLinks(id) +
+vsLinks(id, esc(nm)),
 ],
 ["when", `מתי לטוס ל${nm}`, bullets(g.when) + `<p class="g-more-links"><a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד: כל החודשים</a></p><nav class="guide-articles month-chips" aria-label="תאילנד לפי חודש"><a href="/thailand-in-january/">ינואר</a><a href="/thailand-in-february/">פברואר</a><a href="/thailand-in-march/">מרץ</a><a href="/thailand-in-april/">אפריל</a><a href="/thailand-in-may/">מאי</a><a href="/thailand-in-june/">יוני</a><a href="/thailand-in-july/">יולי</a><a href="/thailand-in-august/">אוגוסט</a><a href="/thailand-in-september/">ספטמבר</a><a href="/thailand-in-october/">אוקטובר</a><a href="/thailand-in-november/">נובמבר</a><a href="/thailand-in-december/">דצמבר</a></nav>`],
 ["getting", "איך מגיעים ואיך מתניידים", list(g.getting) + `<p class="g-more-links"><a href="/flights-to-thailand/">טיסות לתאילנד: איך מגיעים מישראל</a> · <a href="/getting-around-thailand/">תחבורה בכל יעדי תאילנד</a> · <a href="/transfers/">מעברים בין היעדים</a></p>`],
