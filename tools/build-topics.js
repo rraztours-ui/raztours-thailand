@@ -306,7 +306,8 @@ ${tBlocks}
     .map((m, i) => {
       const w = info.weather[i], best = Math.min(...w);
       const top = W_REGIONS.filter((_, k) => w[k] === best).map(([, n]) => n).join(" ו");
-      return `<section class="g-sec" id="month-${i + 1}"><h2>תאילנד ב${m}</h2><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></section>`;
+      // כל חודש מתקפל (details), כדי שהעמוד יהיה קצר בטלפון. js/page.js פותח את החודש שבקישור (#month-N) ואת החודש הנוכחי.
+      return `<details class="g-sec month-fold" id="month-${i + 1}"><summary><h2>תאילנד ב${m}</h2><span class="month-top">${best === 2 ? "עונה גשומה בכל האזורים" : `מומלץ: ${top}`}</span></summary><p class="g-lead">${best === 2 ? "בכל האזורים זו העונה הגשומה. אפשר לטייל, ובוחרים יעד ופעילויות בהתאם לתחזית." : `הדירוג הגבוה בחודש הזה: ${top} (${W_LABELS[best]}).`}</p><div class="g-list">${W_REGIONS.map(([reg, n], k) => `<div><h4>${n}: ${W_LABELS[w[k]]}</h4><p>${regLinks(reg)}</p></div>`).join("")}</div></details>`;
     })
     .join("");
   const HOLIDAYS = [["פסח", [3, 4], "/thailand-passover/"], ["החופש הגדול", [7, 8], "/thailand-summer-vacation/"], ["סוכות", [9, 10], "/thailand-sukkot/"], ["חנוכה", [12], "/thailand-hanukkah/"]];

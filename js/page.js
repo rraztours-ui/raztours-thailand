@@ -103,3 +103,21 @@ if (document.documentElement.scrollHeight > innerHeight * 3) {
     { passive: true },
   );
 }
+
+// עמוד "מתי לטוס": החודשים מקופלים. פותחים את החודש שבקישור (#month-N), ואם אין קישור כזה – את החודש הנוכחי.
+{
+  const folds = document.querySelectorAll("details.month-fold");
+  if (folds.length) {
+    const openHash = () => {
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.matches("details.month-fold")) {
+        el.open = true;
+        el.scrollIntoView();
+        return true;
+      }
+      return false;
+    };
+    if (!openHash()) folds[new Date().getMonth()].open = true;
+    addEventListener("hashchange", openHash);
+  }
+}

@@ -503,3 +503,14 @@ footer details > summary { color: #e4f3f1; }
 body:has(.cookie-bar) .to-top{display:none}
 @media (min-width:800px){.to-top{bottom:24px}}
 @media print{.to-top{display:none}}
+
+/* עמוד "מתי לטוס": סעיפי החודשים מתקפלים */
+details.month-fold > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px}
+details.month-fold > summary::-webkit-details-marker{display:none}
+details.month-fold > summary h2{margin:0;flex:none}
+details.month-fold > summary .month-top{flex:1;font-size:.92rem;color:#3d5f62;line-height:1.35}
+details.month-fold > summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid #0a7f8a;border-bottom:2px solid #0a7f8a;transform:rotate(45deg);margin:0 6px 4px 6px}
+details.month-fold[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.month-fold[open] > summary{margin-bottom:10px}
+details.month-fold:not([open]){padding-block:10px}
+@media (max-width:560px){details.month-fold > summary h2{font-size:1.3rem}details.month-fold > summary .month-top{font-size:.86rem}}
