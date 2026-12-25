@@ -15,6 +15,7 @@ const PAGES = [
   ["day-trips-from-bangkok", "טיולי יום מבנגקוק"],
   ["money-in-thailand", "כסף בתאילנד"],
   ["internet-and-sim-in-thailand", "אינטרנט וסים בתאילנד"],
+  ["thailand-customs-and-etiquette", "מנהגים ונימוסים בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
   ["pattaya-or-hua-hin", "פטאיה או הואה הין"],
   ["koh-lanta-or-koh-phi-phi", "קו לנטה או קו פי פי"],
