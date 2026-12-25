@@ -486,3 +486,5 @@ footer details > summary { color: #e4f3f1; }
 #more-guide .more-group .more-n{font-weight:500;color:#3d5f62;font-size:.92rem;margin-inline-start:6px;margin-inline-end:auto}
 #more-guide .more-group p{margin:4px 0 12px}
 @media (prefers-reduced-motion:reduce){#more-guide .more-group summary::after{transition:none}}
+/* סרגל העוגיות בטלפון: שורה אחת קומפקטית (טקסט לצד הכפתורים), כדי שיסתיר פחות מהמסך */
+@media (max-width:560px){.cookie-bar{flex-wrap:nowrap;padding:8px 12px;gap:8px;font-size:12.5px;line-height:1.35}.cookie-bar p{flex:1 1 0;min-width:0}.cookie-bar button{flex:none;padding-inline:14px;white-space:nowrap}.cookie-bar button.ghost{padding-inline:6px}}
