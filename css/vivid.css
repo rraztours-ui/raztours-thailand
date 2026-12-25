@@ -526,3 +526,4 @@ table.vs-table.hub-table td.t-n::before{content:none}
 /* קישורי יעדים בשורת אזור: גובה מגע נוח. שורת 12 החודשים: 4 בשורה בטלפון */
 .g-sec .g-list p.reg-links a,.g-sec p.reg-links a{display:inline-block;padding:13px 6px;min-width:44px;text-align:center}
 @media (max-width:560px){.guide-articles.month-chips{display:grid;grid-template-columns:repeat(4,1fr)}.guide-articles.month-chips a{text-align:center;padding-inline:4px}}
+.g-sec .g-list h3 > a:only-child{display:inline-block;padding:2px 0;min-width:48px;min-height:44px;line-height:40px}
