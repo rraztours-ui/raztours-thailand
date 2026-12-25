@@ -1707,5 +1707,53 @@ ${ATT_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id], ms = GUIDES[id].mustSee
 ${fqOrder.map(([title, pgs, cnt, id], i) => `<details class="g-sec month-fold stay-fold" id="${id}"${i === 0 ? " open" : ""}><summary><h2>${title}</h2><span class="month-top">${cnt} שאלות</span></summary>${pgs.map(([sl, nm]) => `<h3 class="faq-src"><a href="/${sl}/">${attr(nm)}</a></h3><div class="g-list">${FAQ[sl].map(([q, a]) => `<div><h4>${attr(q)}</h4><p>${attr(a)}</p></div>`).join("")}</div>`).join("")}</details>`).join("")}`;
   const fqToc = `<a href="#short">בקצרה</a>${fqOrder.map(([title, , , id]) => `<a href="#${id}">${title}</a>`).join("")}`;
   urls.push(page(fq, fqBody, fqToc));
+  // כתבה: טיסות לתאילנד. נבנית משורת "מישראל" בפרק ההגעה (getting) של כל מדריך יעד, כך שהיא מתעדכנת איתם.
+  const fly = {
+    slug: "flights-to-thailand",
+    h1: "טיסות לתאילנד: איך מגיעים מישראל לכל יעד",
+    title: "טיסות לתאילנד: ישירות, עם עצירה ואיך מגיעים לכל יעד | RAZ TOURS",
+    description: "טיסות מישראל לתאילנד: לאן יש טיסות ישירות, לאן טסים עם עצירה אחת, ואיך ממשיכים מבנגקוק ומפוקט לקוסמוי, לקראבי, לצ׳יאנג מאי ולשאר היעדים.",
+    tagline: "טיסות ישירות, עצירה אחת, ואיך ממשיכים לכל יעד",
+    image: "photos/hkt.jpg",
+    plan: "רוצים שנתאים לכם טיסות למסלול? מתחילים כאן.",
+  };
+  const flyFrom = (id) => ((GUIDES[id].getting || []).find(([k]) => k === "מישראל") || [])[1] || "";
+  const FLY_ALL = D.dest.map((d) => d.id).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && flyFrom(id));
+  const FLY_DIRECT = ["bkk", "hkt"].filter((id) => FLY_ALL.includes(id) && /טיסות ישירות/.test(flyFrom(id)));
+  const FLY_STOP = ["kbi"].filter((id) => FLY_ALL.includes(id));
+  const FLY_HKT = FLY_ALL.filter((id) => !FLY_DIRECT.includes(id) && !FLY_STOP.includes(id) && /^טסים לפוקט/.test(flyFrom(id)));
+  const FLY_KBI = FLY_ALL.filter((id) => !FLY_DIRECT.includes(id) && !FLY_STOP.includes(id) && /^טסים לקראבי/.test(flyFrom(id)));
+  const FLY_BKK = FLY_ALL.filter((id) => ![...FLY_DIRECT, ...FLY_STOP, ...FLY_HKT, ...FLY_KBI].includes(id));
+  const flyCards = (ids) => `<div class="g-list">${ids.map((id) => `<div id="${GUIDE_SLUGS[id]}"><h3><a href="/${GUIDE_SLUGS[id]}/#getting">${attr(short(id))}</a></h3><p>${attr(flyFrom(id))}</p></div>`).join("")}</div>`;
+  const flyFold = (anchor, title, ids, open) => (ids.length ? `<details class="g-sec month-fold stay-fold" id="${anchor}"${open ? " open" : ""}><summary><h2>${title}</h2><span class="month-top">${ids.length === 1 ? "יעד אחד" : `${ids.length} יעדים`}</span></summary>${flyCards(ids)}</details>` : "");
+  const flyFaq = [
+    ["יש טיסות ישירות מישראל לתאילנד?", `כן. ${FLY_DIRECT.map((id) => `${short(id)}: ${flyFrom(id)}`).join(" ")}`],
+    ...(byId.sam && flyFrom("sam") ? [["יש טיסה ישירה מישראל לקוסמוי?", flyFrom("sam")]] : []),
+    ...(byId.kbi && flyFrom("kbi") ? [["איך מגיעים מישראל לקראבי?", flyFrom("kbi")]] : []),
+    ...(byId.cmi && flyFrom("cmi") ? [["איך מגיעים מישראל לצ׳יאנג מאי?", flyFrom("cmi")]] : []),
+  ];
+  fly.faqSchema = flyFaq;
+  fly.list = FLY_ALL;
+  const flyBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>טיסות ישירות מישראל יש ל${FLY_DIRECT.map((id) => `<a href="#direct">${attr(short(id))}</a>`).join(" ול")}.</li>
+<li>לקראבי טסים עם עצירה אחת, ולשאר היעדים ממשיכים מבנגקוק או מפוקט בטיסת פנים, ברכב או במעבורת.</li>
+<li>בוחרים את שדה הנחיתה לפי המסלול: מי שמתחיל בחוף אנדמן יכול לנחות בפוקט, ומי שמתחיל בעיר או בצפון נוחת בבנגקוק.</li>
+<li>קחו בחשבון גם את הדרך חזרה מהיעד האחרון לטיסה הביתה. את הטיסות נתאים לכם לפי המסלול.</li>
+</ul></section>
+<section class="g-sec" id="direct"><h2>טיסות ישירות מישראל</h2>${flyCards(FLY_DIRECT)}</section>
+${FLY_STOP.length ? `<section class="g-sec" id="one-stop"><h2>טיסה עם עצירה אחת</h2>${flyCards(FLY_STOP)}</section>` : ""}
+${flyFold("via-bangkok", "יעדים שמגיעים אליהם דרך בנגקוק", FLY_BKK, true)}
+${flyFold("via-phuket", "יעדים שמגיעים אליהם דרך פוקט", FLY_HKT, false)}
+${flyFold("via-krabi", "יעדים שמגיעים אליהם דרך קראבי", FLY_KBI, false)}
+<section class="g-sec" id="tips"><h2>טיפים לטיסות ולהמשך הדרך</h2><ul>
+<li>בודקים מראש את משקל הכבודה שכלול בכרטיס, גם בטיסת הפנים וגם בטיסה חזרה.</li>
+<li>כשממשיכים למעבורת באותו יום, משאירים מרווח בין שעת הנחיתה לשעת ההפלגה.</li>
+<li>לפני הטיסה ממלאים את כרטיס ההגעה הדיגיטלי. הפרטים ב<a href="/entry/">כניסה לתאילנד</a>.</li>
+<li>איך עוברים בין היעדים: <a href="/transfers/">מעברים בתאילנד</a> ו<a href="/getting-around-thailand/">תחבורה בתאילנד</a>.</li>
+<li>מסלולים לדוגמה: <a href="/thailand-1-week/">שבוע</a> · <a href="/thailand-10-days/">10 ימים</a> · <a href="/thailand-2-weeks/">שבועיים</a> · <a href="/thailand-3-weeks/">3 שבועות</a>.</li>
+</ul></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${flyFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+  const flyToc = `<a href="#short">בקצרה</a><a href="#direct">טיסות ישירות</a>${FLY_STOP.length ? `<a href="#one-stop">עצירה אחת</a>` : ""}<a href="#via-bangkok">דרך בנגקוק</a>${FLY_HKT.length ? `<a href="#via-phuket">דרך פוקט</a>` : ""}${FLY_KBI.length ? `<a href="#via-krabi">דרך קראבי</a>` : ""}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
+  urls.push(page(fly, flyBody, flyToc));
   return urls;
 };
