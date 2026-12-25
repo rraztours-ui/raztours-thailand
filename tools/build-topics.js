@@ -1558,5 +1558,41 @@ ${FOD_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id]; return `<details class=
   const fodToc = `<a href="#short">בקצרה</a><a href="#dishes">מנות לפי אזור</a>${FOD_IDS.slice(0, 7).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a>`;
   fod.list = FOD_IDS;
   urls.push(page(fod, fodBody, fodToc));
+  // כתבה: אטרקציות בתאילנד. נבנית מפרק "מה חובה לראות" (mustSee) של כל מדריך יעד, כך שהיא מתעדכנת איתם.
+  const att = {
+    slug: "things-to-do-in-thailand",
+    h1: "אטרקציות בתאילנד: מה חובה לראות בכל יעד",
+    title: "אטרקציות בתאילנד: מה חובה לראות בכל יעד | RAZ TOURS",
+    description: "האטרקציות המרכזיות בתאילנד לפי יעד: המקדשים של בנגקוק וצ׳יאנג מאי, החופים והאיים של פוקט, קראבי וקוסמוי, הפארקים הלאומיים והעתיקות של איותאיה וסוקוטאי.",
+    tagline: "מקדשים, חופים, טבע ושווקים, לפי יעד",
+    image: "photos/chiang-mai-chedi.jpg",
+    plan: "רוצים מסלול שמספיק את כל מה שחשוב לכם לראות? נבנה לכם אותו.",
+  };
+  const ATT_FIRST = ["bkk", "cmi", "hkt", "kbi", "sam", "cri", "phi", "pty", "ayu", "kan"];
+  const ATT_IDS = ATT_FIRST.concat(D.dest.map((d) => d.id).filter((id) => !ATT_FIRST.includes(id))).filter((id) => byId[id] && GUIDES[id] && GUIDE_SLUGS[id] && (GUIDES[id].mustSee || []).length);
+  const attTop = (id, k) => GUIDES[id].mustSee.slice(0, k).map(([nm]) => nm);
+  const attJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ו${a[a.length - 1]}` : a[0] || "");
+  const attLinks = (ids) => ids.filter((id) => ATT_IDS.includes(id)).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join(", ");
+  const attFaq = ["bkk", "cmi", "hkt", "kbi"].filter((id) => ATT_IDS.includes(id)).map((id) => [`מה חובה לראות ב${short(id)}?`, `${attJoin(attTop(id, 4))}. הרשימה המלאה נמצאת במדריך ${short(id)}.`]);
+  att.faqSchema = attFaq;
+  const attBody = `<section class="g-sec" id="short"><h2>בקצרה</h2><ul>
+<li>בכתבה ${ATT_IDS.reduce((n, id) => n + Math.min(5, GUIDES[id].mustSee.length), 0)} אטרקציות ב־${ATT_IDS.length} יעדים: עד חמש המרכזיות בכל יעד, עם קישור לרשימה המלאה במדריך היעד.</li>
+<li>מקדשים ועתיקות: ${attLinks(["bkk", "cmi", "cri", "ayu", "skt"])}.</li>
+<li>חופים, איים ושיט: ${attLinks(["hkt", "kbi", "phi", "sam", "pha", "tao", "lip"])}.</li>
+<li>טבע, מפלים ופארקים לאומיים: ${attLinks(["sok", "kan", "pai", "lak", "cha"])}.</li>
+<li>לא בטוחים מה מתאים לכם? <a href="/#quiz">ענו על כמה שאלות וקבלו מסלול אישי</a>.</li>
+</ul></section>
+${ATT_IDS.map((id, i) => { const slug = GUIDE_SLUGS[id], ms = GUIDES[id].mustSee; return `<details class="g-sec month-fold stay-fold" id="${slug}"${i < 3 ? " open" : ""}><summary><h2>מה רואים ב${attr(short(id))}</h2><span class="month-top">${attr(D.regions[byId[id].reg] || "")}</span></summary><div class="g-list">${ms.slice(0, 5).map(([nm, x]) => `<div><h3>${attr(nm)}</h3><p>${attr(x)}</p></div>`).join("")}</div><p><a href="/${slug}/#see">${ms.length > 5 ? `לכל ${ms.length} האטרקציות ב${attr(short(id))}` : `למדריך המלא של ${attr(short(id))}`}</a>${(GUIDES[id].families || []).length ? ` · <a href="/${slug}/#families">${attr(short(id))} עם ילדים</a>` : ""}</p></details>`; }).join("")}
+<section class="g-sec" id="tips"><h2>טיפים לביקור באטרקציות</h2><ul>
+<li>למקדשים מגיעים עם כתפיים וברכיים מכוסות. ראו <a href="/thailand-customs-and-etiquette/#temples">מנהגים ונימוסים בתאילנד</a>.</li>
+<li>לאתרים המבוקשים מגיעים בבוקר, לפני החום והעומס.</li>
+<li>בחופים ובאיים בודקים את העונה לפני שקובעים תאריך: <a href="/best-time-to-visit-thailand/">מתי לטוס לתאילנד</a>.</li>
+<li>במקלטי פילים בוחרים מקום שלא מציע רכיבה או מופעים.</li>
+<li>מטיילים עם ילדים? האטרקציות למשפחות נמצאות ב<a href="/thailand-with-kids/">תאילנד עם ילדים</a>. שווקים וקניונים: <a href="/shopping-in-thailand/">שופינג בתאילנד</a>.</li>
+</ul></section>
+<section class="g-sec" id="faq"><h2>שאלות נפוצות</h2><div class="g-list">${attFaq.map(([q, a]) => `<div><h3>${attr(q)}</h3><p>${attr(a)}</p></div>`).join("")}</div></section>`;
+  const attToc = `<a href="#short">בקצרה</a>${ATT_IDS.slice(0, 8).map((id) => `<a href="#${GUIDE_SLUGS[id]}">${attr(short(id))}</a>`).join("")}<a href="#tips">טיפים</a><a href="#faq">שאלות נפוצות</a>`;
+  att.list = ATT_IDS;
+  urls.push(page(att, attBody, attToc));
   return urls;
 };

@@ -3,7 +3,7 @@ const ATTR_EN = {
   "הארמון המלכותי ומקדש הבודהה מאמרלד": "Grand Palace & Wat Phra Kaew",
   "ואט פו": "Wat Pho",
   "ואט ארון": "Wat Arun",
-  "שוק צ׳טוצ׳ק": "Chatuchak Weekend Market",
+  "שוק צ׳טוצ׳אק": "Chatuchak Weekend Market",
   "קאו סאן רואד": "Khao San Road",
   "אייקונסיאם ואסיאטיק": "ICONSIAM & Asiatique",
   "שוק פראטונם ופלטינום": "Pratunam Market & Platinum Fashion Mall",

@@ -32,7 +32,7 @@ chabad: "שני בתים: קאו סאן (פרה אתיט) וסוקומוויט (
 hl: [
 "ארמון המלך הגדול",
 "מקדש ואט פו",
-"שוק סוף השבוע צ׳אטוצ׳אק",
+"שוק סוף השבוע צ׳טוצ׳אק",
 "שיט על נהר צ׳או פראיה",
 "טיול יום לאיותאיה ברכבת או ברכב",
 ],
@@ -3282,7 +3282,7 @@ const ATTR_EN = {
 "הארמון המלכותי ומקדש הבודהה מאמרלד": "Grand Palace & Wat Phra Kaew",
 "ואט פו": "Wat Pho",
 "ואט ארון": "Wat Arun",
-"שוק צ׳טוצ׳ק": "Chatuchak Weekend Market",
+"שוק צ׳טוצ׳אק": "Chatuchak Weekend Market",
 "קאו סאן רואד": "Khao San Road",
 "אייקונסיאם ואסיאטיק": "ICONSIAM & Asiatique",
 "שוק פראטונם ופלטינום": "Pratunam Market & Platinum Fashion Mall",
@@ -4106,7 +4106,7 @@ areas
 ? `<p class="g-lead">${esc(areas.intro)}</p><div class="area-grid">${areas.areas.map((a) => `<article class="area-card">${areaPhoto(a, nm)}<h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><p class="area-for"><b>מתאים ל:</b> ${esc(a.f)}</p>${a.c ? `<p class="area-note">${esc(a.c)}</p>` : ""}</article>`).join("")}</div>`
 : "",
 ],
-["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`)],
+["see", "מה חובה לראות", list(g.mustSee, photos.mustSee, `לכל האטרקציות ב${nm}`) + `<p class="g-more-links"><a href="/things-to-do-in-thailand/">אטרקציות בתאילנד: מה חובה לראות בכל יעד</a></p>`],
 ["families", "למשפחות עם ילדים", list(g.families, photos.families) + ((g.families || []).length ? `<p class="g-more-links"><a href="/thailand-with-kids/">תאילנד עם ילדים: המדריך המלא</a></p>` : "")],
 ["couples", "לזוגות", list(g.couples, photos.couples) + ((g.couples || []).length ? `<p class="g-more-links"><a href="/thailand-for-couples/">תאילנד לזוגות: המדריך המלא</a></p>` : "")],
 ["trips", "טיולי יום", list(g.dayTrips, photos.dayTrips) + (id === "bkk" ? `<p class="g-more-links"><a href="/day-trips-from-bangkok/">טיולי יום מבנגקוק: כל הפרטים</a></p>` : "")],

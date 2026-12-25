@@ -16,6 +16,7 @@ const PAGES = [
   ["money-in-thailand", "כסף בתאילנד"],
   ["internet-and-sim-in-thailand", "אינטרנט וסים בתאילנד"],
   ["thailand-customs-and-etiquette", "מנהגים ונימוסים בתאילנד"],
+  ["things-to-do-in-thailand", "אטרקציות בתאילנד"],
   ["food-in-thailand", "אוכל בתאילנד"],
   ["shopping-in-thailand", "שופינג בתאילנד"],
   ["koh-phi-phi-or-krabi", "קו פי פי או קראבי"],
